@@ -202,23 +202,6 @@ Column {
         }
     }
 
-    // Page title shown for connect/password/action subpages.
-    Item {
-        width: parent.width
-        height: root.passwordMode ? 28 : 0
-        visible: height > 0
-
-        Text {
-            renderType: Text.NativeRendering
-            anchors.left: parent.left
-            anchors.verticalCenter: parent.verticalCenter
-            color: root.config.fg
-            font.pointSize: root.config.textSizeNormal
-            font.weight: Font.DemiBold
-            text: "Connect to Wi-Fi"
-        }
-    }
-
     // Connected Ethernet/Wi-Fi and nearby access points.
     Column {
         objectName: "networkDeviceList"

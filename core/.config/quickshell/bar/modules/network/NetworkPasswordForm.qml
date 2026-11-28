@@ -25,14 +25,7 @@ Column {
         font.pointSize: root.config.textSizeNormal
         font.weight: Font.DemiBold
         elide: Text.ElideRight
-        text: root.ssid
-    }
-
-    Text {
-        renderType: Text.NativeRendering
-        color: root.config.muted
-        font.pointSize: root.config.textSizeSmall
-        text: "Enter network password"
+        text: "Connect: " + root.ssid
     }
 
     ShellTextField {
@@ -52,7 +45,7 @@ Column {
         }
         echoMode: TextInput.Password
         passwordCharacter: "•"
-        placeholderText: "Password"
+        placeholderText: "Enter network password"
         font.pointSize: root.config.textSizeNormal
         Keys.onReturnPressed: if (connectButton.enabled)
             root.submitted(text)
