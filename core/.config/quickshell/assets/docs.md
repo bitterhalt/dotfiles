@@ -159,7 +159,7 @@ QtObject {
 
 Quickshell watches QML sources, so edits reload on their own. Since this is QML and not JSON, comments and trailing commas are fine, and a syntax error shows up in the QML logs instead of silently keeping the old list.
 
-Type the keyword or part of the label to find an action. In a category view actions show as `[action] <category>: <label>`, and personal commands get the `utilities-terminal` icon while built-ins use `settings`. A `confirm: true` entry asks Yes/No first. Type `:` to list everything, `:misc` for that personal category, or `:misc notif` to filter inside it. `Ctrl+P` pins the selected command. Pins are stored in `~/.local/share/quickshell-launcher-action-pins.json`. Commands go through the shell, so only add ones you trust.
+Type the keyword or part of the label to find an action. In a category view actions show as `[action] <category>: <label>`, and personal commands get the `utilities-terminal` icon while built-ins use `settings`. A `confirm: true` entry asks Yes/No first. Type `:` to list everything, `:misc` for that personal category, or `:misc notif` to filter inside it. Commands cannot be pinned, and they go through the shell, so only add ones you trust.
 
 While Slimshell is running, scripts can call `~/.config/quickshell/launcher/dmenu-runner`. The [dmenu examples](../README.md#dmenu-mode) show how.
 

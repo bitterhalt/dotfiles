@@ -19,7 +19,7 @@ Item {
         color: root.selected ? root.config.muted : "transparent"
     }
 
-    // Small pin at the right edge of pinned app and command rows.
+    // Small pin at the right edge of pinned app rows.
     Text {
         id: pinMark
 
@@ -27,7 +27,7 @@ Item {
         anchors.right: parent.right
         anchors.rightMargin: root.config.panelPadding
         anchors.verticalCenter: parent.verticalCenter
-        visible: root.entry.pinned === true
+        visible: root.entry.type === "application" && root.entry.pinned === true
         color: root.selected ? root.config.selectionForeground : root.config.muted
         font.family: root.config.iconFontFamily
         font.pointSize: root.config.iconSize * 0.7

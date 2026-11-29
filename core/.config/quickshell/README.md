@@ -60,7 +60,7 @@ Switch modes with the shortcuts below, or cycle with **Ctrl+← / Ctrl+→**.
 
 Type `=1+2` in Apps mode to use the calculator. Plain math works without the prefix. Use `Ctrl+S` or cycle modes to search files.
 
-Press `Ctrl+P` on an app or quick command to pin or unpin it. Pinned items appear first with a pin and are stored in `~/.local/share/quickshell-launcher-action-pins.json` and `~/.local/share/quickshell-launcher-pins.json`.
+Press `Ctrl+P` on an app to pin or unpin it. Pinned apps appear first with a pin and are stored in `~/.local/share/quickshell-launcher-pins.json`. Commands cannot be pinned.
 
 ## Dmenu mode
 
