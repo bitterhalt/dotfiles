@@ -180,47 +180,44 @@ FocusScope {
                 label: "Sunset"
                 value: root.weatherData.data.sunset || ""
             }
-        }
 
-        Rectangle {
-            Layout.fillWidth: true
-            implicitHeight: 28
-            radius: root.config.popupRadius
-            color: Qt.alpha(root.config.selectionBackground, 0.12)
+            RowLayout {
+                Layout.columnSpan: 2
+                Layout.fillWidth: true
+                Layout.minimumWidth: 0
+                Layout.preferredHeight: 20
+                spacing: 5
 
-            Item {
-                anchors.fill: parent
-
-                Label {
+                Icon {
                     objectName: "weatherMoonIcon"
                     visible: !!root.weatherData.data.moon
-                    anchors.left: parent.left
-                    anchors.leftMargin: 10
-                    anchors.verticalCenter: parent.verticalCenter
                     text: root.weatherData.data.moon ? root.weatherData.data.moon.icon : ""
+                    font.family: root.config.textFontFamily
                     font.pointSize: root.moonIconSize * 1.30
                 }
 
                 Label {
+                    text: "Moon"
+                    color: root.config.muted
+                    font.pointSize: root.config.textSizeSmall
+                }
+
+                Label {
                     objectName: "weatherMoonName"
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    anchors.verticalCenter: parent.verticalCenter
-                    width: Math.max(0, parent.width - 88)
+                    Layout.fillWidth: true
+                    Layout.minimumWidth: 0
                     horizontalAlignment: Text.AlignHCenter
-                    elide: Text.ElideMiddle
+                    elide: Text.ElideRight
                     font.pointSize: root.config.textSizeSmall
                     text: root.weatherData.data.moon ? root.weatherData.data.moon.name : "Moon information unavailable"
-                    font.family: root.config.textFontFamily
                 }
 
                 Label {
                     objectName: "weatherMoonIllumination"
-                    anchors.right: parent.right
-                    anchors.rightMargin: 10
-                    anchors.verticalCenter: parent.verticalCenter
-                    width: 34
+                    Layout.preferredWidth: 34
+                    Layout.rightMargin: 6
                     horizontalAlignment: Text.AlignRight
-                    font.pointSize: root.config.textSizeMedium
+                    font.pointSize: root.config.textSizeSmall
                     text: root.weatherData.data.moon ? root.weatherData.data.moon.illumination + "%" : ""
                 }
             }
