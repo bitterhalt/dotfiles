@@ -17,6 +17,9 @@ FocusScope {
 
     signal closeRequested
 
+    // Forecast visibility survives popup recreation; popups are destroyed on close.
+    property bool forecastExpanded: false
+
     // Detail rows live in a two-column uniform grid inside the content
     // margins. Derive their value cap from the fixed popup width: reading any
     // layout-managed width back into a layout child makes Qt abort with
@@ -223,23 +226,18 @@ FocusScope {
             }
         }
 
-        RowLayout {
-            Layout.fillWidth: true
-            spacing: 10
+        ExpanderHeader {
+            id: forecastToggle
 
-            Label {
-                renderType: Text.NativeRendering
-                text: "7-DAY FORECAST"
-                color: root.config.muted
-                font.weight: Font.DemiBold
-                font.pointSize: root.config.textSizeSmall
-            }
-
-            Separator {}
+            objectName: "weatherForecastToggle"
+            config: root.config
+            text: "7-DAY FORECAST"
+            expanded: root.forecastExpanded
+            onToggled: root.forecastExpanded = !root.forecastExpanded
         }
 
         Repeater {
-            model: root.weatherData.data.forecast || []
+            model: root.forecastExpanded ? (root.weatherData.data.forecast || []) : []
 
             delegate: Rectangle {
                 id: forecastRow

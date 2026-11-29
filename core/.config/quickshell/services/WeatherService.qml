@@ -14,6 +14,7 @@ Item {
     readonly property bool refreshing: weatherProcess.running
     readonly property string scriptPath: Quickshell.env("HOME") + "/.config/quickshell/weather/weather.py"
     property bool replyReceived: false
+    property bool forecastExpanded: false
 
     function refresh(force): void {
         if (refreshing)

@@ -36,6 +36,8 @@ ItemRevealer {
         WeatherPopup {
             config: root.config
             weatherData: root.weatherData
+            forecastExpanded: root.weatherData.forecastExpanded
+            onForecastExpandedChanged: root.weatherData.forecastExpanded = forecastExpanded
             onCloseRequested: root.popupManager.closeHost("weather")
         }
     }
