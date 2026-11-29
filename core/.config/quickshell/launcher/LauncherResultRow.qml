@@ -28,6 +28,7 @@ Item {
         anchors.rightMargin: root.config.panelPadding
         anchors.verticalCenter: parent.verticalCenter
         visible: root.entry.type === "application" && root.entry.pinned === true
+        renderType: Text.NativeRendering
         color: root.selected ? root.config.selectionForeground : root.config.muted
         font.family: root.config.iconFontFamily
         font.pointSize: root.config.iconSize * 0.7
@@ -46,6 +47,7 @@ Item {
         color: root.selected ? root.config.selectionForeground : root.config.muted
         font.family: root.config.textFontFamily
         font.pointSize: root.config.textSizeSmall
+        renderType: Text.NativeRendering
         text: root.numberShortcut
     }
 
@@ -63,6 +65,7 @@ Item {
         anchors.leftMargin: root.config.panelPadding
         anchors.verticalCenter: parent.verticalCenter
         visible: root.entry.type === "calculator" || root.entry.type === "file" || root.entry.type === "emoji"
+        renderType: Text.NativeRendering
         color: root.selected ? root.config.selectionForeground : root.config.selectionBackground
         font.family: root.entry.type === "emoji" ? root.config.textFontFamily : root.config.iconFontFamily
         font.pointSize: root.entry.type === "emoji" ? root.config.iconSize * 1.5 : root.config.iconSize
