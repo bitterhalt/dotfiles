@@ -19,6 +19,32 @@ local function workspace_has_windows(name)
 	return false
 end
 
+-- Switch to a named workspace, spawning a single program in it the first time.
+-- Reused afterwards as long as the workspace still has a window.
+local function open_workspace(name, args, cwd)
+	return wezterm.action_callback(function(window, pane)
+		if pane:get_domain_name() ~= "unix" then
+			return
+		end
+
+		if workspace_has_windows(name) then
+			window:perform_action(act.SwitchToWorkspace({ name = name }), pane)
+		else
+			window:perform_action(
+				act.SwitchToWorkspace({
+					name = name,
+					spawn = {
+						domain = { DomainName = "unix" },
+						cwd = cwd,
+						args = args,
+					},
+				}),
+				pane
+			)
+		end
+	end)
+end
+
 function M.setup(config)
 	config.keys = {
 		-- Zoom: toggle the focused pane to fill the tab (tmux-style)
@@ -42,7 +68,7 @@ function M.setup(config)
 		{ key = "s", mods = "CTRL|SHIFT", action = act.Search("CurrentSelectionOrEmptyString") },
 
 		-- Action launcher
-		{ key = "l", mods = "ALT", action = wezterm.action.ShowLauncher },
+		{ key = "l", mods = "ALT", action = act.ShowLauncher },
 
 		-- Close current pane without asking
 		{ key = "q", mods = "CTRL|SHIFT", action = act.CloseCurrentPane({ confirm = false }) },
@@ -65,11 +91,11 @@ function M.setup(config)
 		{ key = "b", mods = "CTRL|SHIFT", action = act.RotatePanes("CounterClockwise") },
 		{ key = "s", mods = "ALT", action = act.PaneSelect({ mode = "SwapWithActive" }) },
 
-		-- Workspaces: cycle forward
+		-- Workspaces: cycle (only active in "unix" domain)
 		{ key = "PageUp", mods = "CTRL|SHIFT", action = only_in_unix(act.SwitchWorkspaceRelative(1)) },
 		{ key = "PageDown", mods = "CTRL|SHIFT", action = only_in_unix(act.SwitchWorkspaceRelative(-1)) },
 
-		-- Workspace selector - only active in "unix" domain)
+		-- Workspace selector (only active in "unix" domain)
 		{
 			key = "w",
 			mods = "CTRL|SHIFT",
@@ -131,60 +157,14 @@ function M.setup(config)
 			})),
 		},
 
-		-- Switch to monitoring workspace (btop inside "unix" domain).
-		{
-			key = "m",
-			mods = "CTRL|SHIFT",
-			action = wezterm.action_callback(function(window, pane)
-				if pane:get_domain_name() ~= "unix" then
-					return
-				end
+		-- Monitoring workspace: btop
+		{ key = "m", mods = "CTRL|SHIFT", action = open_workspace("monitoring", { "btop" }) },
 
-				if not workspace_has_windows("monitoring") then
-					window:perform_action(
-						act.SwitchToWorkspace({
-							name = "monitoring",
-							spawn = {
-								domain = { DomainName = "unix" },
-								args = { "btop" },
-							},
-						}),
-						pane
-					)
-				else
-					window:perform_action(act.SwitchToWorkspace({ name = "monitoring" }), pane)
-				end
-			end),
-		},
-
-		-- Dotfiles workspace (lazy build, reused once it has a window)
+		-- Dotfiles workspace: opencode in the dotfiles repo
 		{
 			key = "d",
 			mods = "CTRL|SHIFT",
-			action = wezterm.action_callback(function(window, pane)
-				if pane:get_domain_name() ~= "unix" then
-					return
-				end
-
-				local dir = wezterm.home_dir .. "/Documents/projects/dotfiles"
-
-				if not workspace_has_windows("dotfiles") then
-					local _, left_pane, mux_win = wezterm.mux.spawn_window({
-						domain = { DomainName = "unix" },
-						cwd = dir,
-						args = { "opencode" },
-					})
-					mux_win:set_workspace("dotfiles")
-
-					left_pane:split({
-						direction = "Right",
-						cwd = dir,
-						args = { "nvim" },
-					})
-				end
-
-				window:perform_action(act.SwitchToWorkspace({ name = "dotfiles" }), pane)
-			end),
+			action = open_workspace("dotfiles", { "opencode" }, wezterm.home_dir .. "/Documents/projects/dotfiles"),
 		},
 	}
 end
