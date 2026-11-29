@@ -423,9 +423,24 @@ Item {
     }
 
     function activateSelected(): void {
-        if (selectedIndex < 0 || selectedIndex >= results.length)
+        activateIndex(selectedIndex);
+    }
+
+    // Ctrl+1..7: launch the numbered application result without moving the
+    // selection, so quick picks stay close to typing.
+    function activateShortcut(number): void {
+        if (mode !== "apps" || number < 1 || number > maxVisibleRows)
             return;
-        const item = results[selectedIndex];
+        const index = number - 1;
+        if (index >= results.length || results[index].type !== "application")
+            return;
+        activateIndex(index);
+    }
+
+    function activateIndex(index): void {
+        if (index < 0 || index >= results.length)
+            return;
+        const item = results[index];
 
         if (item.type === "dmenu") {
             submitDmenu(item.text, item.index);
@@ -744,6 +759,12 @@ Item {
                         root.close();
                         event.accepted = true;
                         break;
+                    default:
+                        if (control && event.key >= Qt.Key_1 && event.key <= Qt.Key_7) {
+                            root.activateShortcut(event.key - Qt.Key_0);
+                            event.accepted = true;
+                        }
+                        break;
                     }
                 }
                 Component.onCompleted: forceActiveFocus()
@@ -785,6 +806,7 @@ Item {
                     width: ListView.view.width
                     height: root.rowHeight
                     selected: index === root.selectedIndex
+                    numberShortcut: root.mode === "apps" && modelData.type === "application" && index < root.maxVisibleRows ? index + 1 : 0
                 }
             }
 

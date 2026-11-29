@@ -10,6 +10,8 @@ Item {
     required property var config
     required property var entry
     property bool selected: false
+    // 1-based Ctrl+<n> hint; 0 hides it.
+    property int numberShortcut: 0
 
     Rectangle {
         anchors.fill: parent
@@ -30,6 +32,21 @@ Item {
         font.family: root.config.iconFontFamily
         font.pointSize: root.config.iconSize * 0.7
         text: "󰐃"
+    }
+
+    // Ctrl+<n> hint sits just inside the pin so the pin keeps the edge.
+    Text {
+        id: numberTip
+
+        objectName: "launcherShortcutNumber"
+        anchors.right: parent.right
+        anchors.rightMargin: root.config.panelPadding + (pinMark.visible ? pinMark.implicitWidth + root.config.spacingControl : 0)
+        anchors.verticalCenter: parent.verticalCenter
+        visible: root.numberShortcut > 0
+        color: root.selected ? root.config.selectionForeground : root.config.muted
+        font.family: root.config.textFontFamily
+        font.pointSize: root.config.textSizeSmall
+        text: root.numberShortcut
     }
 
     IconImage {
@@ -56,8 +73,8 @@ Item {
         anchors.left: parent.left
         anchors.leftMargin: root.entry.type === "dmenu" ? root.config.panelPadding : root.config.panelPadding + 26 + root.config.spacingControl
         anchors.right: parent.right
-        // Long names elide before reaching the pin.
-        anchors.rightMargin: root.config.panelPadding + (pinMark.visible ? pinMark.implicitWidth + root.config.spacingControl : 0)
+        // Long names elide before reaching the shortcut hint and pin.
+        anchors.rightMargin: root.config.panelPadding + (numberTip.visible ? numberTip.implicitWidth + root.config.spacingControl : 0) + (pinMark.visible ? pinMark.implicitWidth + root.config.spacingControl : 0)
         anchors.verticalCenter: parent.verticalCenter
         spacing: 0 // Keep the paired title/status lines compact, like device rows.
 
