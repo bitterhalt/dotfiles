@@ -80,7 +80,10 @@ Item {
         Row {
             id: revealRow
 
-            x: revealClip.width - implicitWidth
+            // Pin the revealed content to the clip edge that stays put: the
+            // right edge when revealing left, the left edge when revealing
+            // right. Pinning to the growing edge slides text under the clip.
+            x: root.revealToLeft ? revealClip.width - implicitWidth : 0
             anchors.verticalCenter: parent.verticalCenter
             spacing: root.spacing
         }

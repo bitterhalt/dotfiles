@@ -7,6 +7,8 @@ import "../../../weather"
 ItemRevealer {
     id: root
 
+    revealDuration: 160
+
     required property var popupManager
     required property var weatherData
     required property var uiService
