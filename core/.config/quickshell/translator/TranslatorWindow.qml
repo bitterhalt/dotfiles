@@ -267,6 +267,12 @@ PanelWindow {
         }
 
         Shortcut {
+            sequence: "Ctrl+Tab"
+            enabled: root.picker === ""
+            onActivated: root.swapLanguages()
+        }
+
+        Shortcut {
             sequence: "Ctrl+Shift+C"
             onActivated: root.copyResult()
         }
@@ -310,7 +316,7 @@ PanelWindow {
                     config: root.config
                     anchorItem: swapButton
                     shown: swapButton.hovered && swapButton.enabled
-                    text: "Swap languages and input/output"
+                    text: "Swap languages and input/output · Ctrl+Tab"
                 }
                 enabled: !root.busy && root.picker === "" && (root.sourceLanguage !== "" || root.detectedLanguage !== "")
                 onClicked: root.swapLanguages()
