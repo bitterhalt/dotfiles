@@ -82,6 +82,8 @@ Follow the [installation guide](assets/docs.md) for dependencies, Niri startup, 
 qs -p "$HOME/.config/quickshell" --no-detailed-logs
 ```
 
+The [shell guide](assets/guide.md) lists every IPC call and walks through the launcher. `Mod+F1` opens it in a terminal.
+
 ## Structure
 
 ```text

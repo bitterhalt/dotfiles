@@ -54,12 +54,12 @@ _Generated automatically from `~/.config/niri/binds.kdl`._
 | `Mod+Ctrl+W` | Display Weather |
 | `Mod+D` | Run Application Launcher |
 | `Mod+Escape` | Open Power Menu |
-| `Mod+F1` | Open Quickshell Settings |
+| `Mod+F1` | Open Shell Guide |
 | `Mod+F3` | Launch program |
 | `Mod+F4` | Process Killer |
 | `Mod+F5` | Passwords and AUTH |
 | `Mod+N` | Browse Notes |
-| `Mod+S` | Find Files |
+| `Mod+S` | Open Quickshell Settings |
 | `Mod+Shift+D` | Run Launcher |
 
 ## Submaps
