@@ -8,14 +8,6 @@ My Arch Linux setup: [Niri](https://github.com/YaLTeR/niri) with my [Quickshell]
   <img src=".assets/desk.png" alt="Desktop" width="100%">
 </p>
 
-## Philosophy
-
-- **Keyboard driven.** If a widget has buttons, it must also work from the keyboard.
-- **Less clutter.** A clear working environment, no giant menus.
-- **Simplicity.** Small scripts and plain config files over big frameworks.
-- **Speed before eye candy.** This is a working environment, not unixporn.
-
-  
 ## Stack
 
 |               |                                                                            |
