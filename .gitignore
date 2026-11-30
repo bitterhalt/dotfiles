@@ -17,6 +17,8 @@ apps/.config/opencode/skills/*/.git/
 bin/.local/bin/appimages
 bin/.local/share/applications/mimeinfo.cache
 bin/.local/share/applications/userapp-*.desktop
+bin/.local/bin/linecast
+bin/.local/bin/yle-dl
 brave*
 core/.config/environment.d/40-private.conf
 core/.config/quickshell/lock-test.qml
