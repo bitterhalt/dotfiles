@@ -6,6 +6,7 @@ import QtQuick
 // inline category field.
 QtObject {
     readonly property var actions: [
+        // CMD
         {
             category: "cmd",
             label: "Run Hellwal",
@@ -62,6 +63,7 @@ QtObject {
             command: "wezterm_run --class pop-upgrade -e sup",
             confirm: false
         },
+        // SETTINGS
         {
             category: "settings",
             label: "Niri Settings",
@@ -104,6 +106,7 @@ QtObject {
             command: "$TERMINAL -e nvim ~/.config/quickshell/launcher/UserActions.qml",
             confirm: false
         },
+        // SYS
         {
             category: "sys",
             label: "Bluetooth Off",
