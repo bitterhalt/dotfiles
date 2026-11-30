@@ -15,7 +15,7 @@ Item {
     required property var targetScreen
     required property bool barVisible
 
-    // Match ZenCard's inset and translucent surface.
+    // Match ZenCard's inset; the surface opacity comes from Settings.
     readonly property int horizontalPadding: 24
     readonly property int verticalPadding: 12
 
@@ -85,8 +85,7 @@ Item {
 
             Rectangle {
                 anchors.fill: parent
-                color: osd.config.bg
-                opacity: 0.8
+                color: Qt.alpha(osd.config.bg, osd.config.bg.a * osd.config.osdOpacity)
                 radius: osd.config.popupRadius
             }
 

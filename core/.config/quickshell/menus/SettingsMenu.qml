@@ -11,7 +11,8 @@ import Quickshell.Wayland
 // Pages are described by data (`pages`) and drawn by the same delegate. Most apply
 // instantly through Settings.setValue() / SettingsService. Two pages are saved with
 // Apply instead: Idle (custom timeouts, validated together) and Theming (`staged`:
-// rows edit a draft, because saving regenerates the Hellwal colors).
+// color rows edit a draft, because saving regenerates the Hellwal colors; rows
+// marked `live`, such as opacity, bypass the draft and save immediately).
 Item {
     id: root
 
@@ -110,10 +111,17 @@ Item {
             pageRows[target].forceActiveFocus(Qt.TabFocusReason);
     }
 
-    // Staged pages read and write the draft, workspace layout and bar
-    // visibility live in SettingsService, everything else in Settings.
+    // Rows marked live skip the staged draft and save immediately.
+    function isLive(name) {
+        const row = current.rows.find(entry => entry.name === name);
+        return row !== undefined && row.live === true;
+    }
+
+    // Staged pages read and write the draft unless a row is live; workspace
+    // layout and bar visibility live in SettingsService, everything else in
+    // Settings.
     function valueOf(name) {
-        if (staged)
+        if (staged && !isLive(name))
             return draft[name];
         if (name === "workspaceLayout")
             return settingsService.workspaceLayout;
@@ -123,7 +131,7 @@ Item {
     }
 
     function save(name, value) {
-        if (staged) {
+        if (staged && !isLive(name)) {
             errorText = "";
             draft = Object.assign({}, draft, {
                 [name]: value

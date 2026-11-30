@@ -111,6 +111,7 @@ Item {
             PanelSurface {
                 anchors.fill: parent
                 config: osd.config
+                surfaceOpacity: osd.config.osdOpacity
 
                 VolumeMeter {
                     objectName: "osdVolumeMeter"

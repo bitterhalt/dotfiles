@@ -38,13 +38,19 @@ PanelWindow {
 
     screen: targetScreen
     implicitHeight: config.barHeight
-    color: config.bg
+    color: "transparent"
     WlrLayershell.namespace: "slim-bar"
 
     anchors {
         top: true
         left: true
         right: true
+    }
+
+    // Keep the window buffer transparent; the fill below owns the bar opacity.
+    Rectangle {
+        anchors.fill: parent
+        color: Qt.alpha(barWindow.config.bg, barWindow.config.bg.a * barWindow.config.barOpacity)
     }
 
     PopupManager {

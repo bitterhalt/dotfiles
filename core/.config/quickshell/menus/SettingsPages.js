@@ -60,7 +60,7 @@ var pages = [
         id: "theming",
         label: "Theming",
         icon: "󰃣",
-        hint: "Colors are generated from the current wallpaper",
+        hint: "Colors are generated from the current wallpaper. Opacity applies immediately.",
         staged: true,
         rows: [
             {
@@ -128,6 +128,20 @@ var pages = [
                     name: "hellwalBackgroundMode",
                     value: "fixed"
                 }
+            },
+            {
+                kind: "number",
+                name: "barOpacity",
+                label: "Bar opacity",
+                live: true,
+                decimals: 2
+            },
+            {
+                kind: "number",
+                name: "osdOpacity",
+                label: "OSD opacity",
+                live: true,
+                decimals: 2
             }
         ]
     },

@@ -15,7 +15,7 @@ SettingRow {
     signal saveRequested(string name, var nextValue)
 
     readonly property string kind: modelData.kind
-    readonly property bool isText: kind === "text" || kind === "integer" || kind === "list"
+    readonly property bool isText: kind === "text" || kind === "integer" || kind === "number" || kind === "list"
     readonly property var range: Schema.bounds(modelData.name) || [-1e9, 1e9]
 
     label: modelData.label
@@ -31,6 +31,10 @@ SettingRow {
     }
 
     function formatText(kind, value) {
+        if (kind === "number") {
+            const number = Number(value);
+            return Number.isFinite(number) ? number.toFixed(root.modelData.decimals || 0) : "";
+        }
         if (kind === "list")
             return Array.isArray(value) ? value.join(", ") : "";
         return value === undefined || value === null ? "" : String(value);
@@ -39,6 +43,13 @@ SettingRow {
     function parseText(kind, text) {
         if (kind === "integer")
             return /^\d+$/.test(text.trim()) ? Number(text) : NaN;
+        if (kind === "number") {
+            const trimmed = text.trim();
+            if (trimmed === "")
+                return NaN;
+            const number = Number(trimmed);
+            return Number.isFinite(number) ? number : NaN;
+        }
         if (kind === "list")
             return text.split(",").map(item => item.trim()).filter(item => item !== "");
         return text;

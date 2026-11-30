@@ -7,6 +7,8 @@ const fields = {
     fontScale: ["appearance", "fontScale", 1, "number", 0.5, 3],
     iconScale: ["appearance", "iconScale", 1, "number", 0.5, 3],
     iconFontFamily: ["appearance", "iconFontFamily", "Symbols Nerd Font Mono", "string"],
+    barOpacity: ["appearance", "barOpacity", 1, "number", 0, 1],
+    osdOpacity: ["appearance", "osdOpacity", 1, "number", 0, 1],
     barHeight: ["bar", "height", 32, "integer", 16, 128],
     showTray: ["bar", "showTray", true, "boolean"],
     clockFormat: ["clock", "format", "HH:mm", "string"],

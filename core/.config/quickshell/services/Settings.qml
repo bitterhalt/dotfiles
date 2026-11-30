@@ -13,6 +13,8 @@ Item {
     readonly property real fontScale: values.fontScale
     readonly property real iconScale: values.iconScale
     readonly property string iconFontFamily: values.iconFontFamily
+    readonly property real barOpacity: values.barOpacity
+    readonly property real osdOpacity: values.osdOpacity
     readonly property real maxVolume: values.maxVolume
     readonly property int barHeight: values.barHeight
     readonly property bool showTray: values.showTray
