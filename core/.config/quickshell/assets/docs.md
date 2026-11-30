@@ -24,7 +24,7 @@ Only install the extras for features you'll use:
 | Audio card profiles        | `pactl` and PipeWire's PulseAudio compatibility service                   |
 | Removable drives           | `udisks2` (`udisksctl`) and `lsblk`; `xdg-open` to open mountpoints       |
 | Screen recording           | `gpu-screen-recorder`, `notify-send`                                      |
-| Wallpaper picker           | Python 3, ImageMagick (`magick`); Hellwal for generated colors            |
+| Wallpaper picker           | Python 3, ImageMagick (`magick`), `awww`; Hellwal for generated colors    |
 | Translation                | Python 3, `wl-copy`, and a DeepL API key                                  |
 | Locking and suspension     | Linux-PAM, Bash and systemd/logind; see the lock-screen check below       |
 
@@ -107,9 +107,11 @@ spawn-at-startup "wl-paste" "--type" "image" "--watch" "cliphist" "store"
 
 ### Wallpaper and colors
 
-Images go in `~/Pictures/wallpaper`. Quickshell draws the wallpaper itself, in `services/WallpaperService.qml` and `wallpaper/WallpaperLayer.qml`, and makes a blurred `overview` copy for niri. You only need this one layer rule. Scripts can force a redraw with `qs ipc call bg reload`:
+Images go in `~/Pictures/wallpaper`. The helper updates the desktop and a blurred `overview` copy for niri, so it needs two awww daemons. `awww.sh` starts both:
 
 ```kdl
+spawn-sh-at-startup "awww.sh"
+
 layer-rule {
     match namespace="overview"
     place-within-backdrop true

@@ -16,8 +16,7 @@ function with_image(fn)
 	end
 end
 
--- Set the wallpaper through the Quickshell helper, then redraw the
--- wallpaper layers (WallpaperService, `qs ipc call bg reload`).
+-- Set the wallpaper through the Quickshell helper (it drives awww and Hellwal).
 function set_wallpaper()
 	local image = current_image()
 	if not image or not image.path then
@@ -26,8 +25,7 @@ function set_wallpaper()
 
 	os.execute(string.format(
 		"( out=$(python3 ~/.config/quickshell/wallpaper/wallpaper-helper.py apply %s 2>&1)"
-			.. " || { notify-send 'Wallpaper failed' \"$out\"; exit 1; };"
-			.. " qs ipc call bg reload ) >/dev/null 2>&1 &",
+			.. " || notify-send 'Wallpaper failed' \"$out\" ) >/dev/null 2>&1 &",
 		shellescape(image.path)
 	))
 	swayimg.text.status = "Setting wallpaper..."

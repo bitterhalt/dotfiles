@@ -217,10 +217,8 @@ def apply_wallpaper(
             [
                 "magick",
                 str(staged / "wallpaper.png"),
-                "-resize",
-                "25%",
                 "-blur",
-                "0x14",
+                "0x55",
                 "-modulate",
                 "80",
                 str(staged / "lockscreen.png"),
@@ -228,7 +226,18 @@ def apply_wallpaper(
         )
         os.replace(staged / "wallpaper.png", wallpaper)
         os.replace(staged / "lockscreen.png", lockscreen)
-    # The Quickshell WallpaperService reloads the layers once this helper replies.
+    run(
+        [
+            "awww",
+            "img",
+            str(wallpaper),
+            "--transition-type=any",
+            "--transition-step=60",
+            "--transition-fps=60",
+            "--transition-duration=.7",
+        ]
+    )
+    run(["awww", "img", "-n", "overview", str(lockscreen), "--transition-type=none"])
     if hellwal:
         refresh_hellwal(
             wallpaper,
