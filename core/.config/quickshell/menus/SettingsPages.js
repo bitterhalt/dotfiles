@@ -132,16 +132,11 @@ var pages = [
             {
                 kind: "number",
                 name: "barOpacity",
-                label: "Bar opacity",
+                label: "Bar / OSD opacity",
                 live: true,
-                decimals: 2
-            },
-            {
-                kind: "number",
-                name: "osdOpacity",
-                label: "OSD opacity",
-                live: true,
-                decimals: 2
+                decimals: 2,
+                fieldWidth: 96,
+                also: ["osdOpacity"]
             }
         ]
     },

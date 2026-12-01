@@ -138,6 +138,19 @@ Item {
             });
             return true;
         }
+        // Rows with `also` write several settings from one control, such as the
+        // combined bar/OSD opacity, in a single validated file write.
+        const row = current.rows.find(entry => entry.name === name);
+        const companions = row && Array.isArray(row.also) ? row.also : [];
+        if (companions.length > 0) {
+            const pairs = {
+                [name]: value
+            };
+            for (const companion of companions)
+                pairs[companion] = value;
+            errorText = config.setValues(pairs);
+            return errorText === "";
+        }
         if (name === "workspaceLayout")
             errorText = settingsService.saveWorkspaceLayout(value);
         else if (name === "barVisible")

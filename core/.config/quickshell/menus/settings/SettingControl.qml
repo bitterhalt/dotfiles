@@ -17,6 +17,7 @@ SettingRow {
     readonly property string kind: modelData.kind
     readonly property bool isText: kind === "text" || kind === "integer" || kind === "number" || kind === "list"
     readonly property var range: Schema.bounds(modelData.name) || [-1e9, 1e9]
+    readonly property real fieldWidth: modelData.fieldWidth !== undefined ? modelData.fieldWidth : modelData.wide ? 280 : 160
 
     label: modelData.label
     stacked: kind === "list"
@@ -27,7 +28,7 @@ SettingRow {
             return 32;
         if (kind === "choice")
             return 176;
-        return isText && !stacked ? (modelData.wide ? 280 : 160) : 0;
+        return isText && !stacked ? fieldWidth : 0;
     }
 
     function formatText(kind, value) {
@@ -109,7 +110,7 @@ SettingRow {
         visible: root.isText
         x: root.stacked ? 0 : parent.width - width
         y: root.stacked ? root.stackedOffset : (parent.height - height) / 2
-        width: root.stacked ? parent.width : root.modelData.wide ? 280 : 160
+        width: root.stacked ? parent.width : root.fieldWidth
         height: root.stacked ? root.stackedHeight : 28
         config: root.config
         wrapMode: root.stacked ? TextInput.Wrap : TextInput.NoWrap

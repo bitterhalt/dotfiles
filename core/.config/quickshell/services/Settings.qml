@@ -57,12 +57,23 @@ Item {
     // Settings menu entry point: validate, apply and save one value.
     // Returns an error message, or "" on success.
     function setValue(name, value) {
-        let error = Schema.check(name, value);
-        if (error !== "")
-            return error;
+        return setValues({
+            [name]: value
+        });
+    }
+
+    // Validates every entry before writing, so paired settings either both
+    // change or neither does, and the file is written once.
+    function setValues(pairs) {
+        for (const name in pairs) {
+            const error = Schema.check(name, pairs[name]);
+            if (error !== "")
+                return error;
+        }
         const next = Object.assign({}, values);
-        next[name] = Array.isArray(value) ? value.slice() : value;
-        error = Schema.checkAll(next);
+        for (const name in pairs)
+            next[name] = Array.isArray(pairs[name]) ? pairs[name].slice() : pairs[name];
+        const error = Schema.checkAll(next);
         if (error !== "")
             return error;
         values = next;
