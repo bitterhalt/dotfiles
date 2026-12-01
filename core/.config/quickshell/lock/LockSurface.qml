@@ -4,7 +4,6 @@ import QtQuick.Layouts
 import QtQuick.Window
 import Quickshell
 import Quickshell.Io
-import Quickshell.Wayland
 
 Rectangle {
     id: root

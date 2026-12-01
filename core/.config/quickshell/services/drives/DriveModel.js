@@ -233,10 +233,6 @@ function parseLsblkResult(text) {
     };
 }
 
-function parseLsblk(text) {
-    return parseLsblkResult(text).volumes;
-}
-
 function findVolume(volumes, path) {
     var list = Array.isArray(volumes) ? volumes : [];
     for (var i = 0; i < list.length; i++) {
