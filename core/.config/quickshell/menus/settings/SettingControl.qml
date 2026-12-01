@@ -17,7 +17,18 @@ SettingRow {
     readonly property string kind: modelData.kind
     readonly property bool isText: kind === "text" || kind === "integer" || kind === "number" || kind === "list"
     readonly property var range: Schema.bounds(modelData.name) || [-1e9, 1e9]
-    readonly property real fieldWidth: modelData.fieldWidth !== undefined ? modelData.fieldWidth : modelData.wide ? 280 : 160
+    readonly property real minFieldWidth: 72
+    readonly property real maxFieldWidth: modelData.wide ? 280 : 160
+    // Fit the field to the stored text (plus the text margins) and keep room
+    // for editing; rows can still pin an exact width with `fieldWidth`.
+    readonly property real fieldWidth: {
+        if (modelData.fieldWidth !== undefined)
+            return modelData.fieldWidth;
+        if (!isText)
+            return maxFieldWidth;
+        const content = Math.ceil(contentMetrics.advanceWidth) + 20;
+        return Math.min(maxFieldWidth, Math.max(minFieldWidth, content));
+    }
 
     label: modelData.label
     stacked: kind === "list"
@@ -29,6 +40,13 @@ SettingRow {
         if (kind === "choice")
             return 176;
         return isText && !stacked ? fieldWidth : 0;
+    }
+
+    TextMetrics {
+        id: contentMetrics
+
+        font.pointSize: root.config.textSizeMedium
+        text: root.formatText(root.kind, root.value)
     }
 
     function formatText(kind, value) {
