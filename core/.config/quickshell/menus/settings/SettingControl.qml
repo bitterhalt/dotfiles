@@ -17,7 +17,7 @@ SettingRow {
     readonly property string kind: modelData.kind
     readonly property bool isText: kind === "text" || kind === "integer" || kind === "number" || kind === "list"
     readonly property var range: Schema.bounds(modelData.name) || [-1e9, 1e9]
-    readonly property real minFieldWidth: 72
+    readonly property real minFieldWidth: 48
     readonly property real maxFieldWidth: modelData.wide ? 280 : 160
     // Fit the field to the stored text (plus the text margins) and keep room
     // for editing; rows can still pin an exact width with `fieldWidth`.

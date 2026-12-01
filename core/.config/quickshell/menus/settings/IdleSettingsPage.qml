@@ -68,17 +68,25 @@ Column {
 
             required property var modelData
             property alias value: idleInput.text
+            readonly property real fieldWidth: Math.min(104, Math.max(48, Math.ceil(idleMetrics.advanceWidth) + 20))
 
             config: root.config
             label: modelData.label
-            controlInset: 104
+            controlInset: fieldWidth
+
+            TextMetrics {
+                id: idleMetrics
+
+                font.pointSize: root.config.textSizeMedium
+                text: idleInput.text
+            }
 
             ShellTextField {
                 id: idleInput
 
                 anchors.right: parent.right
                 anchors.verticalCenter: parent.verticalCenter
-                width: 104
+                width: idleRow.fieldWidth
                 implicitHeight: 28
                 config: root.config
                 font.pointSize: root.config.textSizeMedium
