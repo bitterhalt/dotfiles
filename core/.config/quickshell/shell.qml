@@ -14,7 +14,6 @@ import Quickshell.Io
 
 import "components"
 import "services"
-import "recorder"
 import "osd"
 import "bar"
 import "menus"
