@@ -135,7 +135,7 @@ var pages = [
                 label: "Bar / OSD opacity",
                 live: true,
                 decimals: 2,
-                fieldWidth: 96,
+                fieldWidth: 84,
                 also: ["osdOpacity"]
             }
         ]
