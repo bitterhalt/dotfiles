@@ -108,9 +108,16 @@ QtObject {
         },
         {
             category: "settings",
-            label: "Launcher Actions",
-            keyword: "actions",
+            label: "Show Actions",
+            keyword: "showactions",
             command: "$TERMINAL -e nvim ~/.config/quickshell/launcher/UserActions.qml",
+            confirm: false
+        },
+        {
+            category: "settings",
+            label: "New Action",
+            keyword: "newaction",
+            command: "menu_actions",
             confirm: false
         },
         // SYS
@@ -155,6 +162,6 @@ QtObject {
             keyword: "network",
             command: "$TERMINAL -e nmtui",
             confirm: false
-        }
+        },
     ]
 }
