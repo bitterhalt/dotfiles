@@ -5,13 +5,6 @@
 // Values are read and written by SettingsMenu.valueOf()/save().
 var pages = [
     {
-        id: "idle",
-        label: "Idle",
-        icon: "󰤄",
-        custom: true,
-        rows: []
-    },
-    {
         id: "appearance",
         label: "Appearance",
         icon: "󰏘",
@@ -53,6 +46,147 @@ var pages = [
                 name: "popupRadius",
                 label: "Popup radius",
                 suffix: " px"
+            }
+        ]
+    },
+    {
+        id: "audio",
+        label: "Audio",
+        icon: "󰕾",
+        hint: "Values above 100% amplify the signal",
+        rows: [
+            {
+                kind: "stepper",
+                name: "maxVolume",
+                label: "Max volume",
+                step: 0.05,
+                factor: 100,
+                suffix: "%"
+            }
+        ]
+    },
+    {
+        id: "bar",
+        label: "Bar",
+        icon: "󰍜",
+        rows: [
+            {
+                kind: "choice",
+                name: "barVisible",
+                label: "Visibility",
+                options: [
+                    {
+                        value: true,
+                        label: "Shown"
+                    },
+                    {
+                        value: false,
+                        label: "Hidden"
+                    }
+                ]
+            },
+            {
+                kind: "choice",
+                name: "workspaceLayout",
+                label: "Workspace layout",
+                options: [
+                    {
+                        value: "dots",
+                        label: "Dots"
+                    },
+                    {
+                        value: "minimal",
+                        label: "Minimal"
+                    }
+                ]
+            },
+            {
+                kind: "stepper",
+                name: "barHeight",
+                label: "Height",
+                step: 2,
+                suffix: " px"
+            },
+            {
+                kind: "toggle",
+                name: "showTray",
+                label: "Show tray"
+            },
+            {
+                kind: "text",
+                name: "clockFormat",
+                label: "Clock format"
+            },
+            {
+                kind: "text",
+                name: "clockAlternativeFormat",
+                label: "Alternative format"
+            }
+        ]
+    },
+    {
+        id: "bluetooth",
+        label: "Bluetooth",
+        icon: "󰂯",
+        hint: "0 disables a battery notification",
+        rows: [
+            {
+                kind: "stepper",
+                name: "bluetoothBatteryWarningPercent",
+                label: "Battery warning",
+                step: 5,
+                suffix: "%"
+            },
+            {
+                kind: "stepper",
+                name: "bluetoothBatteryCriticalPercent",
+                label: "Battery critical",
+                step: 5,
+                suffix: "%"
+            },
+            {
+                kind: "stepper",
+                name: "bluetoothBatteryRearmMargin",
+                label: "Re-arm margin",
+                step: 5,
+                suffix: "%"
+            }
+        ]
+    },
+    {
+        id: "idle",
+        label: "Idle",
+        icon: "󰤄",
+        custom: true,
+        rows: []
+    },
+    {
+        id: "launcher",
+        label: "Launcher",
+        icon: "󰀻",
+        rows: [
+            {
+                kind: "toggle",
+                name: "launcherEnabled",
+                label: "Launcher enabled"
+            }
+        ]
+    },
+    {
+        id: "notifications",
+        label: "Notifications",
+        icon: "󰂚",
+        hint: "Excluded apps are comma separated app names",
+        rows: [
+            {
+                kind: "integer",
+                name: "notificationHistoryLimit",
+                label: "History limit"
+            },
+            {
+                kind: "list",
+                name: "notificationHistoryExcludedApps",
+                label: "Excluded apps"
             }
         ]
     },
@@ -137,140 +271,6 @@ var pages = [
                 step: 0.05,
                 decimals: 2,
                 also: ["osdOpacity"]
-            }
-        ]
-    },
-    {
-        id: "bar",
-        label: "Bar",
-        icon: "󰍜",
-        rows: [
-            {
-                kind: "choice",
-                name: "barVisible",
-                label: "Visibility",
-                options: [
-                    {
-                        value: true,
-                        label: "Shown"
-                    },
-                    {
-                        value: false,
-                        label: "Hidden"
-                    }
-                ]
-            },
-            {
-                kind: "choice",
-                name: "workspaceLayout",
-                label: "Workspace layout",
-                options: [
-                    {
-                        value: "dots",
-                        label: "Dots"
-                    },
-                    {
-                        value: "minimal",
-                        label: "Minimal"
-                    }
-                ]
-            },
-            {
-                kind: "stepper",
-                name: "barHeight",
-                label: "Height",
-                step: 2,
-                suffix: " px"
-            },
-            {
-                kind: "toggle",
-                name: "showTray",
-                label: "Show tray"
-            },
-            {
-                kind: "text",
-                name: "clockFormat",
-                label: "Clock format"
-            },
-            {
-                kind: "text",
-                name: "clockAlternativeFormat",
-                label: "Alternative format"
-            }
-        ]
-    },
-    {
-        id: "audio",
-        label: "Audio",
-        icon: "󰕾",
-        hint: "Values above 100% amplify the signal",
-        rows: [
-            {
-                kind: "stepper",
-                name: "maxVolume",
-                label: "Max volume",
-                step: 0.05,
-                factor: 100,
-                suffix: "%"
-            }
-        ]
-    },
-    {
-        id: "launcher",
-        label: "Launcher",
-        icon: "󰀻",
-        rows: [
-            {
-                kind: "toggle",
-                name: "launcherEnabled",
-                label: "Launcher enabled"
-            }
-        ]
-    },
-    {
-        id: "notifications",
-        label: "Notifications",
-        icon: "󰂚",
-        hint: "Excluded apps are comma separated app names",
-        rows: [
-            {
-                kind: "integer",
-                name: "notificationHistoryLimit",
-                label: "History limit"
-            },
-            {
-                kind: "list",
-                name: "notificationHistoryExcludedApps",
-                label: "Excluded apps"
-            }
-        ]
-    },
-    {
-        id: "bluetooth",
-        label: "Bluetooth",
-        icon: "󰂯",
-        hint: "0 disables a battery notification",
-        rows: [
-            {
-                kind: "stepper",
-                name: "bluetoothBatteryWarningPercent",
-                label: "Battery warning",
-                step: 5,
-                suffix: "%"
-            },
-            {
-                kind: "stepper",
-                name: "bluetoothBatteryCriticalPercent",
-                label: "Battery critical",
-                step: 5,
-                suffix: "%"
-            },
-            {
-                kind: "stepper",
-                name: "bluetoothBatteryRearmMargin",
-                label: "Re-arm margin",
-                step: 5,
-                suffix: "%"
             }
         ]
     }
