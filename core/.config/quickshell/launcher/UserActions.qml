@@ -9,6 +9,13 @@ QtObject {
         // CMD
         {
             category: "cmd",
+            label: "Set theme",
+            keyword: "theme",
+            command: "menu_theme",
+            confirm: false
+        },
+        {
+            category: "cmd",
             label: "Run Hellwal",
             keyword: "hw",
             command: "hellwal -i ~/.local/share/wall/wallpaper.png --comfort-mode --dark-offset 0.20",
