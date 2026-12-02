@@ -390,7 +390,7 @@ Item {
                 y: popupMotion.contentOffset
             }
             config: root.config
-            contentWidth: 560
+            contentWidth: 460
             padding: 0
             spacing: 0
             focus: true
