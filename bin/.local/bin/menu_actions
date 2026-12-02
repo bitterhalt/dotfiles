@@ -1,0 +1,272 @@
+#!/usr/bin/env python3
+"""Add a personal launcher action to UserActions.qml.
+
+Run without arguments to fill the fields through dmenu, or pass them directly:
+
+    menu_actions "Open notes" notes "nvim ~/notes.md" --category cmd
+"""
+
+import argparse
+import os
+import re
+import shutil
+import subprocess
+import sys
+
+DEFAULT_FILE = "~/.config/quickshell/launcher/UserActions.qml"
+DMENU = os.environ.get("DMENU", "dmenu-runner")
+
+GROUP_RE = re.compile(r"^ {8}//[ \t]+([A-Za-z0-9_-]+)[ \t]*$")
+CLOSE_RE = re.compile(r"^ {4}\][ \t]*$")
+KEYWORD_RE = re.compile(r'keyword:[ \t]*"((?:[^"\\]|\\.)*)"')
+CATEGORY_RE = re.compile(r'category:[ \t]*"((?:[^"\\]|\\.)*)"')
+
+
+def die(message):
+    print(f"menu_actions: {message}", file=sys.stderr)
+    sys.exit(1)
+
+
+def qml_string(value):
+    escaped = (
+        value.replace("\\", "\\\\")
+        .replace('"', '\\"')
+        .replace("\n", "\\n")
+        .replace("\r", "\\r")
+        .replace("\t", "\\t")
+    )
+    return f'"{escaped}"'
+
+
+def run_dmenu(prompt, choices=None):
+    if shutil.which(DMENU) is None:
+        die(f"{DMENU} not found")
+
+    command = [DMENU, "-p", prompt, "--minimal-lines"]
+    if choices is None:
+        # Empty stdin makes dmenu accept typed text (Shift+Enter).
+        text = ""
+    else:
+        text = "\n".join(choices) + "\n"
+
+    result = subprocess.run(command, input=text, text=True, capture_output=True)
+    if result.returncode != 0:
+        sys.exit(0)
+    return result.stdout.rstrip("\n")
+
+
+def ask(prompt):
+    return run_dmenu(prompt)
+
+
+def choose(prompt, choices):
+    return run_dmenu(prompt, choices)
+
+
+def categories_in(lines):
+    """Return unique category values from action definitions, in file order."""
+    categories = []
+    seen = set()
+    for line in lines:
+        if match := CATEGORY_RE.search(line):
+            category = match.group(1)
+            key = category.casefold()
+            if key not in seen:
+                categories.append(category)
+                seen.add(key)
+    return categories
+
+
+def collect(args, lines):
+    label = args.label
+    keyword = args.keyword
+    command = args.command
+
+    if not (label and keyword and command):
+        if args.category is None:
+            options = categories_in(lines) + ["New category…"]
+            category = choose("Category", options)
+            if category == "New category…":
+                category = ask("New category")
+            args.category = category
+
+        if not label:
+            label = ask("Label")
+        if not keyword:
+            keyword = ask("Keyword")
+        if not command:
+            command = ask("Command")
+        if args.confirm is None:
+            args.confirm = (
+                choose("Confirmation", ["No confirmation", "Confirm first"])
+                == "Confirm first"
+            )
+
+    args.category = args.category or "cmd"
+    args.confirm = bool(args.confirm)
+
+    if not label.strip():
+        die("label cannot be empty")
+    if not command.strip():
+        die("command cannot be empty")
+    if not keyword.strip():
+        die("keyword cannot be empty")
+    if re.search(r"\s", keyword):
+        die("keyword cannot contain whitespace")
+    if not args.category.strip():
+        die("category cannot be empty")
+
+    return label.strip(), keyword.strip(), command.strip()
+
+
+def read_lines(path):
+    try:
+        with open(path, encoding="utf-8") as handle:
+            return handle.read().splitlines()
+    except FileNotFoundError:
+        die(f"file not found: {path}")
+
+
+def insert_entry(lines, category, entry):
+    markers = []
+    for index, line in enumerate(lines):
+        if match := GROUP_RE.match(line):
+            markers.append((index, match.group(1)))
+
+    target = next(
+        (index for index, name in markers if name.lower() == category.lower()), None
+    )
+    new_group = target is None
+
+    if new_group:
+        close = next(
+            (
+                index
+                for index in range(len(lines) - 1, -1, -1)
+                if CLOSE_RE.match(lines[index])
+            ),
+            None,
+        )
+        if close is None:
+            die("could not find the actions array in the file")
+        insert_at = close
+    else:
+        insert_at = next((index for index, name in markers if index > target), None)
+        if insert_at is None:
+            insert_at = next(
+                (
+                    index
+                    for index in range(target + 1, len(lines))
+                    if CLOSE_RE.match(lines[index])
+                ),
+                None,
+            )
+        if insert_at is None:
+            die("could not find the end of the category group")
+
+    at_array_end = CLOSE_RE.match(lines[insert_at]) is not None
+
+    # The entry before the insertion point needs a comma if it does not have one.
+    previous = insert_at - 1
+    while previous > 0 and not lines[previous].strip():
+        previous -= 1
+    stripped = lines[previous].rstrip()
+    if stripped.endswith("}") and not stripped.endswith(","):
+        lines[previous] = stripped + ","
+
+    block = []
+    if new_group:
+        block.append(f"        // {category.upper()}")
+    block.extend(entry)
+    if not at_array_end:
+        block[-1] += ","
+
+    lines[insert_at:insert_at] = block
+    return lines
+
+
+def main():
+    parser = argparse.ArgumentParser(
+        description="Add a personal launcher action to UserActions.qml.",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog='Example: menu_actions "Open notes" notes "nvim ~/notes.md" -c cmd',
+    )
+    parser.add_argument("label", nargs="?", help="text shown in the launcher")
+    parser.add_argument("keyword", nargs="?", help="word to type to find the action")
+    parser.add_argument("command", nargs="?", help="shell command to run")
+    parser.add_argument("-c", "--category", help="group to insert into (default: cmd)")
+    parser.add_argument(
+        "--confirm",
+        action="store_true",
+        default=None,
+        help="ask before running the command",
+    )
+    parser.add_argument("--icon", default="", help="optional icon name")
+    parser.add_argument(
+        "-e", "--edit", action="store_true", help="open the file in $EDITOR afterwards"
+    )
+    parser.add_argument(
+        "-l", "--list", action="store_true", help="list existing actions and exit"
+    )
+    parser.add_argument(
+        "-f",
+        "--file",
+        default=DEFAULT_FILE,
+        help=f"actions file (default: {DEFAULT_FILE})",
+    )
+    args = parser.parse_args()
+
+    path = os.path.expanduser(args.file)
+
+    if args.list:
+        lines = read_lines(path)
+        for line in lines:
+            if match := KEYWORD_RE.search(line):
+                print(match.group(1))
+        return
+
+    lines = read_lines(path)
+    label, keyword, command = collect(args, lines)
+    category = args.category.strip()
+    lines = read_lines(path)
+
+    if any(
+        match.group(1) == keyword
+        for line in lines
+        if (match := KEYWORD_RE.search(line))
+    ):
+        die(f'keyword "{keyword}" already exists')
+
+    fields = [
+        f"            category: {qml_string(category)}",
+        f"            label: {qml_string(label)}",
+        f"            keyword: {qml_string(keyword)}",
+        f"            command: {qml_string(command)}",
+        f"            confirm: {'true' if args.confirm else 'false'}",
+    ]
+    if args.icon.strip():
+        fields.append(f"            icon: {qml_string(args.icon.strip())}")
+
+    entry = ["        {"]
+    entry.extend(field + "," for field in fields[:-1])
+    entry.append(fields[-1])
+    entry.append("        }")
+
+    lines = insert_entry(lines, category, entry)
+
+    with open(path, "w", encoding="utf-8") as handle:
+        handle.write("\n".join(lines) + "\n")
+
+    print(f'Added "{label}" ({keyword}) to {path}')
+
+    editor = os.environ.get("VISUAL") or os.environ.get("EDITOR")
+    if args.edit and editor and shutil.which(editor.split()[0]):
+        subprocess.run([*editor.split(), path])
+    elif args.edit:
+        print(
+            "No usable $VISUAL/$EDITOR set; skipped opening the file.", file=sys.stderr
+        )
+
+
+if __name__ == "__main__":
+    main()
