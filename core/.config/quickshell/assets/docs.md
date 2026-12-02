@@ -90,11 +90,11 @@ Startup takes effect on your next session. Don't launch a second copy if one is 
 
 ### Settings
 
-`qs ipc call settings open` brings up the Settings menu, and there's a Settings launcher action too. Pages cover Idle, Appearance, Theming, Bar, Audio, Launcher, Notifications and Bluetooth. Tab walks the page list and the controls. Up/Down flip through sidebar pages and move between fields in a page, Left/Right step a value, Ctrl+Up/Down or Ctrl+J/K change pages from anywhere, and Esc closes. Hit `?` or click `? Help` for the full key list.
+`qs ipc call settings open` brings up the Settings menu, and there's a Settings launcher action too. It is one scrolling list with headings for Appearance, Audio, Bar, Bluetooth, Idle, Launcher, Notifications and Theming. The filter box at the top narrows the list as you type, and Ctrl+F jumps to it. Esc clears the filter first and closes the window when the box is already empty. Tab and Up/Down walk the controls, Left/Right step a value, and Ctrl+J/K jump between sections.
 
-Your choices land in `~/.local/share/quickshell-config.json`, and Slimshell reloads that file when you edit it. Invalid values get replaced with safe defaults, and a malformed JSON file leaves your previous settings alone. No file yet means the built-in defaults apply. `quickshell-settings.json` holds idle timeouts, workspace layout, bar visibility and the Theming color options. On the Theming page, the combined Bar / OSD opacity setting saves immediately. Idle and the color controls need Apply (Ctrl+Enter), and applying colors rebuilds them from the current wallpaper.
+Your choices land in `~/.local/share/quickshell-config.json`, and Slimshell reloads that file when you edit it. Invalid values get replaced with safe defaults, and a malformed JSON file leaves your previous settings alone. No file yet means the built-in defaults apply. `quickshell-settings.json` holds idle timeouts, workspace layout, bar visibility and the Theming color options. In the Theming section, the combined Bar / OSD opacity setting saves immediately. Idle and the color controls need Apply (Ctrl+Enter), and applying colors rebuilds them from the current wallpaper.
 
-The footer shows a tip about the current page and gives way to messages, errors and save confirmations. Power actions sit in the Power menu (`Mod+Escape`) and the launcher.
+A status line under the list carries errors and save confirmations. Power actions sit in the Power menu (`Mod+Escape`) and the launcher.
 
 ### Clipboard history
 

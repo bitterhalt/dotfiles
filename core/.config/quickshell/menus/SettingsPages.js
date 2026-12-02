@@ -1,13 +1,12 @@
 .pragma library
 
-// Page metadata for the settings window: sidebar labels/icons, which pages are
-// saved with Apply (`custom` / `staged`), and the rows each page draws.
+// Section metadata for the settings window: header labels, which sections are
+// saved with Apply (`custom` / `staged`), and the rows each section draws.
 // Values are read and written by SettingsMenu.valueOf()/save().
-var pages = [
+var sections = [
     {
         id: "appearance",
         label: "Appearance",
-        icon: "󰏘",
         rows: [
             {
                 kind: "stepper",
@@ -52,8 +51,6 @@ var pages = [
     {
         id: "audio",
         label: "Audio",
-        icon: "󰕾",
-        hint: "Values above 100% amplify the signal",
         rows: [
             {
                 kind: "stepper",
@@ -68,7 +65,6 @@ var pages = [
     {
         id: "bar",
         label: "Bar",
-        icon: "󰍜",
         rows: [
             {
                 kind: "choice",
@@ -127,8 +123,6 @@ var pages = [
     {
         id: "bluetooth",
         label: "Bluetooth",
-        icon: "󰂯",
-        hint: "0 disables a battery notification",
         rows: [
             {
                 kind: "stepper",
@@ -156,14 +150,14 @@ var pages = [
     {
         id: "idle",
         label: "Idle",
-        icon: "󰤄",
+        // Idle draws its own controls, so the filter needs these terms.
+        keywords: ["lock", "monitors", "suspend", "pause", "timeout"],
         custom: true,
         rows: []
     },
     {
         id: "launcher",
         label: "Launcher",
-        icon: "󰀻",
         rows: [
             {
                 kind: "toggle",
@@ -175,8 +169,6 @@ var pages = [
     {
         id: "notifications",
         label: "Notifications",
-        icon: "󰂚",
-        hint: "Excluded apps are comma separated app names",
         rows: [
             {
                 kind: "integer",
@@ -193,8 +185,6 @@ var pages = [
     {
         id: "theming",
         label: "Theming",
-        icon: "󰃣",
-        hint: "Colors are generated from the current wallpaper. Opacity applies immediately.",
         staged: true,
         rows: [
             {

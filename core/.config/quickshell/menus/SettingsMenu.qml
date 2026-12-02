@@ -7,12 +7,14 @@ import QtQuick
 import Quickshell
 import Quickshell.Wayland
 
-// One settings window: category sidebar on the left, page on the right.
-// Pages are described by data (`pages`) and drawn by the same delegate. Most apply
-// instantly through Settings.setValue() / SettingsService. Two pages are saved with
-// Apply instead: Idle (custom timeouts, validated together) and Theming (`staged`:
-// color rows edit a draft, because saving regenerates the Hellwal colors; rows
-// marked `live`, such as opacity, bypass the draft and save immediately).
+// One settings window: a filter field above a single scrolling list, with each
+// section (Audio, Appearance, …) separated by a rule and heading. Sections are
+// described by data (`sections`) and drawn by the same delegates. Most apply
+// instantly through Settings.setValue() / SettingsService. Two sections are
+// saved with Apply instead: Idle (custom timeouts, validated together) and
+// Theming (`staged`: color rows edit a draft, because saving regenerates the
+// Hellwal colors; rows marked `live`, such as opacity, bypass the draft and
+// save immediately).
 Item {
     id: root
 
@@ -23,43 +25,66 @@ Item {
     required property var targetScreen
     property var menuScreen: null
     property bool opened: false
-    property int page: 0
     property string errorText: ""
     property string noteText: ""
-    property bool helpOpen: false
+    property string filterText: ""
 
-    // Edited values of a staged page; written by Apply, dropped when the page changes.
+    // Edited values of the Theming draft; written by Apply, dropped when the
+    // window closes or the filter changes the visible content.
     property var draft: ({})
     property bool themingPending: false
     property bool themingAttempted: false
-    // Sidebar delegates, kept by index so Up/Down can move focus with the page.
-    property var pageRows: []
-    readonly property var current: pages[page]
-    readonly property bool staged: current.staged === true
-    readonly property var pages: SettingsPages.pages
+    property bool idleAttempted: false
+    // Section delegates, kept by index so the window can scroll to one.
+    property var sectionItems: []
+    // The Idle section draws its own controls; Apply needs to reach it.
+    property var idlePage: null
 
-    function open(screen, pageId) {
+    readonly property var sections: SettingsPages.sections
+    readonly property int visibleSectionCount: {
+        let count = 0;
+        for (const section of sections) {
+            if (sectionMatches(section))
+                count++;
+        }
+        return count;
+    }
+    // Cap the list at most of the screen so the status line stays in view.
+    readonly property real screenHeight: {
+        const screen = menuScreen || targetScreen;
+        return screen ? screen.height : 800;
+    }
+    readonly property real listHeight: {
+        const cap = Math.max(240, screenHeight * 0.8 - filterBar.height - footerItem.height);
+        const minimum = filterText !== "" ? 120 : 0;
+        return Math.min(Math.max(listContent.implicitHeight, minimum), cap);
+    }
+
+    function open(screen, sectionId) {
         menuScreen = screen || targetScreen;
-        helpOpen = false;
-        const index = pages.findIndex(entry => entry.id === pageId);
-        selectPage(index >= 0 ? index : page, true);
+        errorText = "";
+        noteText = "";
+        idleAttempted = false;
+        filterField.text = "";
+        filterText = "";
+        beginDraft();
+        const index = sections.findIndex(entry => entry.id === sectionId);
         opened = true;
-        Qt.callLater(() => card.forceActiveFocus());
+        Qt.callLater(() => {
+            if (index >= 0)
+                scrollToSection(index);
+            else
+                list.contentY = 0;
+            card.forceActiveFocus();
+        });
     }
 
     function close() {
         opened = false;
-        helpOpen = false;
         themingPending = false;
         themingAttempted = false;
-    }
-
-    function toggleHelp() {
-        helpOpen = !helpOpen;
-        if (helpOpen)
-            card.forceActiveFocus();
-        else if (pageRows[page])
-            pageRows[page].forceActiveFocus(Qt.TabFocusReason);
+        idleAttempted = false;
+        noteText = "";
     }
 
     function toggle(screen) {
@@ -75,53 +100,131 @@ Item {
             toggle(targetScreen);
     }
 
-    function selectPage(index, resetDraft) {
-        const next = (index + pages.length) % pages.length;
-        const leavingTheming = pages[page].id === "theming" && next !== page;
-        helpOpen = false;
-        errorText = "";
-        noteText = "";
-        if (leavingTheming) {
-            themingPending = false;
-            themingAttempted = false;
+    function clearFilter() {
+        filterField.text = "";
+        filterText = "";
+        list.contentY = 0;
+    }
+
+    // Section lookup by setting name, used by valueOf()/save() now that there
+    // is no per-page row list.
+    function sectionFor(name) {
+        for (const section of sections) {
+            if (section.rows.some(row => row.name === name))
+                return section;
         }
-        if (pages[next].staged && (next !== page || resetDraft === true))
-            beginDraft();
-        page = next;
+        return undefined;
     }
 
-    function beginDraft() {
-        themingPending = false;
-        themingAttempted = false;
-        draft = {
-            hellwalMode: settingsService.hellwalMode,
-            hellwalDarkOffset: settingsService.hellwalDarkOffset,
-            hellwalBrightOffset: settingsService.hellwalBrightOffset,
-            hellwalGrayScale: settingsService.hellwalGrayScale,
-            hellwalBackgroundMode: settingsService.hellwalBackgroundMode,
-            hellwalBackgroundColor: settingsService.hellwalBackgroundColor
-        };
+    function rowFor(name) {
+        const section = sectionFor(name);
+        return section ? section.rows.find(row => row.name === name) : undefined;
     }
 
-    // Up/Down in the sidebar moves the page and keyboard focus together.
-    function focusPage(index) {
-        const target = Math.max(0, Math.min(pages.length - 1, index));
-        selectPage(target);
-        if (pageRows[target])
-            pageRows[target].forceActiveFocus(Qt.TabFocusReason);
+    function matches(text) {
+        const query = filterText.trim().toLowerCase();
+        return query === "" || String(text).toLowerCase().indexOf(query) >= 0;
+    }
+
+    function headerMatches(section) {
+        if (matches(section.label) || matches(section.id))
+            return true;
+        return section.keywords !== undefined && section.keywords.some(term => matches(term));
+    }
+
+    // A section stays visible when its header or any of its rows match.
+    function sectionMatches(section) {
+        if (filterText.trim() === "" || headerMatches(section))
+            return true;
+        return section.rows.some(row => matches(row.label) || matches(row.name));
+    }
+
+    // Rows keep their conditional visibility, and narrow to matching rows unless
+    // the whole section matched by name.
+    function rowVisible(row, section) {
+        const condition = !row.when || valueOf(row.when.name) === row.when.value;
+        if (!condition)
+            return false;
+        if (filterText.trim() === "" || headerMatches(section))
+            return true;
+        return matches(row.label) || matches(row.name);
+    }
+
+    function clampScroll(y) {
+        return Math.max(0, Math.min(Math.max(0, list.contentHeight - list.height), y));
+    }
+
+    function scrollToSection(index) {
+        const item = sectionItems[index];
+        if (item)
+            list.contentY = clampScroll(item.y - config.panelPadding);
+    }
+
+    // Ctrl+J / Ctrl+K move to the next or previous visible section.
+    function jumpSection(forward) {
+        const visible = [];
+        for (let index = 0; index < sections.length; index++) {
+            if (sectionMatches(sections[index]))
+                visible.push(index);
+        }
+        if (visible.length === 0)
+            return;
+        const anchor = list.contentY + config.panelPadding + 2;
+        let target;
+        if (forward) {
+            target = visible.find(index => sectionItems[index] && sectionItems[index].y > anchor);
+            if (target === undefined)
+                target = visible[0];
+        } else {
+            let previous;
+            for (const index of visible) {
+                if (sectionItems[index] && sectionItems[index].y < anchor - 2)
+                    previous = index;
+                else
+                    break;
+            }
+            target = previous !== undefined ? previous : visible[visible.length - 1];
+        }
+        scrollToSection(target);
+        const item = sectionItems[target];
+        if (item) {
+            const next = item.nextItemInFocusChain(true);
+            if (next)
+                next.forceActiveFocus(Qt.TabFocusReason);
+        }
+    }
+
+    // Keep the focused control inside the visible part of the scrolling list.
+    function ensureFocusVisible() {
+        const item = card.Window.window.activeFocusItem;
+        if (!item)
+            return;
+        const point = item.mapToItem(list.contentItem, 0, 0);
+        if (point.y < 0 || point.y > list.contentHeight)
+            return;
+        const bottom = point.y + item.height;
+        if (point.y < list.contentY)
+            list.contentY = clampScroll(point.y - config.panelPadding);
+        else if (bottom > list.contentY + list.height)
+            list.contentY = clampScroll(bottom - list.height + config.panelPadding);
     }
 
     // Rows marked live skip the staged draft and save immediately.
     function isLive(name) {
-        const row = current.rows.find(entry => entry.name === name);
+        const row = rowFor(name);
         return row !== undefined && row.live === true;
     }
 
-    // Staged pages read and write the draft unless a row is live; workspace
+    function isStaged(name) {
+        const section = sectionFor(name);
+        return section !== undefined && section.staged === true;
+    }
+
+    // Staged rows read and write the draft unless a row is live; workspace
     // layout and bar visibility live in SettingsService, everything else in
     // Settings.
     function valueOf(name) {
-        if (staged && !isLive(name))
+        if (isStaged(name) && !isLive(name))
             return draft[name];
         if (name === "workspaceLayout")
             return settingsService.workspaceLayout;
@@ -131,7 +234,7 @@ Item {
     }
 
     function save(name, value) {
-        if (staged && !isLive(name)) {
+        if (isStaged(name) && !isLive(name)) {
             errorText = "";
             draft = Object.assign({}, draft, {
                 [name]: value
@@ -140,7 +243,7 @@ Item {
         }
         // Rows with `also` write several settings from one control, such as the
         // combined bar/OSD opacity, in a single validated file write.
-        const row = current.rows.find(entry => entry.name === name);
+        const row = rowFor(name);
         const companions = row && Array.isArray(row.also) ? row.also : [];
         if (companions.length > 0) {
             const pairs = {
@@ -160,14 +263,7 @@ Item {
         return errorText === "";
     }
 
-    // Apply button and Ctrl+Enter.
-    function apply() {
-        if (current.id === "idle")
-            applyIdle();
-        else if (current.id === "theming")
-            applyTheming();
-    }
-
+    // Apply buttons and Ctrl+Enter.
     function applyTheming() {
         if (wallpaperController.busy)
             return;
@@ -182,49 +278,71 @@ Item {
     }
 
     function applyIdle() {
+        if (!idlePage)
+            return;
+        idleAttempted = true;
         errorText = idlePage.apply();
         noteText = idlePage.noteText;
+    }
+
+    function applyAll() {
+        applyIdle();
+        if (errorText === "")
+            applyTheming();
+    }
+
+    function beginDraft() {
+        themingPending = false;
+        themingAttempted = false;
+        draft = {
+            hellwalMode: settingsService.hellwalMode,
+            hellwalDarkOffset: settingsService.hellwalDarkOffset,
+            hellwalBrightOffset: settingsService.hellwalBrightOffset,
+            hellwalGrayScale: settingsService.hellwalGrayScale,
+            hellwalBackgroundMode: settingsService.hellwalBackgroundMode,
+            hellwalBackgroundColor: settingsService.hellwalBackgroundColor
+        };
     }
 
     function statusIsError() {
         if (errorText !== "")
             return true;
-        if (current.id === "theming" && themingAttempted)
-            return wallpaperController.errorText !== "";
-        return current.custom === true && idleService.errorText !== "";
+        if (themingAttempted && wallpaperController.errorText !== "")
+            return true;
+        return idleAttempted && idleService.errorText !== "";
     }
 
-    // Real status takes precedence; otherwise show the page's hint.
+    // Real status takes precedence; otherwise stay quiet.
     function statusText() {
         if (errorText !== "")
             return errorText;
-        if (current.id === "theming" && themingAttempted) {
+        if (themingAttempted) {
             if (wallpaperController.busy)
                 return "Generating colors…";
             if (wallpaperController.errorText !== "")
                 return wallpaperController.errorText;
         }
-        if (current.custom === true && idleService.errorText !== "")
+        if (idleAttempted && idleService.errorText !== "")
             return idleService.errorText;
-        if (noteText !== "")
-            return noteText;
-        return current.custom === true ? "30s, 30m, 2h · 0 disables an idle action" : current.hint || "";
+        return noteText;
     }
 
     // Tab order and Up/Down follow the same focus chain.
     function focusStep(forward) {
-        const item = card.Window.activeFocusItem;
+        const item = card.Window.window.activeFocusItem;
         const next = item ? item.nextItemInFocusChain(forward) : null;
         if (next)
             next.forceActiveFocus(forward ? Qt.TabFocusReason : Qt.BacktabFocusReason);
     }
+
+    Component.onCompleted: beginDraft()
 
     // Report the end of a Theming apply once the Hellwal run has finished.
     Connections {
         target: root.wallpaperController
 
         function onBusyChanged() {
-            if (root.wallpaperController.busy || !root.themingPending || root.current.id !== "theming")
+            if (root.wallpaperController.busy || !root.themingPending)
                 return;
             root.themingPending = false;
             root.noteText = root.wallpaperController.errorText === "" ? "Colors updated" : "";
@@ -273,231 +391,202 @@ Item {
                 y: popupMotion.contentOffset
             }
             config: root.config
-            contentWidth: 600
+            contentWidth: 560
             padding: 0
             spacing: 0
             focus: true
 
-            // Up/Down walk the page list from the sidebar, or the page controls
-            // once one has focus (same order as Tab).
+            // Up/Down move through the whole list; typing jumps into the filter.
             Keys.onPressed: event => {
-                if (event.key !== Qt.Key_Up && event.key !== Qt.Key_Down)
-                    return;
-                const forward = event.key === Qt.Key_Down;
-                if (card.activeFocus)
-                    root.selectPage(root.page + (forward ? 1 : -1));
-                else
-                    root.focusStep(forward);
-                event.accepted = true;
+                if (event.key === Qt.Key_Up || event.key === Qt.Key_Down) {
+                    root.focusStep(event.key === Qt.Key_Down);
+                    event.accepted = true;
+                } else if ((event.modifiers & (Qt.ControlModifier | Qt.AltModifier | Qt.MetaModifier)) === 0 && event.text.length === 1 && event.text.charCodeAt(0) >= 32) {
+                    filterField.forceActiveFocus();
+                    filterField.text = filterField.text + event.text;
+                    filterField.cursorPosition = filterField.text.length;
+                    event.accepted = true;
+                }
             }
 
             Shortcut {
                 sequence: "Escape"
                 onActivated: {
-                    if (root.helpOpen)
-                        root.toggleHelp();
+                    if (root.filterText !== "")
+                        root.clearFilter();
                     else
                         root.close();
                 }
             }
 
             Shortcut {
-                sequence: "?"
+                sequence: "Ctrl+F"
                 enabled: root.opened
-                onActivated: root.toggleHelp()
+                onActivated: filterField.forceActiveFocus()
             }
 
             Shortcut {
                 sequences: ["Ctrl+Return", "Ctrl+Enter"]
-                enabled: root.opened && (root.staged || root.current.custom === true) && !(root.staged && root.wallpaperController.busy)
-                onActivated: root.apply()
+                enabled: root.opened
+                onActivated: root.applyAll()
             }
 
-            // Page switching that also works while a text field has focus.
+            // Section jumps that also work while a text field has focus.
             Shortcut {
                 sequences: ["Ctrl+J", "Ctrl+Down"]
-                onActivated: root.selectPage(root.page + 1)
+                onActivated: root.jumpSection(true)
             }
 
             Shortcut {
                 sequences: ["Ctrl+K", "Ctrl+Up"]
-                onActivated: root.selectPage(root.page - 1)
+                onActivated: root.jumpSection(false)
             }
 
-            Row {
-                id: body
+            Item {
+                id: bodyArea
 
                 width: parent.width
-                height: Math.max(sidebar.implicitHeight, root.helpOpen ? helpPanel.implicitHeight + root.config.panelPadding * 2 : pageContent.implicitHeight + root.config.panelPadding * 2)
+                height: filterBar.height + list.height
 
-                Column {
-                    id: sidebar
+                Item {
+                    id: filterBar
 
-                    width: 168
-                    height: parent.height
-                    padding: root.config.panelPadding
-                    spacing: root.config.spacingTight
+                    anchors.top: parent.top
+                    width: parent.width
+                    height: filterField.implicitHeight + root.config.panelPadding * 2
 
-                    Repeater {
-                        model: root.pages
+                    ShellTextField {
+                        id: filterField
 
-                        delegate: Item {
-                            id: category
+                        anchors.top: parent.top
+                        anchors.topMargin: root.config.panelPadding
+                        anchors.left: parent.left
+                        anchors.leftMargin: root.config.panelPadding
+                        anchors.right: parent.right
+                        anchors.rightMargin: root.config.panelPadding
+                        config: root.config
+                        placeholderText: "Filter settings…"
+                        font.pointSize: root.config.textSizeMedium
+                        onTextChanged: {
+                            root.filterText = text;
+                            list.contentY = 0;
+                        }
+                        Keys.onDownPressed: root.focusStep(true)
+                    }
+                }
 
-                            required property var modelData
-                            required property int index
+                Flickable {
+                    id: list
 
-                            width: sidebar.width - sidebar.padding * 2
-                            height: 32
-                            activeFocusOnTab: true
+                    anchors.top: filterBar.bottom
+                    width: parent.width
+                    height: root.listHeight
+                    contentWidth: width
+                    contentHeight: listContent.implicitHeight
+                    clip: true
+                    boundsBehavior: Flickable.StopAtBounds
 
-                            Keys.onUpPressed: root.focusPage(category.index - 1)
-                            Keys.onDownPressed: root.focusPage(category.index + 1)
-                            Keys.onReturnPressed: root.selectPage(category.index)
-                            Keys.onSpacePressed: root.selectPage(category.index)
-                            Component.onCompleted: root.pageRows[category.index] = category
-                            Component.onDestruction: root.pageRows[category.index] = null
+                    Column {
+                        id: listContent
 
-                            MenuRow {
-                                anchors.fill: parent
-                                config: root.config
-                                selected: root.page === category.index || categoryMouse.containsMouse
-                                icon: category.modelData.icon
-                                label: category.modelData.label
-                            }
+                        width: list.width
+                        padding: root.config.panelPadding
+                        spacing: root.config.previewPadding
 
-                            MouseArea {
-                                id: categoryMouse
+                        Repeater {
+                            model: root.sections
 
-                                anchors.fill: parent
-                                hoverEnabled: true
-                                cursorShape: Qt.PointingHandCursor
-                                onClicked: {
-                                    root.selectPage(category.index);
-                                    category.forceActiveFocus();
+                            delegate: Column {
+                                id: sectionColumn
+
+                                required property var modelData
+                                required property int index
+
+                                width: listContent.width - listContent.leftPadding - listContent.rightPadding
+                                spacing: root.config.spacingTight
+                                visible: root.sectionMatches(sectionColumn.modelData)
+                                Component.onCompleted: root.sectionItems[sectionColumn.index] = sectionColumn
+                                Component.onDestruction: root.sectionItems[sectionColumn.index] = null
+
+                                SettingsSectionHeader {
+                                    width: parent.width
+                                    config: root.config
+                                    label: sectionColumn.modelData.label
+                                }
+
+                                Repeater {
+                                    model: sectionColumn.modelData.rows
+
+                                    delegate: SettingControl {
+                                        config: root.config
+                                        value: root.valueOf(modelData.name)
+                                        visible: root.rowVisible(modelData, sectionColumn.modelData)
+                                        onSaveRequested: (name, next) => root.save(name, next)
+                                    }
+                                }
+
+                                IdleSettingsPage {
+                                    id: idleSectionPage
+
+                                    config: root.config
+                                    idleService: root.idleService
+                                    settingsService: root.settingsService
+                                    menuScreen: root.menuScreen
+                                    active: sectionColumn.modelData.id === "idle"
+                                    onApplyRequested: root.applyIdle()
+                                    Component.onCompleted: {
+                                        if (sectionColumn.modelData.id === "idle")
+                                            root.idlePage = idleSectionPage;
+                                    }
+                                }
+
+                                SettingRow {
+                                    visible: sectionColumn.modelData.custom === true || sectionColumn.modelData.staged === true
+                                    config: root.config
+                                    controlInset: 64
+
+                                    ShellButton {
+                                        anchors.right: parent.right
+                                        anchors.verticalCenter: parent.verticalCenter
+                                        config: root.config
+                                        outlined: true
+                                        hoverSurface: true
+                                        enabled: !(sectionColumn.modelData.staged === true && root.wallpaperController.busy)
+                                        text: "Apply"
+                                        onClicked: sectionColumn.modelData.id === "idle" ? root.applyIdle() : root.applyTheming()
+                                    }
                                 }
                             }
                         }
                     }
                 }
 
-                // Vertical rule, inset like the footer separator.
-                PanelSeparator {
-                    config: root.config
-                    vertical: true
-                    verticalInset: root.config.panelPadding
-                }
-
-                Item {
-                    id: pageArea
-
-                    width: parent.width - sidebar.width - 1
-                    height: parent.height
-
-                    // Settings shortcuts, shown in place of the page like the bar popups.
-                    KeyboardHelp {
-                        id: helpPanel
-
-                        anchors.top: parent.top
-                        anchors.topMargin: root.config.panelPadding
-                        anchors.left: parent.left
-                        anchors.leftMargin: root.config.panelPadding
-                        anchors.right: parent.right
-                        anchors.rightMargin: root.config.panelPadding
-                        visible: root.helpOpen
-                        config: root.config
-                        entries: [
-                            {
-                                name: "Next / previous page",
-                                key: "Ctrl+J / Ctrl+K"
-                            },
-                            {
-                                name: "Next / previous control",
-                                key: "Tab / Shift+Tab"
-                            },
-                            {
-                                name: "Move within page",
-                                key: "↑ / ↓"
-                            },
-                            {
-                                name: "Change value",
-                                key: "← / → · Enter"
-                            },
-                            {
-                                name: "Apply changes",
-                                key: "Ctrl+Enter"
-                            },
-                            {
-                                name: "Show / hide help",
-                                key: "?"
-                            },
-                            {
-                                name: "Back / close",
-                                key: "Esc"
-                            }
-                        ]
-                    }
-
-                    Column {
-                        id: pageContent
-
-                        anchors.top: parent.top
-                        anchors.topMargin: root.config.panelPadding
-                        anchors.left: parent.left
-                        anchors.leftMargin: root.config.panelPadding
-                        anchors.right: parent.right
-                        anchors.rightMargin: root.config.panelPadding
-                        spacing: root.config.spacingTight
-                        visible: !root.helpOpen
-
-                        Repeater {
-                            model: root.current.rows
-
-                            delegate: SettingControl {
-                                config: root.config
-                                value: root.valueOf(modelData.name)
-                                visible: !modelData.when || root.valueOf(modelData.when.name) === modelData.when.value
-                                onSaveRequested: (name, next) => root.save(name, next)
-                            }
-                        }
-
-                        IdleSettingsPage {
-                            id: idlePage
-
-                            config: root.config
-                            idleService: root.idleService
-                            settingsService: root.settingsService
-                            menuScreen: root.menuScreen
-                            active: root.current.custom === true
-                            onApplyRequested: root.applyIdle()
-                        }
-
-                        SettingRow {
-                            visible: root.current.custom === true || root.staged
-                            config: root.config
-                            controlInset: 64
-
-                            ShellButton {
-                                anchors.right: parent.right
-                                anchors.verticalCenter: parent.verticalCenter
-                                config: root.config
-                                outlined: true
-                                hoverSurface: true
-                                enabled: !(root.staged && root.wallpaperController.busy)
-                                text: "Apply"
-                                onClicked: root.apply()
-                            }
-                        }
-                    }
+                Text {
+                    renderType: Text.NativeRendering
+                    anchors.fill: list
+                    horizontalAlignment: Text.AlignHCenter
+                    verticalAlignment: Text.AlignVCenter
+                    visible: root.visibleSectionCount === 0
+                    color: root.config.muted
+                    font.pointSize: root.config.textSizeMedium
+                    text: "No settings match"
                 }
             }
 
             SettingsFooter {
+                id: footerItem
+
                 config: root.config
                 statusText: root.statusText()
                 statusIsError: root.statusIsError()
-                helpOpen: root.helpOpen
-                onHelpToggled: root.toggleHelp()
+            }
+
+            // Follow focus so arrow/Tab movement scrolls the list.
+            Connections {
+                target: card.Window.window
+                function onActiveFocusItemChanged() {
+                    root.ensureFocusVisible();
+                }
             }
         }
     }
