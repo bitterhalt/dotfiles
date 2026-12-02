@@ -12,7 +12,8 @@ Item {
     property bool applying: false
     readonly property real fontScale: values.fontScale
     readonly property real iconScale: values.iconScale
-    readonly property string iconFontFamily: values.iconFontFamily
+    // The shell's glyphs come from Nerd Font symbols, so the family is fixed.
+    readonly property string iconFontFamily: "Symbols Nerd Font Mono"
     readonly property real barOpacity: values.barOpacity
     readonly property real osdOpacity: values.osdOpacity
     readonly property real maxVolume: values.maxVolume

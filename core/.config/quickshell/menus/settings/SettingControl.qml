@@ -6,7 +6,7 @@ import QtQuick
 
 // One settings row: picks the control from `modelData.kind` and delegates saving
 // to the owning menu through saveRequested(). The menu keeps valueOf()/save() so
-// staged pages and SettingsService-backed values stay in one place.
+// staged sections and SettingsService-backed values stay in one place.
 SettingRow {
     id: root
 

@@ -23,12 +23,6 @@ var sections = [
                 decimals: 1
             },
             {
-                kind: "text",
-                name: "iconFontFamily",
-                label: "Icon font",
-                wide: true
-            },
-            {
                 kind: "toggle",
                 name: "popupAnimations",
                 label: "Animations"

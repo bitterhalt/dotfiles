@@ -29,8 +29,7 @@ Item {
     property string noteText: ""
     property string filterText: ""
 
-    // Edited values of the Theming draft; written by Apply, dropped when the
-    // window closes or the filter changes the visible content.
+    // Edited values of the Theming draft; written by Apply and reset on open.
     property var draft: ({})
     property bool themingPending: false
     property bool themingAttempted: false
@@ -106,8 +105,8 @@ Item {
         list.contentY = 0;
     }
 
-    // Section lookup by setting name, used by valueOf()/save() now that there
-    // is no per-page row list.
+    // Section lookup by setting name, used by valueOf()/save() across the
+    // flat list.
     function sectionFor(name) {
         for (const section of sections) {
             if (section.rows.some(row => row.name === name))

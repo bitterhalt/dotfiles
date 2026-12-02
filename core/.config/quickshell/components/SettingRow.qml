@@ -17,7 +17,7 @@ Item {
     default property alias content: area.data
 
     width: parent ? parent.width : 0
-    implicitHeight: stacked ? stackedOffset + stackedHeight : Math.max(40, labelItem.implicitHeight + config.spacingControl * 2)
+    implicitHeight: stacked ? stackedOffset + stackedHeight : 32
 
     Text {
         id: labelItem

@@ -4,7 +4,7 @@ import "../../components"
 import "../../services/idle/Duration.js" as Duration
 import QtQuick
 
-// Idle page: pause toggle plus the three timeouts. They are edited freely and
+// Idle section: pause toggle plus the three timeouts. They are edited freely and
 // validated together by apply(), which the menu calls from Apply/Ctrl+Enter.
 Column {
     id: root

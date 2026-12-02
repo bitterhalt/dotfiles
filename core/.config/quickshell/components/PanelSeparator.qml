@@ -1,8 +1,8 @@
 import QtQuick
 
-// Thin inset rule used between popup content and its footer, or between a
-// sidebar and its page. Callers position it; horizontal rules usually anchor
-// to the top or vertical center of their container.
+// Thin inset rule used between popup content and its footer, or between grouped
+// content. Callers position it; horizontal rules usually anchor to the top or
+// vertical center of their container.
 Rectangle {
     id: root
 
