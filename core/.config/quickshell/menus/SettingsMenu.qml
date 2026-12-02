@@ -328,7 +328,7 @@ Item {
                 id: body
 
                 width: parent.width
-                height: Math.max(sidebar.implicitHeight, root.helpOpen ? helpPanel.implicitHeight + root.config.panelPadding * 2 : pageTitle.implicitHeight + pageContent.implicitHeight + root.config.panelPadding * 2 + root.config.spacingControl)
+                height: Math.max(sidebar.implicitHeight, root.helpOpen ? helpPanel.implicitHeight + root.config.panelPadding * 2 : pageContent.implicitHeight + root.config.panelPadding * 2)
 
                 Column {
                     id: sidebar
@@ -394,21 +394,6 @@ Item {
                     width: parent.width - sidebar.width - 1
                     height: parent.height
 
-                    Text {
-                        id: pageTitle
-
-                        renderType: Text.NativeRendering
-                        anchors.top: parent.top
-                        anchors.topMargin: root.config.panelPadding
-                        anchors.left: parent.left
-                        anchors.leftMargin: root.config.panelPadding
-                        color: root.config.fg
-                        font.pointSize: root.config.textSizeNormal
-                        font.weight: Font.DemiBold
-                        visible: !root.helpOpen
-                        text: root.current.label
-                    }
-
                     // Settings shortcuts, shown in place of the page like the bar popups.
                     KeyboardHelp {
                         id: helpPanel
@@ -456,8 +441,8 @@ Item {
                     Column {
                         id: pageContent
 
-                        anchors.top: pageTitle.bottom
-                        anchors.topMargin: root.config.spacingControl
+                        anchors.top: parent.top
+                        anchors.topMargin: root.config.panelPadding
                         anchors.left: parent.left
                         anchors.leftMargin: root.config.panelPadding
                         anchors.right: parent.right
