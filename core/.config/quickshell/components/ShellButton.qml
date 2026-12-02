@@ -12,11 +12,20 @@ Button {
     property bool outlined: false
     property bool destructive: false
     property bool selected: false
-    // Muted labels with the usual hover/focus highlight.
+    property bool highlightFill: false
+    property bool hoverSurface: false
     property bool quiet: false
     readonly property bool keyFocused: activeFocus && focusReason !== Qt.MouseFocusReason
+    readonly property bool interacting: enabled && (down || hovered || keyFocused)
+    readonly property color surfaceColor: Qt.tint(config.bg, Qt.alpha(config.selectionBackground, 0.10))
     readonly property bool visuallyHighlighted: enabled && (down || hovered || keyFocused || selected || filled)
-    property color foregroundColor: !enabled ? config.muted : visuallyHighlighted ? config.selectionForeground : quiet ? config.muted : destructive ? config.urgent : config.fg
+    property color foregroundColor: {
+        if (!enabled)
+            return config.muted;
+        if (highlightFill)
+            return visuallyHighlighted ? config.selectionForeground : quiet ? config.muted : destructive ? config.urgent : config.fg;
+        return destructive ? config.urgent : visuallyHighlighted ? config.fg : config.muted;
+    }
     property color outlineColor: config.border
     property real cornerRadius: 4
 
@@ -44,8 +53,8 @@ Button {
 
     background: Rectangle {
         radius: root.cornerRadius
-        color: root.visuallyHighlighted ? root.config.selectionBackground : root.tinted ? Qt.alpha(root.config.selectionBackground, 0.12) : "transparent"
-        border.width: root.outlined || root.visuallyHighlighted ? 1 : 0
-        border.color: root.visuallyHighlighted ? root.config.selectionBackground : root.outlineColor
+        color: root.highlightFill && root.visuallyHighlighted ? root.config.selectionBackground : root.hoverSurface && root.interacting ? root.surfaceColor : root.tinted || root.filled || root.selected ? Qt.alpha(root.config.selectionBackground, 0.12) : "transparent"
+        border.width: root.outlined || root.selected || root.keyFocused || (root.highlightFill && root.visuallyHighlighted) || (root.hoverSurface && root.interacting) ? 1 : 0
+        border.color: (root.highlightFill && root.visuallyHighlighted) || (root.hoverSurface && root.interacting) ? root.config.selectionBackground : root.keyFocused ? root.config.fg : root.selected ? root.config.selectionBackground : root.outlineColor
     }
 }

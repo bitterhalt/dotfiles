@@ -113,6 +113,7 @@ SettingRow {
 
                 config: root.config
                 outlined: true
+                hoverSurface: true
                 width: 84
                 selected: root.value === modelData.value
                 text: modelData.label

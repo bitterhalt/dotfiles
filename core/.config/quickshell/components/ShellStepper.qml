@@ -37,6 +37,7 @@ Item {
         ShellButton {
             config: root.config
             outlined: true
+            hoverSurface: true
             width: 28
             focusPolicy: Qt.NoFocus
             text: "−"
@@ -60,6 +61,7 @@ Item {
         ShellButton {
             config: root.config
             outlined: true
+            hoverSurface: true
             width: 28
             focusPolicy: Qt.NoFocus
             text: "+"

@@ -295,6 +295,7 @@ PanelWindow {
 
             ShellButton {
                 id: sourceButton
+                highlightFill: true
 
                 config: root.config
                 tinted: true
@@ -308,6 +309,7 @@ PanelWindow {
 
             ShellButton {
                 id: swapButton
+                highlightFill: true
 
                 config: root.config
                 iconOnly: true
@@ -326,6 +328,7 @@ PanelWindow {
 
             ShellButton {
                 id: targetButton
+                highlightFill: true
 
                 config: root.config
                 tinted: true
@@ -586,6 +589,7 @@ PanelWindow {
 
                 ShellButton {
                     id: translateButton
+                    highlightFill: true
 
                     config: root.config
                     text: root.busy ? "Translating…" : "Translate"
@@ -597,6 +601,7 @@ PanelWindow {
 
                 ShellButton {
                     id: copyButton
+                    highlightFill: true
 
                     config: root.config
                     text: root.copied ? "Copied" : "Copy"

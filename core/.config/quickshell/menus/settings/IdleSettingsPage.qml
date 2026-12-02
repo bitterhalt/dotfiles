@@ -40,6 +40,7 @@ Column {
             anchors.verticalCenter: parent.verticalCenter
             config: root.config
             outlined: true
+            hoverSurface: true
             text: root.idleService.disabled ? "Enable" : "Pause"
             onClicked: root.idleService.toggle(root.menuScreen)
         }

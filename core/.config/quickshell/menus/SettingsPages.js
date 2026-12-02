@@ -79,6 +79,30 @@ var pages = [
                 ]
             },
             {
+                kind: "choice",
+                name: "hellwalBackgroundMode",
+                label: "Background",
+                options: [
+                    {
+                        value: "dynamic",
+                        label: "Auto"
+                    },
+                    {
+                        value: "fixed",
+                        label: "Fixed"
+                    }
+                ]
+            },
+            {
+                kind: "text",
+                name: "hellwalBackgroundColor",
+                label: "Fixed color",
+                when: {
+                    name: "hellwalBackgroundMode",
+                    value: "fixed"
+                }
+            },
+            {
                 kind: "stepper",
                 name: "hellwalDarkOffset",
                 label: "Dark offset",
@@ -106,34 +130,11 @@ var pages = [
                 decimals: 2
             },
             {
-                kind: "choice",
-                name: "hellwalBackgroundMode",
-                label: "Background",
-                options: [
-                    {
-                        value: "dynamic",
-                        label: "Dynamic"
-                    },
-                    {
-                        value: "fixed",
-                        label: "Fixed"
-                    }
-                ]
-            },
-            {
-                kind: "text",
-                name: "hellwalBackgroundColor",
-                label: "Fixed color",
-                when: {
-                    name: "hellwalBackgroundMode",
-                    value: "fixed"
-                }
-            },
-            {
-                kind: "number",
+                kind: "stepper",
                 name: "barOpacity",
                 label: "Bar / OSD opacity",
                 live: true,
+                step: 0.05,
                 decimals: 2,
                 also: ["osdOpacity"]
             }

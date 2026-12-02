@@ -497,6 +497,7 @@ Item {
                                 anchors.verticalCenter: parent.verticalCenter
                                 config: root.config
                                 outlined: true
+                                hoverSurface: true
                                 enabled: !(root.staged && root.wallpaperController.busy)
                                 text: "Apply"
                                 onClicked: root.apply()

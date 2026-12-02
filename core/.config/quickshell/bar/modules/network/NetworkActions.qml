@@ -25,6 +25,7 @@ Row {
 
     ShellButton {
         id: cancelAction
+        highlightFill: true
         objectName: "networkBackAction"
         config: root.config
         selected: root.visible && root.selectedIndex === 2
@@ -43,6 +44,7 @@ Row {
 
     ShellButton {
         id: connectAction
+        highlightFill: true
         objectName: "networkConnectAction"
         config: root.config
         outlined: true
@@ -60,6 +62,7 @@ Row {
 
     ShellButton {
         id: forgetAction
+        highlightFill: true
         objectName: "networkForgetAction"
         config: root.config
         selected: root.visible && root.selectedIndex === 1

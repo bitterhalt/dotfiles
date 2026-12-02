@@ -335,8 +335,8 @@ PanelWindow {
                 config: root.config
                 compact: true
                 enabled: !root.controller.busy && root.total > 0
-                filled: true
                 focusPolicy: Qt.NoFocus
+                outlined: true
                 text: "[u] Upgrade"
                 onClicked: root.controller.upgrade()
             }
