@@ -8,6 +8,7 @@ __pycache__/
 /AGENTS.md
 apps/.config/opencode/AGENTS.md
 core/.config/quickshell/AGENTS.md
+core/.config/gtk-3.0/bookmarks
 apps/.config/htop/htop_history
 apps/.config/nvim/lazy-lock.json
 apps/.config/opencode/service.json
