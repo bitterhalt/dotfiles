@@ -35,6 +35,8 @@ Item {
     readonly property int bluetoothBatteryWarningPercent: values.bluetoothBatteryWarningPercent
     readonly property int bluetoothBatteryCriticalPercent: values.bluetoothBatteryCriticalPercent
     readonly property int bluetoothBatteryRearmMargin: values.bluetoothBatteryRearmMargin
+    readonly property bool weatherUseEnv: values.weatherUseEnv
+    readonly property string weatherLocation: values.weatherLocation
     // Semantic palette supplied by ThemeService, with its own fallback palette.
     readonly property color border: theme.border
     readonly property color bg: theme.bg

@@ -181,6 +181,7 @@ ShellRoot {
 
     WeatherService {
         id: appWeatherService
+        config: appConfig
     }
 
     IdleService {

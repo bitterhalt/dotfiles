@@ -115,6 +115,28 @@ var sections = [
         ]
     },
     {
+        id: "weather",
+        label: "Weather",
+        keywords: ["forecast", "city", "temperature"],
+        rows: [
+            {
+                kind: "toggle",
+                name: "weatherUseEnv",
+                label: "Use environment values"
+            },
+            {
+                kind: "text",
+                name: "weatherLocation",
+                label: "Location",
+                fieldWidth: 100,
+                when: {
+                    name: "weatherUseEnv",
+                    value: false
+                }
+            }
+        ]
+    },
+    {
         id: "bluetooth",
         label: "Bluetooth",
         rows: [
@@ -258,4 +280,4 @@ var sections = [
             }
         ]
     }
-]
+];

@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
 """Open-Meteo conditions and seven-day forecast for the clock popup.
 
-Location: WEATHER_LAT/WEATHER_LON (+ WEATHER_NAME), WEATHER_LOCATION,
-WTTR_LOCATION, or approximate IP location. Cached for one hour; --refresh
-bypasses freshness checks. An offline refresh can reuse the previous data.
+Location: --location, WEATHER_LAT/WEATHER_LON (+ WEATHER_NAME),
+WEATHER_LOCATION, WTTR_LOCATION, or approximate IP location. Cached for one
+hour; --refresh bypasses freshness checks. An offline refresh can reuse the
+previous data.
 """
 
+import argparse
 import json
 import math
 import os
 from pathlib import Path
-import sys
 import tempfile
 import time
 import urllib.parse
@@ -24,7 +25,10 @@ LAT = os.environ.get("WEATHER_LAT", "")
 LON = os.environ.get("WEATHER_LON", "")
 NAME = os.environ.get("WEATHER_NAME", "")
 LOCATION = os.environ.get("WEATHER_LOCATION") or os.environ.get("WTTR_LOCATION", "")
-CONFIG_KEY = f"{LAT}|{LON}|{NAME}|{LOCATION}"
+
+
+def config_key(location=None):
+    return f"{LAT}|{LON}|{NAME}|{LOCATION if location is None else location}"
 
 WMO = {
     0: ("Clear sky", "🌞", "🌙"), 1: ("Mainly clear", "🌤️", "🌙"),
@@ -53,11 +57,12 @@ def get_json(url):
         return json.load(response)
 
 
-def resolve_location():
+def resolve_location(location=None):
+    location = LOCATION if location is None else location
     if LAT and LON:
         return float(LAT), float(LON), NAME or "Weather"
-    if LOCATION:
-        query = urllib.parse.urlencode({"name": LOCATION, "count": 1})
+    if location:
+        query = urllib.parse.urlencode({"name": location, "count": 1})
         hit = get_json(f"https://geocoding-api.open-meteo.com/v1/search?{query}")["results"][0]
         return hit["latitude"], hit["longitude"], hit["name"]
     result = get_json("https://ipwho.is/")
@@ -66,8 +71,8 @@ def resolve_location():
     return result["latitude"], result["longitude"], result.get("city") or "Weather"
 
 
-def fetch_weather():
-    lat, lon, place = resolve_location()
+def fetch_weather(location=None):
+    lat, lon, place = resolve_location(location)
     query = urllib.parse.urlencode({
         "latitude": lat, "longitude": lon, "timezone": "auto", "forecast_days": 7,
         "current": "temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,"
@@ -76,7 +81,7 @@ def fetch_weather():
                  "precipitation_probability_max,sunrise,sunset",
     })
     data = get_json(f"https://api.open-meteo.com/v1/forecast?{query}")
-    data.update(_place=place, _key=CONFIG_KEY)
+    data.update(_place=place, _key=config_key(location))
     # Validate before replacing a usable cache.
     format_weather(data)
     CACHE_FILE.parent.mkdir(parents=True, exist_ok=True)
@@ -92,10 +97,10 @@ def fetch_weather():
     return data
 
 
-def read_cache():
+def read_cache(location=None):
     try:
         data = json.loads(CACHE_FILE.read_text())
-        if data.get("_key") == CONFIG_KEY:
+        if data.get("_key") == config_key(location):
             format_weather(data)
             return data
     except (OSError, ValueError, KeyError, TypeError, IndexError, OverflowError):
@@ -103,19 +108,19 @@ def read_cache():
     return None
 
 
-def load_weather(force_refresh=False):
+def load_weather(force_refresh=False, location=None):
     if not force_refresh:
         try:
             if time.time() - CACHE_FILE.stat().st_mtime < CACHE_TIMEOUT:
-                cached = read_cache()
+                cached = read_cache(location)
                 if cached:
                     return cached
         except OSError:
             pass
     try:
-        return fetch_weather()
+        return fetch_weather(location)
     except Exception:
-        return read_cache()
+        return read_cache(location)
 
 
 def describe(code, is_day=True):
@@ -172,7 +177,11 @@ def format_weather(weather):
 
 
 def main():
-    weather = load_weather("--refresh" in sys.argv[1:])
+    parser = argparse.ArgumentParser(description="Open-Meteo weather for the clock popup")
+    parser.add_argument("--refresh", action="store_true", help="bypass the cache")
+    parser.add_argument("--location", default=None, help="city name override")
+    args = parser.parse_args()
+    weather = load_weather(args.refresh, args.location)
     result = format_weather(weather) if weather else {"available": False, "text": "⚠ N/A", "forecast": []}
     print(json.dumps(result, ensure_ascii=False))
 

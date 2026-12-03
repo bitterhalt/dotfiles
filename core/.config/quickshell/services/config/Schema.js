@@ -22,7 +22,9 @@ const fields = {
         ["time-noti", "niri", "thunar", "Media-notify", "wl-color-picker"], "strings"],
     bluetoothBatteryWarningPercent: ["bluetooth", "batteryWarningPercent", 20, "integer", 0, 100],
     bluetoothBatteryCriticalPercent: ["bluetooth", "batteryCriticalPercent", 10, "integer", 0, 100],
-    bluetoothBatteryRearmMargin: ["bluetooth", "batteryRearmMargin", 5, "integer", 0, 100]
+    bluetoothBatteryRearmMargin: ["bluetooth", "batteryRearmMargin", 5, "integer", 0, 100],
+    weatherUseEnv: ["weather", "useEnv", true, "boolean"],
+    weatherLocation: ["weather", "location", "", "string"]
 }
 
 function defaults() {

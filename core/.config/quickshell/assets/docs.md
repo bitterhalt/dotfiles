@@ -135,7 +135,9 @@ Set `DEEPL_API` in the environment before you launch Slimshell. Keep the key out
 
 ### Weather
 
-Hover the clock and click the weather to see the forecast. F5 refreshes it. Set `WEATHER_LOCATION` to a city, or use `WEATHER_LAT` and `WEATHER_LON` with an optional `WEATHER_NAME`, all in the shell's environment. With nothing configured the helper falls back to rough IP geolocation. Conditions come from Open-Meteo and get cached for an hour.
+Hover the clock and click the weather to see the forecast. F5 refreshes it. Open Settings and find the Weather section to set the location by hand. Flip "Use environment values" off and type a city into the Location field. The helper geocodes it through Open-Meteo and fetches fresh conditions right away.
+
+Leave that toggle on to keep using the shell's environment. `WEATHER_LOCATION` sets a city; `WEATHER_LAT` and `WEATHER_LON` with an optional `WEATHER_NAME` set exact coordinates. With nothing set, the helper falls back to rough IP geolocation. Conditions are cached for an hour.
 
 ### Launcher actions
 

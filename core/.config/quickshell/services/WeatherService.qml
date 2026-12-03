@@ -6,6 +6,8 @@ Item {
     id: root
     visible: false
 
+    required property var config
+
     property string text: "…"
     property var data: ({
             available: false,
@@ -20,7 +22,12 @@ Item {
         if (refreshing)
             return;
         replyReceived = false;
-        weatherProcess.command = ["python3", scriptPath].concat(force === true ? ["--refresh"] : []);
+        let command = ["python3", scriptPath];
+        if (!config.weatherUseEnv && config.weatherLocation.trim() !== "")
+            command = command.concat(["--location", config.weatherLocation.trim()]);
+        if (force === true)
+            command.push("--refresh");
+        weatherProcess.command = command;
         weatherProcess.running = true;
     }
 
@@ -62,5 +69,18 @@ Item {
         interval: 3600000
         triggeredOnStart: true
         onTriggered: root.refresh(false)
+    }
+
+    Connections {
+        target: root.config
+        enabled: root.config.ready
+
+        function onWeatherUseEnvChanged(): void {
+            root.refresh(true);
+        }
+
+        function onWeatherLocationChanged(): void {
+            root.refresh(true);
+        }
     }
 }
