@@ -81,6 +81,7 @@ mangohud
 meld
 mesa-utils
 mpv
+nemo
 neovim
 net-tools
 nethogs
@@ -134,9 +135,6 @@ stylua
 sudo
 swayimg
 tealdeer
-thunar
-thunar-archive-plugin
-thunar-volman
 thunderbird
 tmux
 transmission-gtk

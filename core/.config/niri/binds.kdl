@@ -17,7 +17,7 @@ binds {
 
     // File managers
     Mod+E hotkey-overlay-title="TUI Filemanager" { spawn-sh "$TERMINAL lf"; }
-    Mod+Shift+E hotkey-overlay-title="GUI Filemanager" { spawn "thunar"; }
+    Mod+Shift+E hotkey-overlay-title="GUI Filemanager" { spawn "nemo"; }
 
     // Shell
     Mod+B hotkey-overlay-title="Toggle Bar" { spawn-sh "qs ipc call bar toggle"; }
