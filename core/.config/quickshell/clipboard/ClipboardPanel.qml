@@ -233,36 +233,21 @@ PanelWindow {
             anchors.top: parent.top
             anchors.left: parent.left
             anchors.right: parent.right
-            height: Math.max(32, searchInput.implicitHeight) + root.config.panelPadding * 2
+            height: Math.max(32, root.config.textSizeNormal + 16) + root.config.panelPadding * 2
             z: 1
 
-            Rectangle {
-                id: searchFrame
-                objectName: "clipboardSearchFrame"
-                anchors.fill: parent
-                anchors.margins: root.config.panelPadding
-                color: root.config.bg
-                radius: 4
-                border.width: 1
-                border.color: root.config.selectionBackground
-            }
-
-            TextInput {
+            ShellTextField {
                 id: searchInput
                 objectName: "clipboardSearchInput"
+                config: root.config
 
-                renderType: Text.NativeRendering
-                anchors.left: searchFrame.left
-                anchors.leftMargin: root.config.spacingControl
-                anchors.right: searchFrame.right
-                anchors.rightMargin: root.config.spacingControl
-                anchors.verticalCenter: searchFrame.verticalCenter
-                height: searchFrame.height
+                anchors.fill: parent
+                anchors.margins: root.config.panelPadding
+                leftPadding: root.config.spacingControl
+                rightPadding: root.config.spacingControl
+                accentOnFocus: false
                 verticalAlignment: TextInput.AlignVCenter
-                color: root.config.fg
-                selectionColor: root.config.selectionBackground
-                selectedTextColor: root.config.selectionForeground
-                font.pointSize: root.config.textSizeNormal
+                placeholderText: "Search clipboard"
                 focus: true
                 clip: true
 
@@ -309,16 +294,6 @@ PanelWindow {
                 }
 
                 Component.onCompleted: forceActiveFocus()
-            }
-
-            Text {
-                renderType: Text.NativeRendering
-                anchors.left: searchInput.left
-                anchors.verticalCenter: searchInput.verticalCenter
-                visible: searchInput.text.length === 0
-                color: root.config.muted
-                font.pointSize: root.config.textSizeNormal
-                text: "Search clipboard"
             }
         }
 

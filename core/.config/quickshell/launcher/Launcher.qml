@@ -572,34 +572,9 @@ Item {
             anchors.fill: parent
             clip: true
 
-            Rectangle {
-                id: searchBackground
-
-                anchors.fill: searchInput
-                color: root.config.bg
-                radius: 4
-                border.width: 1
-                border.color: root.config.selectionBackground
-            }
-
-            Text {
-                id: modePrefix
-
-                objectName: "launcherModePrefix"
-                visible: root.modePrefixIcon !== ""
-                anchors.left: searchInput.left
-                anchors.leftMargin: root.config.panelPadding
-                anchors.verticalCenter: searchInput.verticalCenter
-                color: root.config.selectionBackground
-                font.family: root.config.iconFontFamily
-                font.pointSize: root.config.iconSize * 1.10
-                renderType: Text.NativeRendering
-                text: root.modePrefixIcon
-            }
-
-            TextInput {
+            ShellTextField {
                 id: searchInput
-                renderType: Text.NativeRendering
+                config: root.config
 
                 anchors.top: parent.top
                 anchors.left: parent.left
@@ -607,17 +582,13 @@ Item {
                 anchors.topMargin: root.panelInset
                 anchors.leftMargin: root.panelInset
                 anchors.rightMargin: root.panelInset
-                height: root.inputHeight - root.panelInset
+                fieldHeight: root.rowHeight
+                accentOnFocus: false
                 leftPadding: modePrefix.visible ? root.config.panelPadding + modePrefix.implicitWidth + root.config.spacingControl : root.config.spacingControl
                 rightPadding: root.config.spacingControl
-                topPadding: root.config.spacingTight
-                bottomPadding: root.config.spacingTight
                 focus: true
                 verticalAlignment: TextInput.AlignVCenter
-                color: root.config.fg
-                selectionColor: root.config.selectionBackground
-                selectedTextColor: root.config.selectionForeground
-                font.pointSize: root.config.textSizeNormal
+                placeholderText: root.placeholder
                 clip: true
                 onTextChanged: {
                     root.query = text;
@@ -723,15 +694,20 @@ Item {
                 Component.onCompleted: forceActiveFocus()
             }
 
+            // Painted after the field so the control's background cannot cover it.
             Text {
-                renderType: Text.NativeRendering
+                id: modePrefix
+
+                objectName: "launcherModePrefix"
+                visible: root.modePrefixIcon !== ""
                 anchors.left: searchInput.left
-                anchors.leftMargin: searchInput.leftPadding
-                anchors.verticalCenter: searchBackground.verticalCenter
-                visible: searchInput.text.length === 0
-                color: root.config.muted
-                font.pointSize: root.config.textSizeNormal
-                text: root.placeholder
+                anchors.leftMargin: root.config.panelPadding
+                anchors.verticalCenter: searchInput.verticalCenter
+                color: root.config.selectionBackground
+                font.family: root.config.iconFontFamily
+                font.pointSize: root.config.iconSize * 1.10
+                renderType: Text.NativeRendering
+                text: root.modePrefixIcon
             }
 
             ListView {

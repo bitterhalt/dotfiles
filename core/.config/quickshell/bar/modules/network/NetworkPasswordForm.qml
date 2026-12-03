@@ -37,7 +37,6 @@ Column {
         KeyNavigation.tab: cancelPassword
         KeyNavigation.backtab: connectButton
         width: parent.width
-        height: 32
         focus: root.visible
         onVisibleChanged: {
             if (visible)

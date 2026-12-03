@@ -224,7 +224,7 @@ PanelWindow {
                 renderType: Text.NativeRendering
                 Layout.fillWidth: true
                 Layout.preferredHeight: 34
-                placeholderText: "Search wallpapers…"
+                placeholderText: "Search wallpapers"
                 color: root.config.fg
                 placeholderTextColor: root.config.muted
                 selectionColor: root.config.selectionBackground
@@ -237,9 +237,10 @@ PanelWindow {
                 onTextChanged: root.filterEntries()
                 onAccepted: grid.forceActiveFocus()
                 background: Rectangle {
-                    color: "transparent"
+                    color: Qt.tint(root.config.bg, Qt.alpha(root.config.selectionBackground, 0.10))
                     radius: 4
-                    border.color: root.config.selectionBackground
+                    border.width: 1
+                    border.color: root.config.border
                 }
                 Keys.onPressed: event => {
                     switch (event.key) {

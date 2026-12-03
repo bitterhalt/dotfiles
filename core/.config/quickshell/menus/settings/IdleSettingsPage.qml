@@ -88,7 +88,7 @@ Column {
                 anchors.right: parent.right
                 anchors.verticalCenter: parent.verticalCenter
                 width: idleRow.fieldWidth
-                implicitHeight: 28
+                fieldHeight: 28
                 config: root.config
                 font.pointSize: root.config.textSizeMedium
                 Component.onCompleted: text = Duration.format(root.settingsService[idleRow.modelData.key])
