@@ -19,6 +19,13 @@ function appIconSource(notification, resolveIcon) {
     return iconSource(icon, resolveIcon)
 }
 
+// A toast has to fit one title line, a two-line body preview and the gap plus
+// insets around them. The multiplier absorbs line height at larger font scales.
+function toastHeight(config) {
+    const fontSize = Number(config.fontSize || 14);
+    return Math.ceil(Math.max(100, fontSize * 6.5));
+}
+
 function collapsedCardHeight(config) {
     // One summary line, one reserved body-preview line, compact spacing and
     // padding. Keep this shared with NotificationCenter's size estimate.

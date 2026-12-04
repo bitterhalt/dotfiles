@@ -12,11 +12,10 @@ Rectangle {
     required property var config
     property var notification: null
     readonly property int appIconSize: 34
-    readonly property int marginsSpacings: 16
     readonly property bool critical: notification && notification.urgency === NotificationUrgency.Critical
     readonly property color criticalTextColor: CriticalColors.text
 
-    implicitHeight: 100
+    implicitHeight: HistoryModel.toastHeight(config)
     clip: true
     radius: config.popupRadius
     color: config.bg
@@ -28,7 +27,7 @@ Rectangle {
 
         objectName: "notificationIconBox"
         anchors.right: parent.right
-        anchors.rightMargin: root.marginsSpacings
+        anchors.rightMargin: config.previewPadding
         anchors.verticalCenter: parent.verticalCenter
         width: root.appIconSize
         height: width
@@ -59,12 +58,15 @@ Rectangle {
     }
 
     Column {
+        id: content
+        objectName: "notificationContent"
+
         anchors.left: parent.left
-        anchors.leftMargin: root.marginsSpacings
+        anchors.leftMargin: config.previewPadding
         anchors.right: imageBox.left
-        anchors.rightMargin: 10
+        anchors.rightMargin: config.panelPadding
         anchors.verticalCenter: parent.verticalCenter
-        spacing: root.marginsSpacings
+        spacing: config.previewPadding
 
         Text {
             renderType: Text.NativeRendering
@@ -72,7 +74,7 @@ Rectangle {
             textFormat: Text.PlainText
             color: root.critical ? root.criticalTextColor : config.fg
             font.pointSize: config.textSizeNormal
-            font.weight: Font.DemiBold
+            font.weight: Font.Medium
             maximumLineCount: 1
             elide: Text.ElideRight
             text: root.notification ? (root.notification.summary || "") : ""

@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Wayland
 import "../components"
+import "HistoryModel.js" as HistoryModel
 import "ToastPolicy.js" as ToastPolicy
 
 Scope {
@@ -41,7 +42,7 @@ Scope {
 
     readonly property int maxToasts: 3
     readonly property int toastWidth: 380
-    readonly property int toastHeight: 100
+    readonly property int toastHeight: HistoryModel.toastHeight(config)
     readonly property int toastSpacing: 8
     readonly property int chipHeight: 24
     readonly property int defaultToastTimeoutMs: 5000
