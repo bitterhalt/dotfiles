@@ -11,7 +11,7 @@ Rectangle {
 
     required property var config
     property var notification: null
-    readonly property int appIconSize: 36
+    readonly property int appIconSize: 34
     readonly property bool critical: notification && notification.urgency === NotificationUrgency.Critical
     readonly property color criticalTextColor: CriticalColors.text
 

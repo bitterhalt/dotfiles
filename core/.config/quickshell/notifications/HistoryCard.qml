@@ -63,8 +63,8 @@ Rectangle {
         anchors.right: parent.right
         anchors.rightMargin: 16
         anchors.verticalCenter: parent.verticalCenter
-        width: 36
-        height: 36
+        width: 34
+        height: 34
 
         Image {
             id: thumbnail
