@@ -1,4 +1,5 @@
 //@ pragma UseQApplication
+//@ pragma Env QS_DISABLE_FILE_WATCHER=1
 //@ pragma Env QT_QUICK_CONTROLS_STYLE=Basic
 
 ////////////////////

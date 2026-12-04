@@ -272,11 +272,18 @@ var sections = [
             {
                 kind: "stepper",
                 name: "barOpacity",
-                label: "Bar / OSD opacity",
+                label: "Bar opacity",
                 live: true,
                 step: 0.05,
-                decimals: 2,
-                also: ["osdOpacity"]
+                decimals: 2
+            },
+            {
+                kind: "stepper",
+                name: "osdOpacity",
+                label: "OSD opacity",
+                live: true,
+                step: 0.05,
+                decimals: 2
             }
         ]
     }

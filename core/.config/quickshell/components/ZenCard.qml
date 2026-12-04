@@ -46,8 +46,7 @@ PanelWindow {
 
     Rectangle {
         anchors.fill: parent
-        color: root.config.bg
-        opacity: 0.8
+        color: Qt.alpha(root.config.bg, root.config.bg.a * root.config.osdOpacity)
         radius: root.config.popupRadius
     }
 

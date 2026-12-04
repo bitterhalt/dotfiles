@@ -1,3 +1,5 @@
+//@ pragma Env QS_DISABLE_FILE_WATCHER=1
+
 import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland

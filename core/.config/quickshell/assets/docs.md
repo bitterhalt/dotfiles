@@ -92,7 +92,7 @@ Startup takes effect on your next session. Don't launch a second copy if one is 
 
 `qs ipc call settings open` brings up the Settings menu, and there's a Settings launcher action too. It is one scrolling list with headings for Appearance, Audio, Bar, Bluetooth, Idle, Launcher, Notifications and Theming. The filter box at the top narrows the list as you type, and Ctrl+F jumps to it. Esc clears the filter first and closes the window when the box is already empty. Tab and Up/Down walk the controls, Left/Right step a value, and Ctrl+J/K jump between sections.
 
-Your choices land in `~/.local/share/quickshell-config.json`, and Slimshell reloads that file when you edit it. Invalid values get replaced with safe defaults, and a malformed JSON file leaves your previous settings alone. No file yet means the built-in defaults apply. `quickshell-settings.json` holds idle timeouts, workspace layout, bar visibility and the Theming color options. In the Theming section, the combined Bar / OSD opacity setting saves immediately. Idle and the color controls need Apply (Ctrl+Enter), and applying colors rebuilds them from the current wallpaper.
+Your choices land in `~/.local/share/quickshell-config.json`, and Slimshell reloads that file when you edit it. Invalid values get replaced with safe defaults, and a malformed JSON file leaves your previous settings alone. No file yet means the built-in defaults apply. `quickshell-settings.json` holds idle timeouts, workspace layout, bar visibility and the Theming color options. In the Theming section, the Bar opacity and OSD opacity settings save immediately. Idle and the color controls need Apply (Ctrl+Enter), and applying colors rebuilds them from the current wallpaper.
 
 A status line under the list carries errors and save confirmations. Power actions sit in the Power menu (`Mod+Escape`) and the launcher.
 
@@ -118,7 +118,7 @@ layer-rule {
 }
 ```
 
-`qs ipc call wallpaper open` opens the picker. Generated wallpaper and lock-screen images end up in `~/.local/share/wall`. Until Hellwal writes `~/.cache/hellwal/colors.css`, the shell uses its fallback palette. The Hellwal mode, offsets, grayscale and fixed background live under Settings → Theming, along with the combined Bar / OSD opacity setting.
+`qs ipc call wallpaper open` opens the picker. Generated wallpaper and lock-screen images end up in `~/.local/share/wall`. Until Hellwal writes `~/.cache/hellwal/colors.css`, the shell uses its fallback palette. The Hellwal mode, offsets, grayscale and fixed background live under Settings → Theming, along with the Bar and OSD opacity settings.
 
 ### Emoji
 
