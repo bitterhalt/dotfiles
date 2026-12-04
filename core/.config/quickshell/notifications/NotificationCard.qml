@@ -12,6 +12,7 @@ Rectangle {
     required property var config
     property var notification: null
     readonly property int appIconSize: 34
+    readonly property int marginsSpacings: 16
     readonly property bool critical: notification && notification.urgency === NotificationUrgency.Critical
     readonly property color criticalTextColor: CriticalColors.text
 
@@ -27,7 +28,7 @@ Rectangle {
 
         objectName: "notificationIconBox"
         anchors.right: parent.right
-        anchors.rightMargin: 22
+        anchors.rightMargin: root.marginsSpacings
         anchors.verticalCenter: parent.verticalCenter
         width: root.appIconSize
         height: width
@@ -59,11 +60,11 @@ Rectangle {
 
     Column {
         anchors.left: parent.left
-        anchors.leftMargin: 16
+        anchors.leftMargin: root.marginsSpacings
         anchors.right: imageBox.left
         anchors.rightMargin: 10
         anchors.verticalCenter: parent.verticalCenter
-        spacing: 2
+        spacing: root.marginsSpacings
 
         Text {
             renderType: Text.NativeRendering
