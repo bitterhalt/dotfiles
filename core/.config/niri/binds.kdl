@@ -7,7 +7,7 @@ binds {
     Mod+V hotkey-overlay-title="Open Editor" { spawn-sh "$TERMINAL nvim"; }
     Mod+F11 hotkey-overlay-title="Lock Screen" { spawn-sh "qs -n -d -p ~/.config/quickshell/lock.qml --no-detailed-logs"; }
     Mod+Shift+A { spawn-sh "~/.config/niri/scripts/apps.sh"; }
-    Mod+T hotkey-overlay-title="Display Time" { spawn "noti_time"; }
+    Mod+T hotkey-overlay-title="Display Time" { spawn "noti-time"; }
     Mod+F2 hotkey-overlay-title="Open Calculator" { spawn "galculator"; }
 
     // WWW/Mail/Downloads
@@ -21,7 +21,7 @@ binds {
 
     // Shell
     Mod+B hotkey-overlay-title="Toggle Bar" { spawn-sh "qs ipc call bar toggle"; }
-    Mod+Ctrl+Q hotkey-overlay-title="Reload Quickshell" { spawn-sh "qs_toggle"; }
+    Mod+Ctrl+Q hotkey-overlay-title="Reload Quickshell" { spawn-sh "qs-toggle"; }
 
     // Shell/Menus
     Mod+Ctrl+B hotkey-overlay-title="Bluetooth Menu" { spawn-sh "qs ipc call bluetooth toggle"; }
@@ -37,12 +37,12 @@ binds {
     Mod+Escape hotkey-overlay-title="Open Power Menu" { spawn-sh "qs ipc call powermenu toggle"; }
     Mod+F1 hotkey-overlay-title="Open Shell Guide" { spawn-sh "$TERMINAL --class shelldocs -e nvim -R ~/.config/quickshell/assets/guide.md"; }
     Mod+F3 { spawn-sh "$TERMINAL --class keybind-cc -e nvim ~/.config/niri/keybinds.md"; }
-    Mod+F4  hotkey-overlay-title="Process Killer" { spawn "menu_killer"; }
-    Mod+F5 hotkey-overlay-title="Passwords and AUTH" { spawn-sh "menu_passmenu"; }
-    Mod+N hotkey-overlay-title="Browse Notes" { spawn-sh "menu_notes"; }
+    Mod+F4  hotkey-overlay-title="Process Killer" { spawn "menu-killer"; }
+    Mod+F5 hotkey-overlay-title="Passwords and AUTH" { spawn-sh "menu-passmenu"; }
+    Mod+N hotkey-overlay-title="Browse Notes" { spawn-sh "menu-notes"; }
     Mod+S hotkey-overlay-title="Open Quickshell Settings" { spawn-sh "qs ipc call settings toggle"; }
 
-    Mod+Shift+D hotkey-overlay-title="Run Launcher" { spawn-sh "menu_run"; }
+    Mod+Shift+D hotkey-overlay-title="Run Launcher" { spawn-sh "menu-run"; }
 
     // Submaps
     Mod+Shift+W hotkey-overlay-title="Set Wallpaper" { spawn-sh "qs ipc call wallpaper toggle"; }

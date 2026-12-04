@@ -31,7 +31,7 @@ alias tpe="trash-empty"
 alias tpr="trash-restore"
 # Random
 alias atop="amdgpu_top --smi"
-alias ex="extrac_helper"
+alias ex="extrac-helper"
 alias fzi="pacman -Slq | fzf --multi --preview 'pacman -Si {1}' | xargs -ro sudo pacman -S"
 alias hg="history | grep "
 alias nvm="sudo nvme smart-log /dev/nvme0"

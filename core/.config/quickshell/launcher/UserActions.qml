@@ -11,7 +11,7 @@ QtObject {
             category: "cmd",
             label: "Set theme",
             keyword: "theme",
-            command: "menu_theme",
+            command: "menu-theme",
             confirm: false
         },
         {
@@ -39,14 +39,14 @@ QtObject {
             category: "cmd",
             label: "System maintenance",
             keyword: "maintenance",
-            command: "$TERMINAL -e system_mainenance",
+            command: "$TERMINAL -e system-mainenance",
             confirm: false
         },
         {
             category: "cmd",
             label: "Toggle Ollama",
             keyword: "ollama",
-            command: "toggle_ollama",
+            command: "toggle-ollama",
             confirm: false
         },
         {
@@ -60,7 +60,7 @@ QtObject {
             category: "cmd",
             label: "Gif Recorder",
             keyword: "gif",
-            command: "wezterm_run --class gifrec -e gif_rec",
+            command: "wezterm_run --class gifrec -e gif-rec",
             confirm: false
         },
         {
@@ -117,7 +117,7 @@ QtObject {
             category: "settings",
             label: "New Action",
             keyword: "newaction",
-            command: "menu_actions",
+            command: "menu-actions",
             confirm: false
         },
         // SYS
