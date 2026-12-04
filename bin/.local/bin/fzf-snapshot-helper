@@ -1,0 +1,106 @@
+#!/usr/bin/env bash
+# snapfzf - minimal snapper + fzf frontend for Arch (flat @ layout, nested @/.snapshots)
+# deps: snapper, fzf, btrfs-progs, sudo
+
+CONFIG="${SNAP_CONFIG:-root}"
+snp() { sudo snapper -c "$CONFIG" "$@"; }
+
+sudo -v || exit 1
+
+confirm() { read -rp "$1 [y/N] " a; [[ "$a" =~ ^[Yy]$ ]]; }
+
+list_snaps() {
+    snp list --columns number,type,date,cleanup,description | tail -n +3 | awk '$1 != 0'
+}
+
+pick_snap() {
+    list_snaps | fzf --reverse --prompt="snapshot> " | awk '{print $1}'
+}
+
+pick_multi() {
+    list_snaps | fzf --reverse --multi --prompt="select (tab=multi)> " | awk '{print $1}'
+}
+
+create_snap() {
+    read -rp "Description: " desc
+    n=$(snp create --description "${desc:-manual snapshot}" --print-number)
+    echo "Created snapshot $n (no cleanup policy, so it is kept until you delete it)"
+}
+
+delete_snaps() {
+    mapfile -t nums < <(pick_multi)
+    ((${#nums[@]})) || return
+    echo "Will delete: ${nums[*]}"
+    confirm "Proceed?" && snp delete "${nums[@]}"
+}
+
+mount_top() {
+    TOP=$(mktemp -d)
+    sudo mount -o subvolid=5 "/dev/disk/by-uuid/$(findmnt -no UUID /)" "$TOP" || { rmdir "$TOP"; return 1; }
+}
+
+umount_top() {
+    sudo umount "$TOP" && rmdir "$TOP"
+}
+
+restore_snap() {
+    local num ts
+    num=$(pick_snap)
+    [[ -z "$num" ]] && return
+    echo "Restore snapshot $num. Current @ will be kept as @_backup_<timestamp>."
+    confirm "Proceed?" || return
+
+    ts=$(date -u +%Y-%m-%dT%H:%M:%S)
+    mount_top || return
+
+    if [[ ! -d "$TOP/@/.snapshots/$num/snapshot" ]]; then
+        echo "Snapshot path not found, aborting."
+        umount_top; return
+    fi
+
+    # keep current root, make a writable copy of the snapshot the new @
+    sudo mv "$TOP/@" "$TOP/@_backup_$ts" &&
+    sudo btrfs subvolume snapshot \
+        "$TOP/@_backup_$ts/.snapshots/$num/snapshot" "$TOP/@" || {
+        echo "FAILED. Undoing rename."
+        [[ -e "$TOP/@" ]] || sudo mv "$TOP/@_backup_$ts" "$TOP/@"
+        umount_top; return
+    }
+
+    # the new @ has an empty .snapshots dir: swap in the real snapshots subvolume
+    sudo rmdir "$TOP/@/.snapshots" 2>/dev/null
+    sudo mv "$TOP/@_backup_$ts/.snapshots" "$TOP/@/.snapshots"
+
+    echo "New @/.snapshots contents:"
+    ls "$TOP/@/.snapshots" | head
+    umount_top
+    echo "Done. Reboot to boot into the restored system."
+}
+
+prune_backups() {
+    mount_top || return
+    mapfile -d '' -t subs < <(sudo find "$TOP" -maxdepth 1 -name '@_backup_*' -print0 |
+        fzf --read0 --print0 --reverse --multi --prompt="delete> " \
+            --header="tab=multi-select, enter=DELETE")
+    if ((${#subs[@]})); then
+        printf 'Will delete:\n'; printf '  %s\n' "${subs[@]}"
+        confirm "Proceed?" && sudo btrfs subvolume delete "${subs[@]}"
+    fi
+    umount_top
+}
+
+menu() {
+    printf '%s\n' list create delete restore prune quit |
+        fzf --prompt="action> " --height=40% --reverse
+}
+
+while true; do
+    case "$(menu)" in
+        list)    list_snaps | fzf --reverse --prompt="snapshots> " >/dev/null ;;
+        create)  create_snap ;;
+        delete)  delete_snaps ;;
+        restore) restore_snap ;;
+        prune)   prune_backups ;;
+        quit|"") exit 0 ;;
+    esac
+done
