@@ -3,7 +3,7 @@
 
 Run without arguments to fill the fields through dmenu, or pass them directly:
 
-    menu_actions "Open notes" notes "nvim ~/notes.md" --category cmd
+    menu-actions "Open notes" notes "nvim ~/notes.md" --category cmd
 """
 
 import argparse
@@ -23,7 +23,7 @@ CATEGORY_RE = re.compile(r'category:[ \t]*"((?:[^"\\]|\\.)*)"')
 
 
 def die(message):
-    print(f"menu_actions: {message}", file=sys.stderr)
+    print(f"menu-actions: {message}", file=sys.stderr)
     sys.exit(1)
 
 
@@ -189,7 +189,7 @@ def main():
     parser = argparse.ArgumentParser(
         description="Add a personal launcher action to UserActions.qml.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
-        epilog='Example: menu_actions "Open notes" notes "nvim ~/notes.md" -c cmd',
+        epilog='Example: menu-actions "Open notes" notes "nvim ~/notes.md" -c cmd',
     )
     parser.add_argument("label", nargs="?", help="text shown in the launcher")
     parser.add_argument("keyword", nargs="?", help="word to type to find the action")

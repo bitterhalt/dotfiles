@@ -77,9 +77,9 @@ else
 fi
 
 echo -e "\n=== 4. Running Helpers ==="
-if command -v niri_keybind_parser.py &>/dev/null; then
+if command -v niri-keybind-parser.py &>/dev/null; then
   echo "Running Niri keybind parser..."
-  niri_keybind_parser.py || true
+  niri-keybind-parser.py || true
 fi
 
 # Regenerate the desktop database after restowing .desktop files (the cache is

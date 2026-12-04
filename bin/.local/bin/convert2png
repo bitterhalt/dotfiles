@@ -2,7 +2,7 @@
 
 # Converts one or more image files to PNG format using ImageMagick.
 # Automatically deletes the original files after successful conversion.
-# Usage: ./convert_to_png.sh <image1> [image2 ...]
+# Usage: convert2png <image1> [image2 ...]
 
 if [ $# -eq 0 ]; then
   echo "Usage: $0 <image_file1> [image_file2 ...]"
