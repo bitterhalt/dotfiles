@@ -18,6 +18,7 @@ brightnessctl
 btop
 btrfs-assistant
 btrfs-progs
+bulky
 chafa
 chaotic-keyring
 chaotic-mirrorlist
