@@ -1,5 +1,4 @@
 import "../../../components"
-import "Model.js" as Model
 import QtQuick
 
 // Bluetooth popup content. The popup owns keyboard focus and forwards key
@@ -15,8 +14,7 @@ Column {
 
     spacing: 8
     readonly property var adapter: bluetoothService.adapter
-    readonly property var deviceObjects: bluetoothService.devices
-    readonly property var deviceRows: Model.rows(deviceObjects)
+    readonly property var deviceRows: bluetoothService.deviceRows
     readonly property var connectedRows: deviceRows.filter(row => {
         return row.connected;
     })

@@ -1,4 +1,3 @@
-import "Model.js" as Model
 import QtQuick
 
 Item {
@@ -12,7 +11,7 @@ Item {
 
     readonly property var adapter: bluetoothService.adapter
     readonly property bool hasBluetooth: !!adapter
-    readonly property int connectedCount: Model.rows(bluetoothService.devices).filter(row => row.connected).length
+    readonly property int connectedCount: bluetoothService.connectedCount
     // Keep selection when the disposable popup is closed and recreated.
     property string selectedAddress: ""
 

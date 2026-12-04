@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import Quickshell.Bluetooth
+import "../bar/modules/bluetooth/Model.js" as Model
 import "bluetooth/BatteryWarning.js" as BatteryWarning
 
 Item {
@@ -15,6 +16,17 @@ Item {
 
     readonly property var adapter: Bluetooth.defaultAdapter
     readonly property var devices: adapter && adapter.devices ? adapter.devices.values : []
+    // Derived rows are shared by every screen's bar icon and the popup, so the
+    // map/sort runs once per device change instead of once per consumer.
+    readonly property var deviceRows: Model.rows(devices)
+    readonly property int connectedCount: {
+        let count = 0;
+        for (const row of deviceRows) {
+            if (row.connected)
+                count++;
+        }
+        return count;
+    }
     property int discoveryUsers: 0
     property var discoveryAdapter: null
 

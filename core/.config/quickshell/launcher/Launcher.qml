@@ -121,6 +121,9 @@ Item {
         });
     }
 
+    // Scoring runs for every entry on every keystroke, so normalize entries once.
+    readonly property var applicationIndex: applications.map(entry => Scorer.buildApplicationIndex(entry))
+
     readonly property var dmenuResults: {
         if (!opened || !dmenuMode)
             return [];
@@ -164,6 +167,7 @@ Item {
             ];
 
         const value = query.trim().toLowerCase();
+        const queryTokens = Scorer.tokenize(value);
         let entries = [];
 
         if (actionListPrefix) {
@@ -191,24 +195,24 @@ Item {
             entries = files.results;
         } else if (value === "") {
             // Pinned apps in pin order, then recently used apps and the rest A-Z.
-            entries = applications.map(entry => ({
+            entries = applicationIndex.map(record => ({
                         type: "application",
-                        entry: entry,
-                        text: entry.name || entry.id,
-                        subtitle: entry.genericName || entry.comment || "",
-                        icon: entry.icon || "",
-                        pinned: appPinRanks.has(entry.id),
+                        entry: record.entry,
+                        text: record.text,
+                        subtitle: record.subtitle,
+                        icon: record.icon,
+                        pinned: appPinRanks.has(record.entry.id),
                         score: 0
                     })).sort((a, b) => pinRank(a.entry.id) - pinRank(b.entry.id) || applicationRank(a.entry.id) - applicationRank(b.entry.id) || a.text.localeCompare(b.text));
         } else {
-            entries = applications.map(entry => ({
+            entries = applicationIndex.map(record => ({
                         type: "application",
-                        entry: entry,
-                        text: entry.name || entry.id,
-                        subtitle: entry.genericName || entry.comment || "",
-                        icon: entry.icon || "",
-                        pinned: appPinRanks.has(entry.id),
-                        score: Scorer.scoreApplication(entry, value)
+                        entry: record.entry,
+                        text: record.text,
+                        subtitle: record.subtitle,
+                        icon: record.icon,
+                        pinned: appPinRanks.has(record.entry.id),
+                        score: Scorer.scoreApplicationIndexed(record, value, queryTokens)
                     })).filter(item => item.score > 0).sort((a, b) => b.score - a.score || pinRank(a.entry.id) - pinRank(b.entry.id) || applicationRank(a.entry.id) - applicationRank(b.entry.id) || a.text.localeCompare(b.text));
 
             // Custom commands are always marked with an icon so they cannot be

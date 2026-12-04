@@ -8,10 +8,7 @@ function tokenize(text) {
         .filter(word => word.length > 0)
 }
 
-function wordBoundaryMatch(text, query) {
-    const words = tokenize(text)
-    const queryWords = tokenize(query)
-
+function wordBoundaryMatchTokens(words, queryWords) {
     if (queryWords.length === 0 || queryWords.length > words.length)
         return false
 
@@ -30,6 +27,10 @@ function wordBoundaryMatch(text, query) {
     }
 
     return false
+}
+
+function wordBoundaryMatch(text, query) {
+    return wordBoundaryMatchTokens(tokenize(text), tokenize(query))
 }
 
 function levenshteinDistance(left, right) {
@@ -58,7 +59,7 @@ function levenshteinDistance(left, right) {
     return previous[right.length]
 }
 
-function fuzzyScore(text, query) {
+function fuzzyScoreCandidates(candidates, query) {
     if (query.length < 3)
         return 0
 
@@ -67,7 +68,7 @@ function fuzzyScore(text, query) {
         : query.length <= 6 ? 2 : 3
     let best = 0
 
-    for (const candidate of [text].concat(tokenize(text))) {
+    for (const candidate of candidates) {
         if (Math.abs(candidate.length - query.length) > maxDistance)
             continue
 
@@ -83,34 +84,55 @@ function fuzzyScore(text, query) {
     return best
 }
 
-function scoreApplication(entry, query) {
-    const name = String(entry.name || "").toLowerCase()
-    const generic = String(entry.genericName || "").toLowerCase()
-    const comment = String(entry.comment || "").toLowerCase()
-    const id = String(entry.id || "").toLowerCase()
-    const keywords = [...(entry.keywords || [])]
-        .join(" ").toLowerCase()
+function fuzzyScore(text, query) {
+    return fuzzyScoreCandidates([text].concat(tokenize(text)), query)
+}
 
-    if (name === query)
+// Desktop entries are static, while launcher scoring runs once per keystroke
+// for every entry. Cache the normalized fields and name tokens per entry so a
+// typed query only pays for its own tokenization.
+function buildApplicationIndex(entry) {
+    const name = String(entry.name || "")
+
+    return {
+        entry: entry,
+        text: entry.name || entry.id || "",
+        subtitle: entry.genericName || entry.comment || "",
+        icon: entry.icon || "",
+        loweredName: name.toLowerCase(),
+        loweredGeneric: String(entry.genericName || "").toLowerCase(),
+        loweredComment: String(entry.comment || "").toLowerCase(),
+        loweredId: String(entry.id || "").toLowerCase(),
+        loweredKeywords: [...(entry.keywords || [])].join(" ").toLowerCase(),
+        tokens: tokenize(name)
+    }
+}
+
+function scoreApplicationIndexed(record, query, queryTokens) {
+    if (record.loweredName === query)
         return 10000
-    if (name.startsWith(query))
+    if (record.loweredName.startsWith(query))
         return 5000
-    if (wordBoundaryMatch(name, query))
+    if (wordBoundaryMatchTokens(record.tokens, queryTokens))
         return 3000
-    if (generic.startsWith(query))
+    if (record.loweredGeneric.startsWith(query))
         return 800
-    if (name.includes(query))
+    if (record.loweredName.includes(query))
         return 500
-    if (generic.includes(query))
+    if (record.loweredGeneric.includes(query))
         return 400
-    if (id.includes(query))
+    if (record.loweredId.includes(query))
         return 350
-    if (keywords.includes(query))
+    if (record.loweredKeywords.includes(query))
         return 300
-    if (comment.includes(query))
+    if (record.loweredComment.includes(query))
         return 50
 
-    return fuzzyScore(name, query) * 100
+    return fuzzyScoreCandidates([record.loweredName].concat(record.tokens), query) * 100
+}
+
+function scoreApplication(entry, query) {
+    return scoreApplicationIndexed(buildApplicationIndex(entry), query, tokenize(query))
 }
 
 // Emoji names are short and numerous; fuzzy matching creates unrelated hits.
