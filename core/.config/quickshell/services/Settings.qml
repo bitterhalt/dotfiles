@@ -28,7 +28,6 @@ Item {
     readonly property int spacingTight: 4
     readonly property int spacingControl: 8
     readonly property int panelPadding: 12
-    readonly property int previewPadding: 16
     readonly property bool popupAnimations: values.popupAnimations
     readonly property int notificationHistoryLimit: values.notificationHistoryLimit
     readonly property var notificationHistoryExcludedApps: values.notificationHistoryExcludedApps

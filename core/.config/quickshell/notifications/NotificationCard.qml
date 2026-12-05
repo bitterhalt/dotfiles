@@ -27,7 +27,7 @@ Rectangle {
 
         objectName: "notificationIconBox"
         anchors.right: parent.right
-        anchors.rightMargin: config.previewPadding
+        anchors.rightMargin: config.panelPadding
         anchors.verticalCenter: parent.verticalCenter
         width: root.appIconSize
         height: width
@@ -62,11 +62,11 @@ Rectangle {
         objectName: "notificationContent"
 
         anchors.left: parent.left
-        anchors.leftMargin: config.previewPadding
+        anchors.leftMargin: config.panelPadding
         anchors.right: imageBox.left
         anchors.rightMargin: config.panelPadding
         anchors.verticalCenter: parent.verticalCenter
-        spacing: config.previewPadding
+        spacing: config.panelPadding
 
         Text {
             renderType: Text.NativeRendering
