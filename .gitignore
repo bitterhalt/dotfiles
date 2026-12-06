@@ -24,7 +24,6 @@ bin/.local/bin/yle-dl
 brave*
 core/.config/environment.d/40-private.conf
 core/.config/quickshell/lock-test.qml
-core/.config/quickshell/tests/
 firefox*
 id_rsa*
 intent.cache

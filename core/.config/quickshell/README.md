@@ -74,6 +74,18 @@ printf '%s\n' Search 'New Note' TODO Delete | ./launcher/dmenu-runner -p "Notes"
 
 Slimshell must be running. It is a small dmenu-compatible runner, not a dmenu/rofi replacement.
 
+## Testing
+
+The offline suite runs with Qt's offscreen platform, so it never starts the live shell or touches desktop state. From `core/.config/quickshell`:
+
+```bash
+python -B tests/run.py              # every suite
+python -B tests/run.py network      # one feature
+python -B tests/run.py --list       # available features
+```
+
+Tests need Qt 6's `qmltestrunner` on `PATH`, or set `QMLTESTRUNNER` to its full path.
+
 ## Getting started
 
 Follow the [installation guide](assets/docs.md) for dependencies, Niri startup, keybindings, and optional feature setup. Install into `~/.config/quickshell`, then run:
