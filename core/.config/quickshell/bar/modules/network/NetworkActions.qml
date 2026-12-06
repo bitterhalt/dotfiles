@@ -28,8 +28,6 @@ Row {
         highlightFill: true
         objectName: "networkBackAction"
         config: root.config
-        outlined: true
-        outlineColor: root.config.border
         selected: root.visible && root.selectedIndex === 2
         KeyNavigation.tab: connectAction
         KeyNavigation.backtab: forgetAction
@@ -51,6 +49,7 @@ Row {
         config: root.config
         outlined: true
         outlineColor: root.config.border
+        quiet: true
         selected: root.visible && root.selectedIndex === 0
         KeyNavigation.tab: forgetAction
         KeyNavigation.backtab: cancelAction
