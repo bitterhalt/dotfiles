@@ -1,2 +1,2 @@
-linecast 2.14.0
-yle-dl 20261106
+linecast
+yle-dl

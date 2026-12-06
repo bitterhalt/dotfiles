@@ -71,7 +71,8 @@ pacman -Qqe >"$DOTFILES/pkglist.txt" 2>/dev/null || echo "pacman not found, skip
 
 echo "Dumping pipx package list..."
 if command -v pipx &>/dev/null; then
-  pipx list --short >"$DOTFILES/pipxlist.txt" 2>/dev/null || pipx list >"$DOTFILES/pipxlist.txt"
+  pipx list --short 2>/dev/null | awk '{print $1}' >"$DOTFILES/pipxlist.txt" \
+    || pipx list | awk '/^[[:space:]]*package / {print $2}' >"$DOTFILES/pipxlist.txt"
 else
   echo "pipx not found, skipping."
 fi
