@@ -20,7 +20,7 @@ Rectangle {
     radius: config.popupRadius
     color: config.bg
     border.color: config.border
-    border.width: 1
+    border.width: 2
 
     Item {
         id: imageBox
