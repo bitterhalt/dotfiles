@@ -56,12 +56,11 @@ Item {
         PanelSurface {
             anchors.fill: parent
             config: root.config
-            surfaceOpacity: root.config.osdOpacity ?? 1
             opacity: toastMotion.contentOpacity
             transform: Translate {
                 y: toastMotion.contentOffset
             }
-            border.color: root.critical ? Qt.alpha(root.criticalBorderColor, root.criticalBorderColor.a * (root.config.osdOpacity ?? 1)) : Qt.alpha(root.config.border, root.config.border.a * (root.config.osdOpacity ?? 1))
+            border.color: root.critical ? root.criticalBorderColor : root.config.border
 
             Item {
                 id: iconBox

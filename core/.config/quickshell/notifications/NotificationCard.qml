@@ -18,8 +18,8 @@ Rectangle {
     implicitHeight: HistoryModel.toastHeight(config)
     clip: true
     radius: config.popupRadius
-    color: Qt.alpha(config.bg, config.bg.a * (config.osdOpacity ?? 1))
-    border.color: Qt.alpha(config.border, config.border.a * (config.osdOpacity ?? 1))
+    color: config.bg
+    border.color: config.border
     border.width: 1
 
     Item {

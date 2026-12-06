@@ -281,13 +281,12 @@ Scope {
         PanelSurface {
             anchors.fill: parent
             config: root.config
-            surfaceOpacity: root.config.osdOpacity ?? 1
             enabled: chipMotion.shown
             opacity: chipMotion.contentOpacity
             transform: Translate {
                 y: chipMotion.contentOffset
             }
-            border.color: Qt.alpha(root.config.selectionBackground, root.config.selectionBackground.a * (root.config.osdOpacity ?? 1))
+            border.color: root.config.selectionBackground
 
             Text {
                 renderType: Text.NativeRendering
