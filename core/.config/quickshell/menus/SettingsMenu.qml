@@ -7,14 +7,15 @@ import QtQuick
 import Quickshell
 import Quickshell.Wayland
 
-// One settings window: a filter field above a single scrolling list, with each
-// section (Audio, Appearance, …) separated by a rule and heading. Sections are
-// described by data (`sections`) and drawn by the same delegates. Most apply
-// instantly through Settings.setValue() / SettingsService. Two sections are
-// saved with Apply instead: Idle (custom timeouts, validated together) and
-// Theming (`staged`: color rows edit a draft, because saving regenerates the
-// Hellwal colors; rows marked `live`, such as opacity, bypass the draft and
-// save immediately).
+// One settings window: a single scrolling list. Each section starts with a
+// tab-like bar that opens and closes it; every section starts closed.
+// Sections are described by data (`sections`) and drawn by the same delegates.
+// Most apply instantly through Settings.setValue() / SettingsService. Two
+// sections are saved with Apply instead: Idle (custom timeouts, validated
+// together) and Theming (`staged`: color rows edit a draft, because saving
+// regenerates the Hellwal colors; rows marked `live`, such as opacity, bypass
+// the draft and save immediately).
+
 Item {
     id: root
 
@@ -27,7 +28,8 @@ Item {
     property bool opened: false
     property string errorText: ""
     property string noteText: ""
-    property string filterText: ""
+    // Section ids the person has opened; kept while the shell runs.
+    property var expandedSections: ({})
 
     // Edited values of the Theming draft; written by Apply and reset on open.
     property var draft: ({})
@@ -40,23 +42,14 @@ Item {
     property var idlePage: null
 
     readonly property var sections: SettingsPages.sections
-    readonly property int visibleSectionCount: {
-        let count = 0;
-        for (const section of sections) {
-            if (sectionMatches(section))
-                count++;
-        }
-        return count;
-    }
     // Cap the list at most of the screen so the status line stays in view.
     readonly property real screenHeight: {
         const screen = menuScreen || targetScreen;
         return screen ? screen.height : 800;
     }
     readonly property real listHeight: {
-        const cap = Math.max(240, screenHeight * 0.8 - filterBar.height - footerItem.height);
-        const minimum = filterText !== "" ? 120 : 0;
-        return Math.min(Math.max(listContent.implicitHeight, minimum), cap);
+        const cap = Math.max(240, screenHeight * 0.8 - footerItem.height);
+        return Math.min(listContent.implicitHeight, cap);
     }
 
     function open(screen, sectionId) {
@@ -64,10 +57,10 @@ Item {
         errorText = "";
         noteText = "";
         idleAttempted = false;
-        filterField.text = "";
-        filterText = "";
         beginDraft();
         const index = sections.findIndex(entry => entry.id === sectionId);
+        if (index >= 0)
+            setExpanded(sectionId, true);
         opened = true;
         Qt.callLater(() => {
             if (index >= 0)
@@ -99,10 +92,15 @@ Item {
             toggle(targetScreen);
     }
 
-    function clearFilter() {
-        filterField.text = "";
-        filterText = "";
-        list.contentY = 0;
+    // Every section starts closed until the person opens it.
+    function isExpanded(section) {
+        return expandedSections[section.id] === true;
+    }
+
+    function setExpanded(id, open) {
+        expandedSections = Object.assign({}, expandedSections, {
+            [id]: open
+        });
     }
 
     // Section lookup by setting name, used by valueOf()/save() across the
@@ -120,33 +118,9 @@ Item {
         return section ? section.rows.find(row => row.name === name) : undefined;
     }
 
-    function matches(text) {
-        const query = filterText.trim().toLowerCase();
-        return query === "" || String(text).toLowerCase().indexOf(query) >= 0;
-    }
-
-    function headerMatches(section) {
-        if (matches(section.label) || matches(section.id))
-            return true;
-        return section.keywords !== undefined && section.keywords.some(term => matches(term));
-    }
-
-    // A section stays visible when its header or any of its rows match.
-    function sectionMatches(section) {
-        if (filterText.trim() === "" || headerMatches(section))
-            return true;
-        return section.rows.some(row => matches(row.label) || matches(row.name));
-    }
-
-    // Rows keep their conditional visibility, and narrow to matching rows unless
-    // the whole section matched by name.
-    function rowVisible(row, section) {
-        const condition = !row.when || valueOf(row.when.name) === row.when.value;
-        if (!condition)
-            return false;
-        if (filterText.trim() === "" || headerMatches(section))
-            return true;
-        return matches(row.label) || matches(row.name);
+    // Rows keep their conditional visibility.
+    function rowVisible(row) {
+        return !row.when || valueOf(row.when.name) === row.when.value;
     }
 
     function clampScroll(y) {
@@ -159,15 +133,9 @@ Item {
             list.contentY = clampScroll(item.y - config.panelPadding);
     }
 
-    // Ctrl+J / Ctrl+K move to the next or previous visible section.
+    // Ctrl+J / Ctrl+K move to the next or previous section.
     function jumpSection(forward) {
-        const visible = [];
-        for (let index = 0; index < sections.length; index++) {
-            if (sectionMatches(sections[index]))
-                visible.push(index);
-        }
-        if (visible.length === 0)
-            return;
+        const visible = sections.map((section, index) => index);
         const anchor = list.contentY + config.panelPadding + 2;
         let target;
         if (forward) {
@@ -382,33 +350,17 @@ Item {
             spacing: 0
             focus: true
 
-            // Up/Down move through the whole list; typing jumps into the filter.
+            // Up/Down move through the whole list.
             Keys.onPressed: event => {
                 if (event.key === Qt.Key_Up || event.key === Qt.Key_Down) {
                     root.focusStep(event.key === Qt.Key_Down);
-                    event.accepted = true;
-                } else if ((event.modifiers & (Qt.ControlModifier | Qt.AltModifier | Qt.MetaModifier)) === 0 && event.text.length === 1 && event.text.charCodeAt(0) >= 32) {
-                    filterField.forceActiveFocus();
-                    filterField.text = filterField.text + event.text;
-                    filterField.cursorPosition = filterField.text.length;
                     event.accepted = true;
                 }
             }
 
             Shortcut {
                 sequence: "Escape"
-                onActivated: {
-                    if (root.filterText !== "")
-                        root.clearFilter();
-                    else
-                        root.close();
-                }
-            }
-
-            Shortcut {
-                sequence: "Ctrl+F"
-                enabled: root.opened
-                onActivated: filterField.forceActiveFocus()
+                onActivated: root.close()
             }
 
             Shortcut {
@@ -432,39 +384,12 @@ Item {
                 id: bodyArea
 
                 width: parent.width
-                height: filterBar.height + list.height
-
-                Item {
-                    id: filterBar
-
-                    anchors.top: parent.top
-                    width: parent.width
-                    height: filterField.implicitHeight + root.config.panelPadding * 2
-
-                    ShellTextField {
-                        id: filterField
-
-                        anchors.top: parent.top
-                        anchors.topMargin: root.config.panelPadding
-                        anchors.left: parent.left
-                        anchors.leftMargin: root.config.panelPadding
-                        anchors.right: parent.right
-                        anchors.rightMargin: root.config.panelPadding
-                        config: root.config
-                        placeholderText: "Filter settings…"
-                        font.pointSize: root.config.textSizeMedium
-                        onTextChanged: {
-                            root.filterText = text;
-                            list.contentY = 0;
-                        }
-                        Keys.onDownPressed: root.focusStep(true)
-                    }
-                }
+                height: list.height
 
                 Flickable {
                     id: list
 
-                    anchors.top: filterBar.bottom
+                    anchors.top: parent.top
                     width: parent.width
                     height: root.listHeight
                     contentWidth: width
@@ -477,7 +402,7 @@ Item {
 
                         width: list.width
                         padding: root.config.panelPadding
-                        spacing: root.config.previewPadding
+                        spacing: root.config.spacingControl
 
                         Repeater {
                             model: root.sections
@@ -488,74 +413,73 @@ Item {
                                 required property var modelData
                                 required property int index
 
+                                readonly property bool open: root.isExpanded(sectionColumn.modelData)
+
                                 width: listContent.width - listContent.leftPadding - listContent.rightPadding
                                 spacing: root.config.spacingTight
-                                visible: root.sectionMatches(sectionColumn.modelData)
                                 Component.onCompleted: root.sectionItems[sectionColumn.index] = sectionColumn
                                 Component.onDestruction: root.sectionItems[sectionColumn.index] = null
 
-                                SettingsSectionHeader {
+                                SettingsSectionTab {
                                     width: parent.width
                                     config: root.config
-                                    label: sectionColumn.modelData.label
+                                    text: sectionColumn.modelData.label
+                                    shaded: sectionColumn.index % 2 === 1
+                                    expanded: sectionColumn.open
+                                    onToggled: root.setExpanded(sectionColumn.modelData.id, !sectionColumn.open)
                                 }
 
-                                Repeater {
-                                    model: sectionColumn.modelData.rows
+                                Column {
+                                    width: parent.width
+                                    spacing: root.config.spacingTight
+                                    visible: sectionColumn.open
 
-                                    delegate: SettingControl {
-                                        config: root.config
-                                        value: root.valueOf(modelData.name)
-                                        visible: root.rowVisible(modelData, sectionColumn.modelData)
-                                        onSaveRequested: (name, next) => root.save(name, next)
+                                    Repeater {
+                                        model: sectionColumn.modelData.rows
+
+                                        delegate: SettingControl {
+                                            config: root.config
+                                            value: root.valueOf(modelData.name)
+                                            visible: root.rowVisible(modelData)
+                                            onSaveRequested: (name, next) => root.save(name, next)
+                                        }
                                     }
-                                }
 
-                                IdleSettingsPage {
-                                    id: idleSectionPage
+                                    IdleSettingsPage {
+                                        id: idleSectionPage
 
-                                    config: root.config
-                                    idleService: root.idleService
-                                    settingsService: root.settingsService
-                                    menuScreen: root.menuScreen
-                                    active: sectionColumn.modelData.id === "idle"
-                                    onApplyRequested: root.applyIdle()
-                                    Component.onCompleted: {
-                                        if (sectionColumn.modelData.id === "idle")
-                                            root.idlePage = idleSectionPage;
-                                    }
-                                }
-
-                                SettingRow {
-                                    visible: sectionColumn.modelData.custom === true || sectionColumn.modelData.staged === true
-                                    config: root.config
-                                    controlInset: 64
-
-                                    ShellButton {
-                                        anchors.right: parent.right
-                                        anchors.verticalCenter: parent.verticalCenter
                                         config: root.config
-                                        outlined: true
-                                        hoverSurface: true
-                                        enabled: !(sectionColumn.modelData.staged === true && root.wallpaperController.busy)
-                                        text: "Apply"
-                                        onClicked: sectionColumn.modelData.id === "idle" ? root.applyIdle() : root.applyTheming()
+                                        idleService: root.idleService
+                                        settingsService: root.settingsService
+                                        menuScreen: root.menuScreen
+                                        active: sectionColumn.modelData.id === "idle"
+                                        onApplyRequested: root.applyIdle()
+                                        Component.onCompleted: {
+                                            if (sectionColumn.modelData.id === "idle")
+                                                root.idlePage = idleSectionPage;
+                                        }
+                                    }
+
+                                    SettingRow {
+                                        visible: sectionColumn.modelData.custom === true || sectionColumn.modelData.staged === true
+                                        config: root.config
+                                        controlInset: 64
+
+                                        ShellButton {
+                                            anchors.right: parent.right
+                                            anchors.verticalCenter: parent.verticalCenter
+                                            config: root.config
+                                            outlined: true
+                                            hoverSurface: true
+                                            enabled: !(sectionColumn.modelData.staged === true && root.wallpaperController.busy)
+                                            text: "Apply"
+                                            onClicked: sectionColumn.modelData.id === "idle" ? root.applyIdle() : root.applyTheming()
+                                        }
                                     }
                                 }
                             }
                         }
                     }
-                }
-
-                Text {
-                    renderType: Text.NativeRendering
-                    anchors.fill: list
-                    horizontalAlignment: Text.AlignHCenter
-                    verticalAlignment: Text.AlignVCenter
-                    visible: root.visibleSectionCount === 0
-                    color: root.config.muted
-                    font.pointSize: root.config.textSizeMedium
-                    text: "No settings match"
                 }
             }
 

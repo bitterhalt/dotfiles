@@ -117,7 +117,6 @@ var sections = [
     {
         id: "weather",
         label: "Weather",
-        keywords: ["forecast", "city", "temperature"],
         rows: [
             {
                 kind: "toggle",
@@ -166,8 +165,6 @@ var sections = [
     {
         id: "idle",
         label: "Idle",
-        // Idle draws its own controls, so the filter needs these terms.
-        keywords: ["lock", "monitors", "suspend", "pause", "timeout"],
         custom: true,
         rows: []
     },
