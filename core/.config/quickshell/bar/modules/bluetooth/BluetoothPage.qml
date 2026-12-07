@@ -32,6 +32,7 @@ Column {
         return row.address === forgetAddress;
     }) || null
     property bool helpOpen: false
+    readonly property bool helpHintVisible: !!adapter && adapter.enabled && !adapter.discovering
 
     function selectDevice(index) {
         if (popupRows.length === 0) {
@@ -298,10 +299,23 @@ Column {
 
             anchors.left: parent.left
             anchors.verticalCenter: scanButton.verticalCenter
+            visible: !root.helpHintVisible
             renderType: Text.NativeRendering
             color: root.config.muted
             font.pointSize: root.config.textSizeSmall
-            text: root.adapter && root.adapter.discovering ? "Scanning…" : "? Help"
+            text: root.adapter && root.adapter.discovering ? "Scanning…" : ""
+        }
+
+        ShellButton {
+            objectName: "bluetoothHelpButton"
+            anchors.left: parent.left
+            anchors.verticalCenter: scanButton.verticalCenter
+            visible: root.helpHintVisible
+            config: root.config
+            text: "? Help"
+            compact: true
+            quiet: true
+            onClicked: root.helpOpen = !root.helpOpen
         }
 
         ShellIconButton {

@@ -30,6 +30,7 @@ Column {
     onActionModeChanged: confirmForget = false
     readonly property bool showNearby: scanState.resultsVisible && network.wifiBrowsingAvailable
     readonly property var selectableRows: Model.selectableRows(network.networkRows, showNearby)
+    readonly property bool helpHintVisible: !!network.wifiDevice && Networking.wifiEnabled && !network.wiredConnected && !scanState.requested
 
     ScanState {
         id: scanState
@@ -466,10 +467,23 @@ Column {
             id: footerStatus
             anchors.left: parent.left
             anchors.verticalCenter: scanButton.verticalCenter
+            visible: !root.helpHintVisible
             renderType: Text.NativeRendering
             color: root.config.muted
             font.pointSize: root.config.textSizeSmall
-            text: !root.network.wifiDevice ? "No Wi-Fi adapter" : !Networking.wifiEnabled ? "Wi-Fi off" : root.network.wiredConnected ? "Ethernet connected" : scanState.requested ? "Scanning…" : "? Help"
+            text: !root.network.wifiDevice ? "No Wi-Fi adapter" : !Networking.wifiEnabled ? "Wi-Fi off" : root.network.wiredConnected ? "Ethernet connected" : scanState.requested ? "Scanning…" : ""
+        }
+
+        ShellButton {
+            objectName: "networkHelpButton"
+            anchors.left: parent.left
+            anchors.verticalCenter: scanButton.verticalCenter
+            visible: root.helpHintVisible
+            config: root.config
+            text: "? Help"
+            compact: true
+            quiet: true
+            onClicked: root.helpOpen = !root.helpOpen
         }
 
         ShellIconButton {

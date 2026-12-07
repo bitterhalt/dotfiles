@@ -84,12 +84,14 @@ FocusScope {
                 elide: Text.ElideRight
             }
 
-            Label {
+            ShellButton {
                 objectName: "weatherRefreshHint"
                 text: root.weatherData.refreshing ? "Refreshing…" : "F5 Refresh"
-                color: root.config.muted
+                config: root.config
+                compact: true
+                quiet: true
+                focusPolicy: Qt.NoFocus
                 font.family: root.config.textFontFamily
-                font.pointSize: root.config.textSizeSmall
             }
         }
 

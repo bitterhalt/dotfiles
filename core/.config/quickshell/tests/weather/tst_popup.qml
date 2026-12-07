@@ -75,10 +75,17 @@ Item {
             keyClick(Qt.Key_Escape);
             compare(closes, 1);
         }
-        function test_refresh_hint_is_not_a_button() {
+        function test_refresh_hint_click_does_not_refresh() {
             const hint = findChild(popup, "weatherRefreshHint");
             mouseClick(hint, hint.width / 2, hint.height / 2);
             compare(weather.calls, 0);
+        }
+        function test_refresh_hint_uses_button_hover_feedback() {
+            const hint = findChild(popup, "weatherRefreshHint");
+            compare(hint.contentItem.color, fixtureConfig.muted);
+            mouseMove(hint, hint.width / 2, hint.height / 2);
+            tryCompare(hint, "hovered", true);
+            compare(hint.contentItem.color, fixtureConfig.fg);
         }
         function test_icon_and_text_sizes_are_independent() {
             weather.forecastExpanded = true;
