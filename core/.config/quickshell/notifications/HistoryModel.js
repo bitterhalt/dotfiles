@@ -12,6 +12,13 @@ function iconSource(icon, resolveIcon) {
     return icon.startsWith("/") || icon.startsWith("file:") ? icon : resolveIcon(icon, true)
 }
 
+// D-Bus summaries can contain newlines, which Text.NoWrap still honours.
+// Toasts and history titles both render as one elided line, so flatten them
+// the same way before handing them to a Text element.
+function singleLine(value) {
+    return String(value || "").replace(/[\r\n\t]+/g, " ").trim()
+}
+
 // Toasts and history must resolve the same hint the same way: the app icon
 // wins, and an image hint only contributes when it is an image://icon/ path.
 function appIconSource(notification, resolveIcon) {

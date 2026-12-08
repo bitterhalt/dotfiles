@@ -69,15 +69,17 @@ Rectangle {
         spacing: config.panelPadding
 
         Text {
+            objectName: "notificationTitle"
             renderType: Text.NativeRendering
             width: parent.width
             textFormat: Text.PlainText
             color: root.critical ? root.criticalTextColor : config.fg
             font.pointSize: config.textSizeNormal
             font.weight: Font.Medium
+            wrapMode: Text.NoWrap
             maximumLineCount: 1
             elide: Text.ElideRight
-            text: root.notification ? (root.notification.summary || "") : ""
+            text: root.notification ? HistoryModel.singleLine(root.notification.summary) : ""
         }
 
         Text {

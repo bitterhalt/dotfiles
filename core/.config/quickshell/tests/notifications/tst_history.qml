@@ -333,6 +333,55 @@ Item {
             compare(card.implicitHeight, sharedHeight);
         }
 
+        function test_long_title_stays_inside_one_collapsed_line() {
+            const note = notification(1);
+            note.summary = "GitHub Copilot is evolving fast. Join GitHub Copilot for free and get an inside look at the latest VS Code and GitHub Copilot features.";
+            note.body = "Get an inside look at the latest VS Code and GitHub Copilot. You'll also hear directly from the teams building Copilot and have your questions answered live.";
+            card = createTemporaryObject(cardComponent, host, {
+                width: 340,
+                config: config,
+                timeLabel: "12:34",
+                notification: note
+            });
+            verify(card !== null);
+            waitForPolish(host.Window.window);
+            const title = findChild(card, "historyTitle");
+            const body = findChild(card, "historyBodyText");
+            const content = findChild(card, "historyCardContent");
+            verify(title !== null);
+            verify(body !== null);
+            verify(content !== null);
+            compare(title.text, Model.singleLine(note.summary));
+            compare(title.lineCount, 1);
+            compare(title.wrapMode, Text.NoWrap);
+            compare(body.lineCount, 1);
+            verify(title.implicitWidth > title.width);
+            verify(card.clip);
+            verify(content.implicitHeight + 20 <= card.implicitHeight);
+            const titleBottom = card.mapFromItem(title, 0, title.height).y;
+            const bodyBottom = card.mapFromItem(body, 0, body.height).y;
+            verify(titleBottom <= card.height, "title bottom " + titleBottom + " exceeds card " + card.height);
+            verify(bodyBottom <= card.height, "body bottom " + bodyBottom + " exceeds card " + card.height);
+        }
+
+        function test_multiline_summary_is_flattened_to_one_line() {
+            const note = notification(2);
+            note.summary = "First line\nSecond line\nThird line";
+            card = createTemporaryObject(cardComponent, host, {
+                width: 340,
+                config: config,
+                notification: note
+            });
+            verify(card !== null);
+            waitForPolish(host.Window.window);
+            const title = findChild(card, "historyTitle");
+            verify(title !== null);
+            compare(title.text, "First line Second line Third line");
+            compare(title.lineCount, 1);
+            const titleBottom = card.mapFromItem(title, 0, title.height).y;
+            verify(titleBottom <= card.height);
+        }
+
         function test_history_height_grows_with_rows_and_is_capped() {
             const emptyHeight = Model.historyWindowHeight(config, 0, 24, 10, 4, 500);
             const oneRowHeight = Model.historyWindowHeight(config, 1, 24, 10, 4, 500);

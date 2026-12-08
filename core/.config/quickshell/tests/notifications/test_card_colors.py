@@ -141,6 +141,33 @@ Item {
             }
             config.fontSize = 10;
         }
+        function test_long_title_stays_on_one_line() {
+            failOnWarning(/TypeError|ReferenceError|Binding loop|Unable to assign/);
+            const longTitle = {
+                urgency: 1,
+                appName: "Test",
+                summary: "GitHub Copilot is evolving fast. Join GitHub Copilot for free.\\nSecond line that must be flattened.",
+                body: "Get an inside look at the latest VS Code and GitHub Copilot.",
+                actions: [],
+                image: "",
+                appIcon: ""
+            };
+            card = createTemporaryObject(cardComponent, host, {
+                width: 380,
+                config: config,
+                notification: longTitle
+            });
+            verify(card);
+            waitForPolish(host.Window.window);
+            const title = findChild(card, "notificationTitle");
+            verify(title !== null);
+            compare(title.lineCount, 1);
+            verify(!title.text.includes("\\n"));
+            const content = findChild(card, "notificationContent");
+            verify(content.implicitHeight <= card.height);
+            const titleBottom = card.mapFromItem(title, 0, title.height).y;
+            verify(titleBottom <= card.height);
+        }
     }
 }
 ''')

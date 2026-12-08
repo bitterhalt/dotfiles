@@ -27,8 +27,9 @@ Rectangle {
     signal actionRequested(var entry)
 
     readonly property real collapsedHeight: HistoryModel.collapsedCardHeight(config)
-    implicitHeight: expanded ? Math.ceil(Math.max(collapsedHeight, content.implicitHeight + 20)) : collapsedHeight
+    implicitHeight: Math.ceil(Math.max(collapsedHeight, content.implicitHeight + 20))
     radius: config.popupRadius
+    clip: true
     border.width: 1
     border.color: root.config.border
     color: Qt.alpha(root.config.selectionBackground, 0.05)
@@ -91,6 +92,7 @@ Rectangle {
 
     Column {
         id: content
+        objectName: "historyCardContent"
         x: 16
         y: 10
         width: Math.max(0, imageBox.x - x - 12)
@@ -101,17 +103,28 @@ Rectangle {
             width: parent.width
             height: Math.max(title.implicitHeight, timestamp.implicitHeight, 18)
 
+            // Measure the raw title outside the Text item so the available
+            // width never depends on the elided Text's own layout state.
+            TextMetrics {
+                id: titleMetrics
+                font: title.font
+                text: title.text
+            }
+
             Text {
                 id: title
+                objectName: "historyTitle"
                 anchors.left: parent.left
                 anchors.verticalCenter: parent.verticalCenter
-                width: Math.min(implicitWidth, Math.max(0, parent.width - timestamp.implicitWidth - (expandHint.visible ? expandHint.implicitWidth + 14 : 8)))
+                width: Math.min(titleMetrics.boundingRect.width, Math.max(0, parent.width - timestamp.implicitWidth - (expandHint.visible ? expandHint.implicitWidth + 14 : 8)))
                 renderType: Text.NativeRendering
                 textFormat: Text.PlainText
-                text: root.notification ? root.notification.summary || "Notification" : ""
+                text: root.notification ? HistoryModel.singleLine(root.notification.summary) || "Notification" : ""
                 color: root.critical ? root.criticalTextColor : root.config.fg
                 font.pointSize: root.config.textSizeNormal
                 font.weight: Font.Medium
+                wrapMode: Text.NoWrap
+                maximumLineCount: 1
                 elide: Text.ElideRight
             }
 
