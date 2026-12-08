@@ -86,8 +86,8 @@ function M.setup(config)
 		{ key = "l", mods = "CTRL|ALT", action = act.ActivateTabRelative(1) },
 
 		-- Swap panes
-		{ key = "f", mods = "CTRL|SHIFT", action = act.RotatePanes("Clockwise") },
-		{ key = "b", mods = "CTRL|SHIFT", action = act.RotatePanes("CounterClockwise") },
+		{ key = "f", mods = "ALT", action = act.RotatePanes("Clockwise") },
+		{ key = "b", mods = "ALT", action = act.RotatePanes("CounterClockwise") },
 		{ key = "s", mods = "ALT", action = act.PaneSelect({ mode = "SwapWithActive" }) },
 
 		-- Workspaces: cycle (only active in "unix" domain)
