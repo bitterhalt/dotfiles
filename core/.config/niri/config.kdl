@@ -1,6 +1,7 @@
 include "animations.kdl"
 include "binds.kdl"
 include "colors.kdl"
+include "env.kdl"
 include "input.kdl"
 include "layout.kdl"
 include "misc.kdl"

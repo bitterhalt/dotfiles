@@ -1,5 +1,5 @@
 binds {
-    Mod+Return hotkey-overlay-title="Open Terminal" { spawn-sh "wezterm start --always-new-process"; }
+    Mod+Return hotkey-overlay-title="Open Terminal" { spawn-sh "$TERMINAL"; }
     Mod+Shift+Return hotkey-overlay-title="Open Terminal as Session" { spawn-sh "wezterm connect unix --class wezterm-session"; }
     Mod+Shift+Delete hotkey-overlay-title="TOP" { spawn-sh "$TERMINAL --class poptop -e btop"; }
     Mod+Ctrl+Delete hotkey-overlay-title="HTOP" { spawn-sh "$TERMINAL --class poptop -e htop"; }
@@ -11,13 +11,13 @@ binds {
     Mod+F2 hotkey-overlay-title="Open Calculator" { spawn "galculator"; }
 
     // WWW/Mail/Downloads
-    Mod+W hotkey-overlay-title="Web browser" { spawn "brave-origin"; }
+    Mod+W hotkey-overlay-title="Web browser" { spawn-sh "$BROWSER"; }
     Mod+M hotkey-overlay-title="Open Email" { spawn "thunderbird"; }
     Mod+A hotkey-overlay-title="Launch Daily Applications" { spawn-sh "~/.config/niri/scripts/apps.sh"; }
 
     // File managers
-    Mod+E hotkey-overlay-title="TUI Filemanager" { spawn-sh "$TERMINAL lf"; }
-    Mod+Shift+E hotkey-overlay-title="GUI Filemanager" { spawn "nemo"; }
+    Mod+E hotkey-overlay-title="TUI Filemanager" { spawn-sh "$TERMINAL -e $TUIFM"; }
+    Mod+Shift+E hotkey-overlay-title="GUI Filemanager" { spawn-sh "$GUIFM"; }
 
     // Shell
     Mod+B hotkey-overlay-title="Toggle Bar" { spawn-sh "qs ipc call bar toggle"; }
