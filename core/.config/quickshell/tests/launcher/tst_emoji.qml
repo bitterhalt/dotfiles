@@ -80,16 +80,15 @@ TestCase {
         compare(Emoji.normalizeHistory(["🐱"].concat(["🔥", "🐱"])), ["🐱", "🔥"]);
     }
 
-    function test_app_ranking_unchanged() {
-        compare(Scorer.scoreApplication({
+    function test_indexed_app_ranking() {
+        const firefox = Scorer.buildApplicationIndex({
             name: "Firefox"
-        }, "firefox"), 10000);
-        compare(Scorer.scoreApplication({
-            name: "Firefox"
-        }, "fire"), 5000);
+        });
+        compare(Scorer.scoreApplicationIndexed(firefox, "firefox", Scorer.tokenize("firefox")), 10000);
+        compare(Scorer.scoreApplicationIndexed(firefox, "fire", Scorer.tokenize("fire")), 5000);
     }
 
-    function test_indexed_app_scoring_matches_plain() {
+    function test_indexed_app_scoring_uses_all_fields() {
         const entries = [
             {
                 name: "Firefox",
@@ -120,12 +119,10 @@ TestCase {
                 keywords: ["file manager", "folders"]
             }
         ];
-        const queries = ["firefox", "fire", "web", "internet", "mail", "term", "fier", "org.gnome", "files", "", "zzz"];
-        for (const entry of entries) {
-            const indexed = Scorer.buildApplicationIndex(entry);
-            for (const query of queries) {
-                compare(Scorer.scoreApplicationIndexed(indexed, query, Scorer.tokenize(query)), Scorer.scoreApplication(entry, query), entry.name + " / " + query);
-            }
+        const cases = [[0, "browser", 400], [0, "internet", 300], [1, "mail", 800], [2, "org.gnome", 350], [3, "folders", 300]];
+        for (const [index, query, expected] of cases) {
+            const indexed = Scorer.buildApplicationIndex(entries[index]);
+            compare(Scorer.scoreApplicationIndexed(indexed, query, Scorer.tokenize(query)), expected, entries[index].name + " / " + query);
         }
     }
 }

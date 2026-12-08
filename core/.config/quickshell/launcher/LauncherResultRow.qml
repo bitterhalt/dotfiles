@@ -79,7 +79,7 @@ Item {
         // Long names elide before reaching the shortcut hint and pin.
         anchors.rightMargin: root.config.panelPadding + (numberTip.visible ? numberTip.implicitWidth + root.config.spacingControl : 0) + (pinMark.visible ? pinMark.implicitWidth + root.config.spacingControl : 0)
         anchors.verticalCenter: parent.verticalCenter
-        spacing: 0 // Keep the paired title/status lines compact, like device rows.
+        spacing: 0 // Keep the single title line compact, like device rows.
 
         Text {
             objectName: "launcherResultTitle"

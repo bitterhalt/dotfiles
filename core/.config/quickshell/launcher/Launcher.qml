@@ -18,7 +18,6 @@ Item {
     required property var targetScreen
 
     property bool opened: false
-    property bool quitOnClose: false
     // Mode order for Ctrl+← / Ctrl+→ cycling.
     readonly property var modes: ["apps", "emoji", "files"]
     property string mode: "apps"
@@ -131,7 +130,6 @@ Item {
         const toItem = (line, index, score) => ({
                     type: "dmenu",
                     text: line,
-                    subtitle: "",
                     icon: "",
                     index: index,
                     score: score
@@ -199,7 +197,6 @@ Item {
                         type: "application",
                         entry: record.entry,
                         text: record.text,
-                        subtitle: record.subtitle,
                         icon: record.icon,
                         pinned: appPinRanks.has(record.entry.id),
                         score: 0
@@ -209,7 +206,6 @@ Item {
                         type: "application",
                         entry: record.entry,
                         text: record.text,
-                        subtitle: record.subtitle,
                         icon: record.icon,
                         pinned: appPinRanks.has(record.entry.id),
                         score: Scorer.scoreApplicationIndexed(record, value, queryTokens)
@@ -230,7 +226,6 @@ Item {
             entries.unshift({
                 type: "calculator",
                 text: calculatorResult,
-                subtitle: calcExpression,
                 icon: "󰃬"
             });
         }
@@ -261,9 +256,6 @@ Item {
         cancelDmenu();
         opened = false;
         reset();
-
-        if (quitOnClose)
-            Qt.quit();
     }
 
     LauncherActions {
@@ -521,7 +513,6 @@ Item {
     CalculatorState {
         id: calculator
         active: root.opened && root.calculatorQuery
-        query: root.query.trim()
         expression: root.calcExpression
         onResultReady: root.selectedIndex = 0
     }

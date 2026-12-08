@@ -38,7 +38,6 @@ Item {
     property string mode: "apps"
     property string query: ""
     property bool opened: false
-    property bool quitOnClose: false
     property int selectedIndex: 0
     property var pendingAction: null
     property int prunes: 0

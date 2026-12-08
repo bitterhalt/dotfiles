@@ -84,10 +84,6 @@ function fuzzyScoreCandidates(candidates, query) {
     return best
 }
 
-function fuzzyScore(text, query) {
-    return fuzzyScoreCandidates([text].concat(tokenize(text)), query)
-}
-
 // Desktop entries are static, while launcher scoring runs once per keystroke
 // for every entry. Cache the normalized fields and name tokens per entry so a
 // typed query only pays for its own tokenization.
@@ -97,7 +93,6 @@ function buildApplicationIndex(entry) {
     return {
         entry: entry,
         text: entry.name || entry.id || "",
-        subtitle: entry.genericName || entry.comment || "",
         icon: entry.icon || "",
         loweredName: name.toLowerCase(),
         loweredGeneric: String(entry.genericName || "").toLowerCase(),
@@ -131,8 +126,18 @@ function scoreApplicationIndexed(record, query, queryTokens) {
     return fuzzyScoreCandidates([record.loweredName].concat(record.tokens), query) * 100
 }
 
-function scoreApplication(entry, query) {
-    return scoreApplicationIndexed(buildApplicationIndex(entry), query, tokenize(query))
+// Tiers shared by short labels and dmenu lines. Callers add their own
+// multi-word tier on top when the base tiers do not match.
+function scoreTextTiers(value, query) {
+    if (value === query)
+        return 10000
+    if (value.startsWith(query))
+        return 5000
+    if (wordBoundaryMatch(value, query))
+        return 3000
+    if (value.includes(query))
+        return 500
+    return 0
 }
 
 // Emoji names are short and numerous; fuzzy matching creates unrelated hits.
@@ -143,14 +148,9 @@ function scoreEmoji(name, query) {
     if (query === "")
         return 0
 
-    if (value === query)
-        return 10000
-    if (value.startsWith(query))
-        return 5000
-    if (wordBoundaryMatch(value, query))
-        return 3000
-    if (value.includes(query))
-        return 500
+    const score = scoreTextTiers(value, query)
+    if (score > 0)
+        return score
 
     const tokens = tokenize(query)
     const words = tokenize(value)
@@ -165,15 +165,10 @@ function scoreEmoji(name, query) {
 // but multi-word queries match when every word appears somewhere in the line.
 function scoreLine(text, query) {
     const value = String(text || "").toLowerCase()
+    const score = scoreTextTiers(value, query)
 
-    if (value === query)
-        return 10000
-    if (value.startsWith(query))
-        return 5000
-    if (wordBoundaryMatch(value, query))
-        return 3000
-    if (value.includes(query))
-        return 500
+    if (score > 0)
+        return score
 
     const tokens = query.split(/\s+/).filter(token => token.length > 0)
     if (tokens.length > 1 && tokens.every(token => value.includes(token)))

@@ -1,28 +1,14 @@
 .pragma library
+.import "JsonList.js" as JsonList
 .import "Scorer.js" as Scorer
 
+// History uses the launcher's shared JSON list parsing, capped at 20 emojis.
 function normalizeHistory(values) {
-    if (!Array.isArray(values))
-        return []
-    const seen = new Set()
-    const recent = []
-    for (const character of values) {
-        if (typeof character !== "string" || character === "" || seen.has(character))
-            continue
-        seen.add(character)
-        recent.push(character)
-        if (recent.length === 20)
-            break
-    }
-    return recent
+    return JsonList.normalize(values, 20)
 }
 
 function parseHistory(text) {
-    try {
-        return normalizeHistory(JSON.parse(text))
-    } catch (error) {
-        return []
-    }
+    return normalizeHistory(JsonList.parse(text))
 }
 
 // Cached separately by the launcher, so typing doesn't rebuild this list.

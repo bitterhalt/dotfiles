@@ -19,7 +19,7 @@ import "FileSearch.js" as FileSearch
 Item {
     id: host
     Component { id: files; FileSearchState { active: false; needle: "" } }
-    Component { id: calculator; CalculatorState { active: false; query: ""; expression: "" } }
+    Component { id: calculator; CalculatorState { active: false; expression: "" } }
     Component { id: emoji; EmojiState { active: false; query: "" } }
     TestCase {
         name: "LauncherBackends"
@@ -83,7 +83,6 @@ Item {
             const state = createTemporaryObject(calculator, host);
             compare(state.normalizeExpression("2x3 × 4 ÷ 2"), "2*3 * 4 / 2");
             compare(state.normalizeExpression("0x1F"), "0x1F");
-            state.query = "1+2";
             state.expression = "1+2";
             state.active = true;
             const process = job(state);
@@ -96,14 +95,12 @@ Item {
             finish(process, "3\n");
             compare(state.result, "3");
         }
-        function test_calculator_reschedules_query_changed_while_busy() {
+        function test_calculator_reschedules_expression_changed_while_busy() {
             const state = createTemporaryObject(calculator, host);
-            state.query = "1+2";
             state.expression = "1+2";
             state.active = true;
             const process = job(state);
             tryCompare(process, "running", true);
-            state.query = "2+2";
             state.expression = "2+2";
             wait(150);
             finish(process, "3\n");
@@ -142,7 +139,7 @@ class BackendTests(unittest.TestCase):
                 source = "\n".join(line for line in source.splitlines()
                                    if not line.startswith("import Quickshell"))
                 (base / f"{name}.qml").write_text('import "."\n' + source)
-            for name in ("Scorer.js", "Emoji.js", "FileSearch.js"):
+            for name in ("JsonList.js", "Scorer.js", "Emoji.js", "FileSearch.js"):
                 (base / name).write_text((ROOT / name).read_text())
             (base / "qmldir").write_text("singleton Quickshell 1.0 Quickshell.qml\n")
             (base / "Quickshell.qml").write_text(

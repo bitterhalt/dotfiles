@@ -1,10 +1,12 @@
+.pragma library
+
 // Prompt prefix icon for each launcher mode. Empty means no prefix.
 var ICONS = {
-  apps: "󰵆",
-  emoji: "",
-  files: "󰱼",
+    apps: "󰵆",
+    emoji: "",
+    files: "󰱼",
 };
 
 function icon(mode) {
-  return ICONS[mode] || "";
+    return ICONS[mode] || "";
 }

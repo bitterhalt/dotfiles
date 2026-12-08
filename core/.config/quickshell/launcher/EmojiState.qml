@@ -22,7 +22,6 @@ Item {
                     type: "emoji",
                     text: entry.name,
                     emoji: entry.emoji,
-                    subtitle: "",
                     icon: "",
                     score: 0
                 }));

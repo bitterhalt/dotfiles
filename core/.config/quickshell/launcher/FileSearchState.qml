@@ -39,7 +39,6 @@ Item {
             type: "file",
             path: path,
             text: parts[parts.length - 1] || path,
-            subtitle: path,
             icon: ""
         };
     }

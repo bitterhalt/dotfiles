@@ -6,7 +6,6 @@ Item {
     visible: false
 
     required property bool active
-    required property string query
     required property string expression
     property string result: ""
     property int generation: 0
@@ -14,7 +13,6 @@ Item {
     signal resultReady
 
     onActiveChanged: refresh()
-    onQueryChanged: refresh()
     onExpressionChanged: refresh()
 
     // qalc accepts * and /, not the typographic multiplication/division signs.
