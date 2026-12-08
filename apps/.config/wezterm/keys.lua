@@ -156,9 +156,6 @@ function M.setup(config)
 			})),
 		},
 
-		-- Monitoring workspace: btop
-		{ key = "m", mods = "CTRL|SHIFT", action = open_workspace("monitoring", { "btop" }) },
-
 		-- Dotfiles workspace: opencode in the dotfiles repo
 		{
 			key = "d",
