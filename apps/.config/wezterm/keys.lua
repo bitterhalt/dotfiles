@@ -59,7 +59,6 @@ function M.setup(config)
 		-- Splits
 		{ key = ",", mods = "CTRL", action = act.SplitVertical({ domain = "CurrentPaneDomain" }) },
 		{ key = ".", mods = "CTRL", action = act.SplitHorizontal({ domain = "CurrentPaneDomain" }) },
-		{ key = "Enter", mods = "CTRL|SHIFT", action = act.SplitHorizontal({ domain = "CurrentPaneDomain" }) },
 
 		-- Reset font size
 		{ key = "0", mods = "CTRL", action = act.ResetFontSize },
