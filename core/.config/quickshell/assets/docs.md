@@ -90,7 +90,7 @@ Startup takes effect on your next session. Don't launch a second copy if one is 
 
 ### Settings
 
-`qs ipc call settings open` brings up the Settings menu, and there's a Settings launcher action too. It is one scrolling list with a bar for each of Appearance, Audio, Bar, Bluetooth, Idle, Launcher, Notifications and Theming; click a bar, or press Enter or Space on it, to open or close that section. Every section starts closed. Esc closes the window. Tab and Up/Down walk the controls, Left/Right step a value, and Ctrl+J/K jump between sections.
+`qs ipc call settings open` brings up the Settings menu, and there's a Settings launcher action too. It is one scrolling list with a bar for each of Appearance, Audio, Bar, Bluetooth, Idle, Launcher, Notifications and Theming; click a bar, or press Enter or Space on it, to open or close that section. Every section starts closed; a closed bar shows its number, and pressing 1-9 opens or closes it. Ctrl+A opens every section, or closes them all when they are all open. Esc closes the window. Tab and Up/Down walk the controls, Left/Right step a value, and Ctrl+J/K jump between sections.
 
 Your choices land in `~/.local/share/quickshell-config.json`, and Slimshell reloads that file when you edit it. Invalid values get replaced with safe defaults, and a malformed JSON file leaves your previous settings alone. No file yet means the built-in defaults apply. `quickshell-settings.json` holds idle timeouts, workspace layout, bar visibility and the Theming color options. In the Theming section, the Bar opacity and OSD opacity settings save immediately. Idle and the color controls need Apply (Ctrl+Enter), and applying colors rebuilds them from the current wallpaper.
 

@@ -3,12 +3,14 @@ pragma ComponentBehavior: Bound
 import "../components"
 import "SettingsPages.js" as SettingsPages
 import "settings"
+import QtQml
 import QtQuick
 import Quickshell
 import Quickshell.Wayland
 
 // One settings window: a single scrolling list. Each section starts with a
-// tab-like bar that opens and closes it; every section starts closed.
+// tab-like bar that opens and closes it; every section starts closed. A closed
+// bar shows its number (1-9 opens it), Ctrl+A opens or closes them all.
 // Sections are described by data (`sections`) and drawn by the same delegates.
 // Most apply instantly through Settings.setValue() / SettingsService. Two
 // sections are saved with Apply instead: Idle (custom timeouts, validated
@@ -95,6 +97,26 @@ Item {
     // Every section starts closed until the person opens it.
     function isExpanded(section) {
         return expandedSections[section.id] === true;
+    }
+
+    // Number keys: open or close one section, scrolling to it when it opens.
+    function toggleSectionAt(index) {
+        const section = sections[index];
+        if (!section)
+            return;
+        const open = !isExpanded(section);
+        setExpanded(section.id, open);
+        if (open)
+            Qt.callLater(() => scrollToSection(index));
+    }
+
+    // Ctrl+A: open every section, or close them all when they are all open.
+    function toggleAll() {
+        const open = !sections.every(section => isExpanded(section));
+        const next = {};
+        for (const section of sections)
+            next[section.id] = open;
+        expandedSections = next;
     }
 
     function setExpanded(id, open) {
@@ -380,6 +402,26 @@ Item {
                 onActivated: root.jumpSection(false)
             }
 
+            Shortcut {
+                sequence: "Ctrl+A"
+                enabled: root.opened
+                onActivated: root.toggleAll()
+            }
+
+            // Plain digits open the numbered section. Text fields claim digits
+            // themselves, so typing a number never lands here.
+            Instantiator {
+                model: Math.min(root.sections.length, 9)
+
+                delegate: Shortcut {
+                    required property int index
+
+                    sequence: String(index + 1)
+                    enabled: root.opened
+                    onActivated: root.toggleSectionAt(index)
+                }
+            }
+
             Item {
                 id: bodyArea
 
@@ -426,6 +468,7 @@ Item {
                                     text: sectionColumn.modelData.label
                                     shaded: sectionColumn.index % 2 === 1
                                     expanded: sectionColumn.open
+                                    number: sectionColumn.index < 9 ? sectionColumn.index + 1 : 0
                                     onToggled: root.setExpanded(sectionColumn.modelData.id, !sectionColumn.open)
                                 }
 
