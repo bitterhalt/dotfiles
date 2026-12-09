@@ -21,10 +21,10 @@ swayimg.imagelist.adjacent = true
 swayimg.text.font = "Adwaita Mono"
 swayimg.text.size = 13
 swayimg.text.padding = 10
-swayimg.text.timeout = 15
--- Normal status lifetime, also restored after the startup hint in init.lua.
-STATUS_TIMEOUT = 3
-swayimg.text.status_timeout = STATUS_TIMEOUT
+swayimg.text.timeout = 5
+swayimg.text.status_timeout = 5
+-- Help tip
+swayimg.text.status = "F1: Display binds"
 
 --------------------------------------------------------------------------------
 -- Colors - Load from Pywal

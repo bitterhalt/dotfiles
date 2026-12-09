@@ -7,17 +7,10 @@ swayimg.viewer.preload = 1
 
 local text = {
 	topleft = {
-		"File: {name}",
-		"Format: {format}",
-		"File size: {sizehr}",
-		"Size: {frame.width}x{frame.height}",
-		"{meta.Exif.Photo.DateTimeOriginal}",
-		"{meta.Exif.Image.Model}",
+		"{name} | {format} | Size: {sizehr} | {frame.width}x{frame.height}",
 	},
 	topright = {
-		"Image: {list.index} of {list.total}",
-		"Frame: {frame.index} of {frame.total}",
-		"Scale: {scale}",
+		"{list.index} of {list.total}",
 	},
 	bottomleft = {},
 	bottomright = {},
