@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 
-APPS=(brave-origin thunderbird transmission-gtk)
+APPS=(helium-browser thunderbird transmission-gtk)
 
 is_running() {
   local app="$1"
   local process_name="$app"
 
   # Brave is launched through a wrapper but its main process is named "brave".
-  [[ "$app" == "brave-origin" ]] && process_name="brave"
+  [[ "$app" == "helium-browser" ]] && process_name="helium"
 
   pgrep -x "$process_name" >/dev/null
 }

@@ -11,7 +11,7 @@ binds {
     Mod+F2 hotkey-overlay-title="Open Calculator" { spawn "galculator"; }
 
     // WWW/Mail/Downloads
-    Mod+W hotkey-overlay-title="Web browser" { spawn-sh "$BROWSER"; }
+    Mod+W hotkey-overlay-title="Web browser" { spawn "helium-browser"; }
     Mod+M hotkey-overlay-title="Open Email" { spawn "thunderbird"; }
     Mod+A hotkey-overlay-title="Launch Daily Applications" { spawn-sh "~/.config/niri/scripts/apps.sh"; }
 
@@ -56,6 +56,8 @@ binds {
     // Media - Volume
     XF86AudioRaiseVolume hotkey-overlay-title="Increase Volume" allow-when-locked=true { spawn-sh "qs ipc call volume up"; }
     XF86AudioLowerVolume hotkey-overlay-title="Decrease Volume" allow-when-locked=true { spawn-sh "qs ipc call volume down"; }
+    Ctrl+Shift+Up hotkey-overlay-title="Increase Volume" allow-when-locked=true { spawn-sh "qs ipc call volume up"; }
+    Ctrl+Shift+Down hotkey-overlay-title="Decrease Volume" allow-when-locked=true { spawn-sh "qs ipc call volume down"; }
     Mod+WheelScrollDown cooldown-ms=100 hotkey-overlay-title="Decrease Volume" allow-when-locked=true { spawn-sh "qs ipc call volume down"; }
     Mod+WheelScrollUp cooldown-ms=100 hotkey-overlay-title="Increase Volume" allow-when-locked=true { spawn-sh "qs ipc call volume up"; }
     XF86AudioMute hotkey-overlay-title="Mute Audio" allow-when-locked=true { spawn-sh "qs ipc call volume mute"; }
