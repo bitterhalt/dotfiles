@@ -55,7 +55,7 @@ end
 
 -- Text
 swayimg.text.color = hex_to_argb(colors.color7)
-swayimg.text.background = 0x00000000
+swayimg.text.background = 0x80000000
 swayimg.text.shadow = 0xd0000000
 
 -- Gallery

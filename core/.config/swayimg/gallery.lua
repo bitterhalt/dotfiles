@@ -9,10 +9,8 @@ swayimg.gallery.preload = false
 swayimg.gallery.pstore = true
 
 local text = {
-	topleft = {},
-	topright = {},
-	bottomleft = { "{list.index} of {list.total}" },
-	bottomright = { "{name}" },
+	topright = { "{list.index}/{list.total}" },
+	topleft = { "{name}" },
 }
 swayimg.gallery.text = text
 

@@ -9,9 +9,7 @@ local text = {
 	topleft = {
 		"{name} | {format} | Size: {sizehr} | {frame.width}x{frame.height}",
 	},
-	topright = {
-		"{list.index} of {list.total}",
-	},
+	topright = { "{list.index}/{list.total}" },
 	bottomleft = {},
 	bottomright = {},
 }
@@ -66,14 +64,15 @@ swayimg.viewer.on_key("<", function()
 end)
 
 swayimg.viewer.on_key({ "Up", "l" }, next_image)
-swayimg.viewer.on_key({ "Down", "h" }, prev_image)
 
-swayimg.viewer.on_key("plus", function()
-	zoom(0.1)
-end)
+swayimg.viewer.on_key({ "Down", "h" }, prev_image)
 
 swayimg.viewer.on_key("minus", function()
 	zoom(-0.1)
+end)
+
+swayimg.viewer.on_key("plus", function()
+	zoom(0.1)
 end)
 
 swayimg.viewer.on_key("c", function()
@@ -101,4 +100,5 @@ swayimg.viewer.on_scroll(function(kmods, horizontal, vertical)
 end)
 
 swayimg.viewer.on_mouse("MouseSide", prev_image)
+
 swayimg.viewer.on_mouse("MouseExtra", next_image)
