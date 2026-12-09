@@ -113,13 +113,6 @@ QtObject {
             command: "$TERMINAL -e nvim ~/.config/quickshell/launcher/UserActions.qml",
             confirm: false
         },
-        {
-            category: "settings",
-            label: "New Action",
-            keyword: "newaction",
-            command: "menu-actions",
-            confirm: false
-        },
         // SYS
         {
             category: "sys",
