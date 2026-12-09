@@ -16,24 +16,27 @@ function with_image(fn)
 	end
 end
 
--- Set the wallpaper through the Quickshell helper (it drives awww and Hellwal).
-function set_wallpaper()
+-- Set the wallpaper through the helper (it drives awww and Hellwal).
+function set_wallpaper(with_hellwal)
 	local image = current_image()
 	if not image or not image.path then
 		return
 	end
 
+	local theme_args = with_hellwal and " --hellwal --settings" or ""
 	os.execute(string.format(
-		"( out=$(python3 ~/.config/quickshell/wallpaper/wallpaper-helper.py apply %s 2>&1)"
+		"( out=$(python3 ~/.config/quickshell/wallpaper/wallpaper-helper.py apply %s%s 2>&1)"
 			.. " || notify-send 'Wallpaper failed' \"$out\" ) >/dev/null 2>&1 &",
-		shellescape(image.path)
+		shellescape(image.path),
+		theme_args
 	))
 	swayimg.text.status = "Setting wallpaper..."
 end
 
 -- Help lines shared by viewer and gallery.
 help_common = {
-	wallpaper = "b	Set as wallpaper",
+	wallpaper = "b	Set as wallpaper (Hellwal)",
+	wallpaper_plain = "B	Set as wallpaper without Hellwal",
 	copy = "y	Copy image to clipboard",
 	edit = "e	Edit in Pinta",
 	first_last = "g / Shift-g	First / last",
@@ -85,7 +88,12 @@ function bind_common(mode)
 	mode.on_key("Shift-g", function()
 		jump_image("last")
 	end)
-	mode.on_key("b", set_wallpaper)
+	mode.on_key("b", function()
+		set_wallpaper(true)
+	end)
+	mode.on_key("Shift-b", function()
+		set_wallpaper(false)
+	end)
 	mode.on_key("e", edit_image)
 	mode.on_key("y", copy_image)
 end

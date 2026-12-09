@@ -28,6 +28,7 @@ local help = {
 	"Viewer keys (F1 to close)",
 	"",
 	help_common.wallpaper,
+	help_common.wallpaper_plain,
 	help_common.copy,
 	help_common.edit,
 	"h / l	Previous / next image",

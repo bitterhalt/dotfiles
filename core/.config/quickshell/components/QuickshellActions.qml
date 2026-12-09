@@ -46,14 +46,6 @@ QtObject {
         },
         {
             category: "quickshell",
-            label: "Set Wallpaper",
-            keyword: "wallpaper",
-            command: "qs ipc call wallpaper open",
-            confirm: false,
-            icon: "settings"
-        },
-        {
-            category: "quickshell",
             label: "Settings (GUI)",
             keyword: "settings",
             command: "qs ipc call settings toggle",

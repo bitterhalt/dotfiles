@@ -11,7 +11,7 @@ TestCase {
 
     function test_entries_are_quickshell_actions() {
         const actions = builtin.actions;
-        compare(actions.length, 11);
+        compare(actions.length, 10);
         for (let i = 0; i < actions.length; ++i) {
             const action = actions[i];
             compare(action.category, "quickshell");
@@ -34,7 +34,6 @@ TestCase {
         compare(commands.get("sleep"), "qs ipc call power suspend");
         compare(commands.get("logout"), "qs ipc call power exit");
         compare(commands.get("lock"), "qs ipc call lock lock");
-        compare(commands.get("wallpaper"), "qs ipc call wallpaper open");
         compare(commands.get("settings"), "qs ipc call settings toggle");
         compare(commands.get("updates"), "qs ipc call updates toggle");
         compare(commands.get("rec"), "qs ipc call recorder fullscreen");
@@ -50,7 +49,6 @@ TestCase {
         for (const keyword of ["reboot", "shutdown", "sleep", "logout"])
             verify(byKeyword.get(keyword).confirm === true);
         verify(byKeyword.get("lock").confirm === false);
-        verify(byKeyword.get("wallpaper").confirm === false);
         verify(byKeyword.get("rec").confirm === false);
     }
 }

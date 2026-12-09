@@ -14,7 +14,7 @@ Many Quickshell setups use large Material Design menus and features I never touc
 | **Menus**    | Keyboard-driven menus for Bluetooth and Wi-Fi (one tabbed popup), Audio, and Notifications                      |
 | **Launcher** | Dmenu-compatible app launcher with modes for File search, Calculator, Emojis, and Quick actions                 |
 | **Tools**    | Clipboard, DeepL translation, Screen recording, Update checker                                                  |
-| **Session**  | Lock screen, Wallpaper picker, Dynamic theming with [Hellwal](https://hellwal.danihek.xyz/)                     |
+| **Session**  | Lock screen, Dynamic theming with [Hellwal](https://hellwal.danihek.xyz/)                                       |
 
 <details>
 <summary>IPC reference</summary>
@@ -41,7 +41,6 @@ Many Quickshell setups use large Material Design menus and features I never touc
 | `translator`         | `toggle`, `open`, `close`                                                           | Control the translator                                             |
 | `updates`            | `toggle`, `open`, `close`                                                           | Show or hide the package updates popup                             |
 | `volume`             | `up`, `down`, `mute`                                                                | Adjust or mute the default audio output; shows the OSD             |
-| `wallpaper`          | `toggle`, `open`, `close`                                                           | Control the wallpaper picker                                       |
 | `weather`            | `toggle`, `open`, `close`                                                           | Show or hide the weather forecast                                  |
 
 `qs ipc call volume up` raises the volume by one step. `launcher/dmenu-runner` uses the launcher IPC internally; call the script to open a picker.
@@ -105,14 +104,14 @@ components/     Reusable UI and popup components
 services/       Shared desktop state and integrations
 tests/          Offline tests and fixtures, grouped by feature
 launcher/       Launcher, UserActions.qml, dmenu runner, and search helpers
-menus/          Settings and wallpaper menus
+menus/          Settings menus
 notifications/  Notification popups and history
 clipboard/      Clipboard picker and previews
 lock/           Lock screen components and PAM setup
 recorder/       Region selection overlay for the recorder
 translator/     DeepL translator
 updates/        Package update checks, popup, and upgrade script
-wallpaper/      Wallpaper helpers
+wallpaper/      Wallpaper helper used by swayimg
 weather/        Weather forecast popup and helper
 osd/            Volume and workspace overlays
 ```

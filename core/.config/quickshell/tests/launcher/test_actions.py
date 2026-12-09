@@ -40,10 +40,10 @@ class LauncherActionTests(unittest.TestCase):
 
     def test_builtin_quickshell_actions(self):
         source = (ROOT / "components/QuickshellActions.qml").read_text()
-        self.assertEqual(source.count('category: "quickshell"'), 11)
-        self.assertEqual(source.count('icon: "settings"'), 11)
+        self.assertEqual(source.count('category: "quickshell"'), 10)
+        self.assertEqual(source.count('icon: "settings"'), 10)
         for keyword in ("reboot", "shutdown", "sleep", "logout", "lock",
-                        "wallpaper", "settings", "updates", "rec",
+                        "settings", "updates", "rec",
                         "recregion", "recstop"):
             self.assertIn(f'keyword: "{keyword}"', source)
         for command in ("qs ipc call power reboot",
@@ -51,7 +51,6 @@ class LauncherActionTests(unittest.TestCase):
                         "qs ipc call power suspend",
                         "qs ipc call power exit",
                         "qs ipc call lock lock",
-                        "qs ipc call wallpaper open",
                         "qs ipc call settings toggle",
                         "qs ipc call updates toggle",
                         "qs ipc call recorder fullscreen",

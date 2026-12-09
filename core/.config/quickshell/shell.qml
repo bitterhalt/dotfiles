@@ -23,7 +23,6 @@ import "notifications"
 import "launcher"
 import "clipboard"
 import "translator"
-import "wallpaper"
 import "updates"
 
 ShellRoot {
@@ -119,13 +118,6 @@ ShellRoot {
         targetScreen: root.activeScreen
     }
 
-    Wallpaper {
-        id: appWallpaperPicker
-        config: appConfig
-        targetScreen: root.activeScreen
-        settingsService: appSettingsService
-    }
-
     NotificationService {
         id: appNotificationService
         config: appConfig
@@ -208,7 +200,6 @@ ShellRoot {
     SettingsMenu {
         id: settingsMenu
         config: appConfig
-        wallpaperController: appWallpaperPicker
         idleService: appIdleService
         settingsService: appSettingsService
         targetScreen: root.activeScreen

@@ -17,7 +17,6 @@ qs ipc call <target> <call> [arguments]
 | `settings`           | `toggle`, `open`, `close`                                | Settings window                         |
 | `translator`         | `toggle`, `open`, `close`                                | Translator                              |
 | `updates`            | `toggle`, `open`, `close`                                | Package updates popup                   |
-| `wallpaper`          | `toggle`, `open`, `close`                                | Wallpaper picker                        |
 | `weather`            | `toggle`, `open`, `close`                                | Weather forecast                        |
 
 ## Launcher

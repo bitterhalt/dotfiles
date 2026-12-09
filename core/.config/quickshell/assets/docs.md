@@ -24,7 +24,7 @@ Only install the extras for features you'll use:
 | Audio card profiles        | `pactl` and PipeWire's PulseAudio compatibility service                   |
 | Removable drives           | `udisks2` (`udisksctl`) and `lsblk`; `xdg-open` to open mountpoints       |
 | Screen recording           | `gpu-screen-recorder`, `notify-send`                                      |
-| Wallpaper picker           | Python 3, ImageMagick (`magick`), `awww`; Hellwal for generated colors    |
+| Wallpaper helper           | Python 3, ImageMagick (`magick`), `awww`; Hellwal for generated colors    |
 | Translation                | Python 3, `wl-copy`, and a DeepL API key                                  |
 | Locking and suspension     | Linux-PAM, Bash and systemd/logind; see the lock-screen check below       |
 
@@ -107,7 +107,7 @@ spawn-at-startup "wl-paste" "--type" "image" "--watch" "cliphist" "store"
 
 ### Wallpaper and colors
 
-Images go in `~/Pictures/wallpaper`. The helper updates the desktop and a blurred `overview` copy for niri, so it needs two awww daemons. `awww.sh` starts both:
+`swayimg ~/Pictures/wallpaper` opens the directory, and pressing `b` sets the selected image as the wallpaper. The helper updates the desktop and a blurred `overview` copy for niri, so it needs two awww daemons. `awww.sh` starts both:
 
 ```kdl
 spawn-sh-at-startup "awww.sh"
@@ -118,7 +118,7 @@ layer-rule {
 }
 ```
 
-`qs ipc call wallpaper open` opens the picker. Generated wallpaper and lock-screen images end up in `~/.local/share/wall`. Until Hellwal writes `~/.cache/hellwal/colors.css`, the shell uses its fallback palette. The Hellwal mode, offsets, grayscale and fixed background live under Settings → Theming, along with the Bar and OSD opacity settings.
+Generated wallpaper and lock-screen images end up in `~/.local/share/wall`. Until Hellwal writes `~/.cache/hellwal/colors.css`, the shell uses its fallback palette. The Hellwal mode, offsets, grayscale and fixed background live under Settings → Theming, along with the Bar and OSD opacity settings.
 
 ### Emoji
 
@@ -141,7 +141,7 @@ Leave that toggle on to keep using the shell's environment. `WEATHER_LOCATION` s
 
 ### Launcher actions
 
-The shell's own graphical commands are built in, under the `quickshell` category with the `settings` icon. That covers power actions, lock screen, wallpaper, settings, updates and screen recording. You'll find their definitions in `components/QuickshellActions.qml`, kept apart from personal commands so other menus can share the list. Type `:quickshell` to see them.
+The shell's own graphical commands are built in, under the `quickshell` category with the `settings` icon. That covers power actions, lock screen, settings, updates and screen recording. You'll find their definitions in `components/QuickshellActions.qml`, kept apart from personal commands so other menus can share the list. Type `:quickshell` to see them.
 
 Personal commands go in `launcher/UserActions.qml` as a QML list. Every entry needs a `category`, a `label`, a `keyword` and a `command`. `confirm` is optional and defaults to `true`:
 

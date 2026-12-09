@@ -45,7 +45,7 @@ binds {
     Mod+Shift+D hotkey-overlay-title="Run Launcher" { spawn-sh "menu-run"; }
 
     // Submaps
-    Mod+Shift+W hotkey-overlay-title="Set Wallpaper" { spawn-sh "qs ipc call wallpaper toggle"; }
+    Mod+Shift+W hotkey-overlay-title="Set Wallpaper" { spawn-sh "swayimg ~/Pictures/wallpaper"; }
 
     // Screen Recording
     // Mod+Ctrl+F8 hotkey-overlay-title="Stop Recording" { spawn-sh "wl-record -k && pkill -SIGRTMIN+2 waybar"; }

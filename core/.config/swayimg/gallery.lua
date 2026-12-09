@@ -20,6 +20,7 @@ local help = {
 	"Gallery keys (F1 to close)",
 	"",
 	help_common.wallpaper,
+	help_common.wallpaper_plain,
 	help_common.copy,
 	help_common.edit,
 	"Delete	Move to trash",

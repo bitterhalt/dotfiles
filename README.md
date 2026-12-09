@@ -14,7 +14,7 @@ My Arch Linux setup: [Niri](https://github.com/YaLTeR/niri) with my [Quickshell]
 | ------------- | -------------------------------------------------------------------------- |
 | Distro        | [Arch Linux](https://archlinux.org)                                        |
 | Compositor    | [Niri](https://github.com/YaLTeR/niri)                                     |
-| Shell UI      | [Quickshell](https://quickshell.org/): bar, menus, lock screen, wallpaper  |
+| Shell UI      | [Quickshell](https://quickshell.org/): bar, menus, lock screen             |
 | Colors        | [Hellwal](https://github.com/danihek/hellwal)                              |
 | Terminal      | [WezTerm](https://wezterm.org/), also my persistent tmux-style multiplexer |
 | Editor        | [Neovim](https://neovim.io/)                                               |
@@ -36,15 +36,14 @@ My Arch Linux setup: [Niri](https://github.com/YaLTeR/niri) with my [Quickshell]
     <td width="50%"><img src=".assets/translator.png" alt="Translator" width="100%"><br><sub>Translator</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src=".assets/wallselect.png" alt="Wallpaper picker" width="100%"><br><sub>Wallpaper picker</sub></td>
     <td width="50%"><img src=".assets/audio.png" alt="Audio controls" width="100%"><br><sub>Audio controls</sub></td>
-  </tr>
-  <tr>
     <td width="50%"><img src=".assets/bt.png" alt="Bluetooth menu" width="100%"><br><sub>Bluetooth menu</sub></td>
-    <td width="50%"><img src=".assets/net.png" alt="Network menu" width="100%"><br><sub>Network menu</sub></td>
   </tr>
   <tr>
+    <td width="50%"><img src=".assets/net.png" alt="Network menu" width="100%"><br><sub>Network menu</sub></td>
     <td width="50%"><img src=".assets/history.png" alt="Notification history" width="100%"><br><sub>Notification history</sub></td>
+  </tr>
+  <tr>
     <td width="50%"><img src=".assets/weather.png" alt="Weather forecast" width="100%"><br><sub>Weather forecast</sub></td>
   </tr>
 </table>
@@ -64,7 +63,7 @@ The shell lives in [`core/.config/quickshell`](core/.config/quickshell). It repl
 | **Menus**    | Keyboard-driven Bluetooth, Wi-Fi, audio, and notification menus                                               |
 | **Launcher** | Apps, quick actions, file search, calculator, emoji, and dmenu mode                                           |
 | **Tools**    | Clipboard history, DeepL translator, screen recording, package updates                                        |
-| **Session**  | Lock screen, idle handling, polkit prompt, wallpaper picker, dynamic theming                                  |
+| **Session**  | Lock screen, idle handling, polkit prompt, dynamic theming                                                   |
 
 Niri keybinds and scripts control it over IPC:
 

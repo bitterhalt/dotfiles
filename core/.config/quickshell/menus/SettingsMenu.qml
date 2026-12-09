@@ -6,6 +6,7 @@ import "settings"
 import QtQml
 import QtQuick
 import Quickshell
+import Quickshell.Io
 import Quickshell.Wayland
 
 // One settings window: a single scrolling list. Each section starts with a
@@ -24,7 +25,6 @@ Item {
     required property var config
     required property var idleService
     required property var settingsService
-    required property var wallpaperController
     required property var targetScreen
     property var menuScreen: null
     property bool opened: false
@@ -37,7 +37,10 @@ Item {
     property var draft: ({})
     property bool themingPending: false
     property bool themingAttempted: false
+    property string themingError: ""
     property bool idleAttempted: false
+    readonly property bool themingBusy: hellwalProcess.running
+    readonly property string helperPath: Quickshell.env("HOME") + "/.config/quickshell/wallpaper/wallpaper-helper.py"
     // Section delegates, kept by index so the window can scroll to one.
     property var sectionItems: []
     // The Idle section draws its own controls; Apply needs to reach it.
@@ -241,15 +244,36 @@ Item {
 
     // Apply buttons and Ctrl+Enter.
     function applyTheming() {
-        if (wallpaperController.busy)
+        if (themingBusy)
             return;
         themingAttempted = false;
+        themingError = "";
         errorText = settingsService.saveHellwalSettings(draft.hellwalMode, Number(draft.hellwalDarkOffset), Number(draft.hellwalBrightOffset), draft.hellwalBackgroundMode, draft.hellwalBackgroundColor, Number(draft.hellwalGrayScale));
         noteText = "";
         themingPending = errorText === "";
         if (themingPending) {
             themingAttempted = true;
-            wallpaperController.refreshHellwal();
+            refreshHellwal();
+        }
+    }
+
+    function refreshHellwal() {
+        const command = ["python3", helperPath, "refresh", "--mode", settingsService.hellwalMode, "--dark-offset", String(settingsService.hellwalDarkOffset), "--bright-offset", String(settingsService.hellwalBrightOffset), "--gray-scale", String(settingsService.hellwalGrayScale)];
+        if (settingsService.hellwalBackgroundMode === "fixed")
+            command.push("--static-background", settingsService.hellwalBackgroundColor);
+        hellwalProcess.command = command;
+        hellwalProcess.running = true;
+    }
+
+    function handleHellwalReply(text) {
+        if (text.trim() === "")
+            return;
+        try {
+            const reply = JSON.parse(text);
+            if (!reply.ok)
+                themingError = reply.error || "Could not update colors";
+        } catch (error) {
+            themingError = "Could not read the color helper response";
         }
     }
 
@@ -283,7 +307,7 @@ Item {
     function statusIsError() {
         if (errorText !== "")
             return true;
-        if (themingAttempted && wallpaperController.errorText !== "")
+        if (themingAttempted && themingError !== "")
             return true;
         return idleAttempted && idleService.errorText !== "";
     }
@@ -293,10 +317,10 @@ Item {
         if (errorText !== "")
             return errorText;
         if (themingAttempted) {
-            if (wallpaperController.busy)
+            if (themingBusy)
                 return "Generating colors…";
-            if (wallpaperController.errorText !== "")
-                return wallpaperController.errorText;
+            if (themingError !== "")
+                return themingError;
         }
         if (idleAttempted && idleService.errorText !== "")
             return idleService.errorText;
@@ -313,15 +337,22 @@ Item {
 
     Component.onCompleted: beginDraft()
 
-    // Report the end of a Theming apply once the Hellwal run has finished.
-    Connections {
-        target: root.wallpaperController
+    Process {
+        id: hellwalProcess
 
-        function onBusyChanged() {
-            if (root.wallpaperController.busy || !root.themingPending)
+        stdout: StdioCollector {
+            onStreamFinished: root.handleHellwalReply(text)
+        }
+        stderr: StdioCollector {
+            id: hellwalStderr
+        }
+        onExited: exitCode => {
+            if (exitCode !== 0 && root.themingError === "")
+                root.themingError = hellwalStderr.text.trim() || "Could not update colors";
+            if (!root.themingPending)
                 return;
             root.themingPending = false;
-            root.noteText = root.wallpaperController.errorText === "" ? "Colors updated" : "";
+            root.noteText = root.themingError === "" ? "Colors updated" : "";
         }
     }
 
@@ -514,7 +545,7 @@ Item {
                                             config: root.config
                                             outlined: true
                                             hoverSurface: true
-                                            enabled: !(sectionColumn.modelData.staged === true && root.wallpaperController.busy)
+                                            enabled: !(sectionColumn.modelData.staged === true && root.themingBusy)
                                             text: "Apply"
                                             onClicked: sectionColumn.modelData.id === "idle" ? root.applyIdle() : root.applyTheming()
                                         }

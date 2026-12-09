@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Wallpaper picker backend. No interactive prompts.
+"""Wallpaper helper for swayimg and the settings menu. No interactive prompts.
 
-`list` streams JSON thumbnail records; `apply` emits one JSON result.
-Only `apply` changes the desktop. Existing Bash/Fuzzel workflows are independent.
+`apply` sets the wallpaper and emits one JSON result; `refresh` regenerates the
+Hellwal theme. Only `apply` changes the desktop. Existing Bash/Fuzzel workflows
+are independent.
 """
 
 import argparse
 import fcntl
-import hashlib
 import json
 import math
 import os
@@ -24,18 +24,10 @@ CACHE_DIR = (
     Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache")
     / "quickshell-wallpaper"
 )
-EXTENSIONS = {
-    ".png",
-    ".jpg",
-    ".jpeg",
-    ".webp",
-    ".gif",
-    ".bmp",
-    ".avif",
-    ".tif",
-    ".tiff",
-    ".jxl",
-}
+SETTINGS_FILE = (
+    Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local/share")
+    / "quickshell-settings.json"
+)
 
 
 def emit(record):
@@ -49,85 +41,6 @@ def run(cmd, timeout=120):
         detail = result.stderr.strip()[-1500:]
         raise RuntimeError(f"{cmd[0]} failed" + (f": {detail}" if detail else ""))
     return result.stdout
-
-
-def image_paths(directory):
-    directory = directory.expanduser().resolve()
-    if not directory.is_dir():
-        raise ValueError(f"Wallpaper folder does not exist: {directory}")
-    return sorted(
-        (
-            p
-            for p in directory.rglob("*")
-            if p.is_file() and p.suffix.lower() in EXTENSIONS
-        ),
-        key=lambda p: (str(p.relative_to(directory)).casefold(), str(p)),
-    )
-
-
-def thumbnail_path(source, cache):
-    stat = source.stat()
-    identity = f"v1:384x216:{source.resolve()}:{stat.st_size}:{stat.st_mtime_ns}"
-    return cache / (hashlib.sha256(identity.encode()).hexdigest() + ".jpg")
-
-
-def thumbnail(source, cache):
-    target = thumbnail_path(source, cache)
-    if target.is_file():
-        return target
-    cache.mkdir(parents=True, exist_ok=True)
-    # Atomic replacement keeps interrupted scans from leaving a broken cache hit.
-    fd, temporary = tempfile.mkstemp(suffix=".jpg", dir=cache)
-    os.close(fd)
-    try:
-        run(
-            [
-                "magick",
-                str(source.resolve()) + "[0]",
-                "-auto-orient",
-                "-thumbnail",
-                "384x216^",
-                "-gravity",
-                "center",
-                "-extent",
-                "384x216",
-                "-background",
-                "#121212",
-                "-alpha",
-                "remove",
-                "-strip",
-                "-quality",
-                "82",
-                temporary,
-            ],
-            timeout=30,
-        )
-        os.replace(temporary, target)
-    finally:
-        Path(temporary).unlink(missing_ok=True)
-    return target
-
-
-def list_images(directory, cache):
-    directory = directory.expanduser().resolve()
-    cache = cache.expanduser().resolve()
-    paths = image_paths(directory)
-    failures = 0
-    for source in paths:
-        try:
-            thumb = thumbnail(source, cache).as_uri()
-        except (OSError, RuntimeError, subprocess.TimeoutExpired):
-            # Keep corrupt/unsupported images selectable, but don't decode them in QML.
-            thumb = ""
-            failures += 1
-        emit(
-            {
-                "path": str(source),
-                "name": str(source.relative_to(directory)),
-                "thumbnail": thumb,
-            }
-        )
-    emit({"done": True, "count": len(paths), "failed": failures})
 
 
 def resolution(outputs):
@@ -169,6 +82,34 @@ def gray_scale(value):
     if not math.isfinite(scale) or not 0 <= scale <= 1:
         raise argparse.ArgumentTypeError("grayscale must be between 0 and 1")
     return scale
+
+
+def load_settings():
+    try:
+        saved = json.loads(SETTINGS_FILE.read_text())
+    except (OSError, ValueError):
+        return {}
+    return saved if isinstance(saved, dict) else {}
+
+
+def apply_saved_settings(args, saved):
+    if saved.get("hellwalMode") in {"dark", "light"}:
+        args.mode = saved["hellwalMode"]
+    for attribute, key in (
+        ("dark_offset", "hellwalDarkOffset"),
+        ("bright_offset", "hellwalBrightOffset"),
+        ("gray_scale", "hellwalGrayScale"),
+    ):
+        value = saved.get(key)
+        if isinstance(value, (int, float)) and math.isfinite(value) and 0 <= value <= 1:
+            setattr(args, attribute, value)
+    background = saved.get("hellwalBackgroundColor")
+    if (
+        saved.get("hellwalBackgroundMode") == "fixed"
+        and isinstance(background, str)
+        and re.fullmatch(r"#[0-9a-fA-F]{6}", background)
+    ):
+        args.static_background = background
 
 
 def apply_wallpaper(
@@ -293,11 +234,6 @@ def refresh_hellwal(
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    listing = commands.add_parser("list", help="Stream cached thumbnail records")
-    listing.add_argument(
-        "--directory", type=Path, default=Path.home() / "Pictures/wallpaper"
-    )
-    listing.add_argument("--cache", type=Path, default=CACHE_DIR / "thumbnails")
     apply = commands.add_parser("apply", help="Set wallpaper and blurred lockscreen")
     apply.add_argument("path", type=Path)
     apply.add_argument("--hellwal", action="store_true")
@@ -306,6 +242,7 @@ def main():
     apply.add_argument("--bright-offset", type=dark_offset, default=0)
     apply.add_argument("--gray-scale", type=gray_scale, default=0)
     apply.add_argument("--static-background", type=static_background)
+    apply.add_argument("--settings", action="store_true", help="Read Hellwal options from quickshell-settings.json")
     refresh = commands.add_parser(
         "refresh", help="Regenerate Hellwal from the current wallpaper"
     )
@@ -314,11 +251,12 @@ def main():
     refresh.add_argument("--bright-offset", type=dark_offset, default=0)
     refresh.add_argument("--gray-scale", type=gray_scale, default=0)
     refresh.add_argument("--static-background", type=static_background)
+    refresh.add_argument("--settings", action="store_true", help="Read Hellwal options from quickshell-settings.json")
     args = parser.parse_args()
+    if args.settings:
+        apply_saved_settings(args, load_settings())
     try:
-        if args.command == "list":
-            list_images(args.directory, args.cache)
-        elif args.command == "apply":
+        if args.command == "apply":
             CACHE_DIR.mkdir(parents=True, exist_ok=True)
             with (CACHE_DIR / "apply.lock").open("w") as lock:
                 try:
@@ -360,6 +298,6 @@ def main():
 
 
 if __name__ == "__main__":
-    # Let subprocess.run clean up a running thumbnail conversion when the picker closes.
+    # Let subprocess.run clean up a running conversion when the helper is stopped.
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
     raise SystemExit(main())

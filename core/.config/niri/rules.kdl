@@ -276,7 +276,6 @@ layer-rule {
     match namespace="slim-osd"
     // match namespace="slim-notifications"
     // match namespace="slim-notification-center"
-    // match namespace="slim-wallpaper-picker"
     // match namespace="slim-barpopup"
     // match namespace="slim-submenu"
     shadow {

@@ -6,7 +6,6 @@ import fcntl
 import io
 import importlib.util
 import json
-import os
 from pathlib import Path
 import subprocess
 import sys
@@ -54,55 +53,37 @@ class WallpaperTests(unittest.TestCase):
             with self.assertRaises(argparse.ArgumentTypeError):
                 setbg.static_background(value)
 
-    def test_recursive_images_only(self):
-        (self.folder / "nested").mkdir()
-        for name in ("b.PNG", "nested/a image.webp", "notes.txt"):
-            (self.folder / name).touch()
-        self.assertEqual([p.name for p in setbg.image_paths(self.folder)],
-                         ["b.PNG", "a image.webp"])
-        with self.assertRaises(ValueError):
-            setbg.image_paths(self.folder / "missing")
+    def test_saved_settings_override_hellwal_defaults(self):
+        settings = self.folder / "quickshell-settings.json"
+        settings.write_text(json.dumps({
+            "hellwalMode": "light",
+            "hellwalDarkOffset": 0.3,
+            "hellwalBrightOffset": 0.4,
+            "hellwalGrayScale": 0.6,
+            "hellwalBackgroundMode": "fixed",
+            "hellwalBackgroundColor": "#223344",
+        }))
+        args = argparse.Namespace(
+            mode="dark", dark_offset=0, bright_offset=0, gray_scale=0,
+            static_background=None,
+        )
+        with patch.object(setbg, "SETTINGS_FILE", settings):
+            setbg.apply_saved_settings(args, setbg.load_settings())
+        self.assertEqual(
+            (args.mode, args.dark_offset, args.bright_offset, args.gray_scale,
+             args.static_background),
+            ("light", 0.3, 0.4, 0.6, "#223344"),
+        )
 
-    def test_thumbnail_cache_invalidates(self):
-        image = self.folder / "a.png"
-        image.write_bytes(b"image")
-        before = setbg.thumbnail_path(image, self.folder)
-        image.write_bytes(b"changed image")
-        self.assertNotEqual(before, setbg.thumbnail_path(image, self.folder))
-        before = setbg.thumbnail_path(image, self.folder)
-        stat = image.stat()
-        os.utime(image, ns=(stat.st_atime_ns, stat.st_mtime_ns + 1))
-        self.assertNotEqual(before, setbg.thumbnail_path(image, self.folder))
-
-    @patch.object(setbg, "run")
-    def test_cached_thumbnail_skips_conversion(self, run):
-        image = self.folder / "a.png"
-        image.touch()
-        cached = setbg.thumbnail_path(image, self.folder)
-        cached.write_bytes(b"cached")
-        self.assertEqual(setbg.thumbnail(image, self.folder), cached)
-        run.assert_not_called()
-
-    @patch.object(setbg, "run", side_effect=RuntimeError("bad image"))
-    def test_failed_thumbnail_cleans_temporary_file(self, run):
-        image = self.folder / "a.png"
-        image.touch()
-        cache = self.folder / "cache"
-        with self.assertRaises(RuntimeError):
-            setbg.thumbnail(image, cache)
-        self.assertEqual(list(cache.iterdir()), [])
-
-    def test_listing_preserves_special_names_and_reports_bad_previews(self):
-        image = self.folder / 'snow ☃ "quote".png'
-        image.touch()
-        output = io.StringIO()
-        with patch.object(setbg, "thumbnail", side_effect=RuntimeError("bad")), \
-                contextlib.redirect_stdout(output):
-            setbg.list_images(self.folder, self.folder / "cache")
-        records = [json.loads(line) for line in output.getvalue().splitlines()]
-        self.assertEqual(records[0]["path"], str(image))
-        self.assertEqual(records[0]["thumbnail"], "")
-        self.assertEqual(records[-1], {"done": True, "count": 1, "failed": 1})
+    def test_missing_settings_keep_hellwal_defaults(self):
+        args = argparse.Namespace(
+            mode="dark", dark_offset=0, bright_offset=0, gray_scale=0,
+            static_background=None,
+        )
+        with patch.object(setbg, "SETTINGS_FILE", self.folder / "missing.json"):
+            setbg.apply_saved_settings(args, setbg.load_settings())
+        self.assertEqual(args.mode, "dark")
+        self.assertIsNone(args.static_background)
 
     @patch.object(setbg.subprocess, "run")
     def test_command_failure_propagates(self, run):
