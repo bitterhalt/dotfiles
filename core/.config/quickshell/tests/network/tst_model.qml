@@ -51,6 +51,17 @@ TestCase {
         compare(Model.linkSpeedLabel(2500), "2.5 Gbps");
     }
 
+    function test_strength_icon_thresholds() {
+        compare(Model.strengthIcon(1.0), "󰤨");
+        compare(Model.strengthIcon(0.75), "󰤨");
+        compare(Model.strengthIcon(0.74), "󰤥");
+        compare(Model.strengthIcon(0.5), "󰤥");
+        compare(Model.strengthIcon(0.49), "󰤢");
+        compare(Model.strengthIcon(0.25), "󰤢");
+        compare(Model.strengthIcon(0.24), "󰤟");
+        compare(Model.strengthIcon(0), "󰤟");
+    }
+
     function test_connected_access_point_wins_over_stronger_duplicate() {
         const connected = {
             name: "Home",

@@ -93,6 +93,7 @@ Item {
             compare(service.networkForSsid("home"), strong);
             compare(service.networkRows.length, 1);
             compare(service.connectionKind, "wifi");
+            compare(service.icon, "󰤨");
             verify(service.wifiBrowsingAvailable);
             const wired = {type: DeviceType.Wired, connected: true, hasLink: true, linkSpeed: 1000};
             Networking.devices = {values: [unused, wifi, wired]};
@@ -100,6 +101,7 @@ Item {
             compare(service.wiredConnected, true);
             compare(service.wiredLinkSpeedLabel, "1 Gbps");
             compare(service.connectionKind, "ethernet");
+            compare(service.icon, "󰈀");
             verify(service.wifiBrowsingAvailable);
             const unlinked = {type: DeviceType.Wired, connected: false, hasLink: false, linkSpeed: 0};
             Networking.devices = {values: [unused, wifi, unlinked]};
@@ -107,10 +109,14 @@ Item {
             compare(service.wiredConnected, false);
             compare(service.wiredLinkSpeedLabel, "");
             compare(service.connectionKind, "wifi");
+            compare(service.icon, "󰤨");
             Networking.devices = {values: []};
             compare(service.wifiDevice, null);
             compare(service.networkRows.length, 0);
             compare(service.connectionKind, "disconnected");
+            compare(service.icon, "󰅛");
+            Networking.wifiEnabled = false;
+            compare(service.icon, "󰅛");
         }
     }
 }

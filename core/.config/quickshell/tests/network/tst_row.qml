@@ -69,6 +69,7 @@ Item {
         function test_wifi_row_keeps_signal_and_status() {
             const row = createTemporaryObject(wifiComponent, host);
             verify(row !== null);
+            compare(findChild(row, "networkRowIcon").text, "󰤨");
             compare(findChild(row, "networkRowTitle").text, "Home");
             compare(findChild(row, "networkRowStatus").text, "Connected  ·  Secured");
             verify(findChild(row, "networkRowStrength").visible);

@@ -1,5 +1,6 @@
 import QtQuick
 import "../../../components"
+import "Model.js" as Model
 
 Item {
     id: root
@@ -24,19 +25,6 @@ Item {
     signal activated
     signal focused
 
-    function strengthIcon(strength) {
-        if (strength >= 0.75)
-            return "󰤨";
-
-        if (strength >= 0.5)
-            return "󰤥";
-
-        if (strength >= 0.25)
-            return "󰤢";
-
-        return "󰤟";
-    }
-
     implicitHeight: 40
     Accessible.role: Accessible.ListItem
     Accessible.name: root.title
@@ -58,7 +46,7 @@ Item {
             color: rowMouse.containsMouse ? Qt.lighter(root.config.fg, 1.15) : root.config.fg
             font.family: root.config.iconFontFamily
             font.pointSize: root.config.iconSize
-            text: root.iconOverride !== "" ? root.iconOverride : root.strengthIcon(root.row.strength)
+            text: root.iconOverride !== "" ? root.iconOverride : Model.strengthIcon(root.row.strength)
         }
     }
 

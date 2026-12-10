@@ -326,7 +326,7 @@ Column {
                     strength: 0,
                     connected: false
                 })
-            iconOverride: "󰈀"
+            iconOverride: "󱘖"
             titleOverride: "Ethernet"
             subtitleOverride: root.ethernetStatusText()
             showStrength: false

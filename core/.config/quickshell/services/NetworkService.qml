@@ -20,10 +20,10 @@ Item {
     readonly property string connectionKind: wiredConnected ? "ethernet" : connectedWifi ? "wifi" : "disconnected"
     readonly property string icon: {
         if (wiredConnected)
-            return "󰈀";
-        if (!Networking.wifiHardwareEnabled || !Networking.wifiEnabled)
-            return "󰤭";
-        return connectedWifi ? Model.strengthIcon(connectedWifi.signalStrength) : "󰤯";
+            return "󱘖";
+        if (connectedWifi)
+            return Model.strengthIcon(connectedWifi.signalStrength);
+        return "󰅛";
     }
 
     function findDevice(type) {
