@@ -35,10 +35,20 @@ TestCase {
     }
 
     function test_wifi_scan_policy() {
-        compare(Model.shouldScanWifi(true, false), true);
-        compare(Model.shouldScanWifi(true, true), false);
-        compare(Model.shouldScanWifi(false, false), false);
+        compare(Model.shouldScanWifi(true, true), true);
+        compare(Model.shouldScanWifi(true, false), false);
         compare(Model.shouldScanWifi(false, true), false);
+        compare(Model.shouldScanWifi(false, false), false);
+    }
+
+    function test_link_speed_labels() {
+        compare(Model.linkSpeedLabel(0), "");
+        compare(Model.linkSpeedLabel(undefined), "");
+        compare(Model.linkSpeedLabel(NaN), "");
+        compare(Model.linkSpeedLabel(10), "10 Mbps");
+        compare(Model.linkSpeedLabel(100), "100 Mbps");
+        compare(Model.linkSpeedLabel(1000), "1 Gbps");
+        compare(Model.linkSpeedLabel(2500), "2.5 Gbps");
     }
 
     function test_connected_access_point_wins_over_stronger_duplicate() {

@@ -1,7 +1,18 @@
 .pragma library
 
-function shouldScanWifi(wifiEnabled, wiredConnected) {
-    return wifiEnabled && !wiredConnected
+function shouldScanWifi(wifiEnabled, wifiPresent) {
+    return wifiEnabled && wifiPresent
+}
+
+function linkSpeedLabel(speed) {
+    var value = Number(speed)
+    if (!isFinite(value) || value <= 0)
+        return ""
+    if (value >= 1000) {
+        var gbps = value / 1000
+        return (gbps % 1 === 0 ? gbps : gbps.toFixed(1)) + " Gbps"
+    }
+    return Math.round(value) + " Mbps"
 }
 
 function selectableRows(rows, showNearby) {

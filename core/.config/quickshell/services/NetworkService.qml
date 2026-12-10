@@ -12,8 +12,10 @@ Item {
     readonly property var wiredDevice: findDevice(DeviceType.Wired)
     readonly property var wifiNetworkObjects: wifiDevice && wifiDevice.networks ? wifiDevice.networks.values : []
     readonly property var networkRows: Model.rows(wifiNetworkObjects)
-    readonly property bool wiredConnected: wiredDevice !== null && wiredDevice.connected
-    readonly property bool wifiBrowsingAvailable: Model.shouldScanWifi(Networking.wifiEnabled, wiredConnected)
+    readonly property bool wiredPresent: wiredDevice !== null
+    readonly property bool wiredConnected: wiredPresent && !!wiredDevice.connected
+    readonly property string wiredLinkSpeedLabel: wiredPresent ? Model.linkSpeedLabel(wiredDevice.linkSpeed) : ""
+    readonly property bool wifiBrowsingAvailable: Model.shouldScanWifi(Networking.wifiEnabled, wifiDevice !== null)
     readonly property var connectedWifi: wifiNetworkObjects.find(network => network && network.connected) || null
     readonly property string connectionKind: wiredConnected ? "ethernet" : connectedWifi ? "wifi" : "disconnected"
     readonly property string icon: {

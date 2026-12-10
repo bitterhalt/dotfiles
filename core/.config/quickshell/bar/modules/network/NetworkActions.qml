@@ -7,6 +7,7 @@ Row {
     required property var config
     required property var selectedNetwork
     property int selectedIndex: 0
+    property bool ethernet: false
     property bool confirmForget: false
 
     signal activated(int index)
@@ -30,7 +31,7 @@ Row {
         config: root.config
         selected: root.visible && root.selectedIndex === 2
         KeyNavigation.tab: connectAction
-        KeyNavigation.backtab: forgetAction
+        KeyNavigation.backtab: root.ethernet ? connectAction : forgetAction
         onActiveFocusChanged: if (activeFocus)
             root.focused(2)
         width: Math.max(26, implicitWidth)
@@ -51,12 +52,12 @@ Row {
         outlineColor: root.config.border
         quiet: true
         selected: root.visible && root.selectedIndex === 0
-        KeyNavigation.tab: forgetAction
+        KeyNavigation.tab: root.ethernet ? cancelAction : forgetAction
         KeyNavigation.backtab: cancelAction
         onActiveFocusChanged: if (activeFocus)
             root.focused(0)
-        width: Math.max(0, (root.width - cancelAction.width - root.spacing * 2) / 2)
-        text: root.selectedNetwork && root.selectedNetwork.connected ? "Disconnect" : "Connect"
+        width: root.ethernet ? Math.max(0, root.width - cancelAction.width - root.spacing) : Math.max(0, (root.width - cancelAction.width - root.spacing * 2) / 2)
+        text: root.ethernet ? "Disconnect" : root.selectedNetwork && root.selectedNetwork.connected ? "Disconnect" : "Connect"
         onClicked: root.activated(0)
     }
 
@@ -65,6 +66,7 @@ Row {
         highlightFill: true
         objectName: "networkForgetAction"
         config: root.config
+        visible: !root.ethernet
         selected: root.visible && root.selectedIndex === 1
         destructive: true
         outlined: true

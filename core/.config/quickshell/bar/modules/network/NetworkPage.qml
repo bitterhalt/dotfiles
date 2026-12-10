@@ -22,6 +22,7 @@ Column {
     property bool actionMode: false
     property bool confirmForget: false
     property string selectedSsid: ""
+    property bool selectedEthernet: false
     property string errorText: ""
     property int selectedNetworkIndex: 0
     property int selectedActionIndex: 0
@@ -29,8 +30,17 @@ Column {
     onSelectedSsidChanged: confirmForget = false
     onActionModeChanged: confirmForget = false
     readonly property bool showNearby: scanState.resultsVisible && network.wifiBrowsingAvailable
-    readonly property var selectableRows: Model.selectableRows(network.networkRows, showNearby)
-    readonly property bool helpHintVisible: !!network.wifiDevice && Networking.wifiEnabled && !network.wiredConnected && !scanState.requested
+    readonly property var wifiRows: Model.selectableRows(network.networkRows, showNearby)
+    readonly property var ethernetRow: network.wiredConnected ? ({
+            ethernet: true,
+            ssid: "",
+            connected: true,
+            known: false,
+            stateChanging: false,
+            strength: 0
+        }) : null
+    readonly property var selectableRows: ethernetRow ? [ethernetRow].concat(wifiRows) : wifiRows
+    readonly property bool helpHintVisible: !!network.wifiDevice && Networking.wifiEnabled && !scanState.requested
 
     ScanState {
         id: scanState
@@ -40,33 +50,38 @@ Column {
 
     function resetState() {
         const previousSsid = selectedSsid;
+        const previousEthernet = selectedEthernet;
         passwordMode = false;
         actionMode = false;
         selectedSsid = "";
+        selectedEthernet = false;
         errorText = "";
         helpOpen = false;
         confirmForget = false;
         selectedActionIndex = 0;
         wifiPassword.text = "";
         Qt.callLater(() => {
-            const index = root.selectableRows.findIndex(row => row.ssid === previousSsid);
-            root.selectNetwork(index < 0 ? root.selectedNetworkIndex : index);
+            const index = root.selectableRows.findIndex(row => previousEthernet ? row.ethernet : (!row.ethernet && row.ssid === previousSsid));
+            root.selectRow(index < 0 ? 0 : index);
             root.focusRequested();
         });
     }
 
-    function selectNetwork(index) {
+    function selectRow(index) {
         if (selectableRows.length === 0) {
             selectedSsid = "";
+            selectedEthernet = false;
             selectedNetworkIndex = 0;
             return;
         }
         selectedNetworkIndex = Math.max(0, Math.min(selectableRows.length - 1, index));
-        selectedSsid = selectableRows[selectedNetworkIndex].ssid;
+        const row = selectableRows[selectedNetworkIndex];
+        selectedEthernet = !!row.ethernet;
+        selectedSsid = row.ethernet ? "" : row.ssid;
     }
 
     function openSelectedNetwork() {
-        const row = selectableRows.find(row => row.ssid === selectedSsid);
+        const row = selectableRows[selectedNetworkIndex];
         if (row)
             openRow(row);
     }
@@ -74,6 +89,12 @@ Column {
     function activateAction(index) {
         selectedActionIndex = index;
         if (index === 2) {
+            resetState();
+            return;
+        }
+        if (root.selectedEthernet) {
+            if (index === 0 && root.network.wiredDevice && root.network.wiredConnected)
+                root.network.wiredDevice.requestDisconnect();
             resetState();
             return;
         }
@@ -115,8 +136,8 @@ Column {
             return false;
         }
         if (actionMode && !helpOpen) {
-            const index = Model.actionShortcut(event.text, !!actionPage.selectedNetwork && actionPage.selectedNetwork.connected);
-            if (index >= 0) {
+            const index = Model.actionShortcut(event.text, root.selectedEthernet || (!!actionPage.selectedNetwork && actionPage.selectedNetwork.connected));
+            if (index >= 0 && (!root.selectedEthernet || index !== 1)) {
                 // Repeated shortcut presses must not confirm credential removal.
                 if (index !== 1 || !confirmForget)
                     activateAction(index);
@@ -139,14 +160,14 @@ Column {
         } else if (helpOpen) {
             return false;
         } else if (actionMode && (event.key === Qt.Key_Left || event.key === Qt.Key_Right)) {
-            const order = [2, 0, 1];
+            const order = root.selectedEthernet ? [2, 0] : [2, 0, 1];
             const position = order.indexOf(selectedActionIndex);
             const direction = event.key === Qt.Key_Left ? -1 : 1;
             focusAction(order[Math.max(0, Math.min(order.length - 1, position + direction))]);
         } else if (!actionMode && (event.key === Qt.Key_Up || event.key === Qt.Key_K)) {
-            selectNetwork(selectedNetworkIndex - 1);
+            selectRow(selectedNetworkIndex - 1);
         } else if (!actionMode && (event.key === Qt.Key_Down || event.key === Qt.Key_J)) {
-            selectNetwork(selectedNetworkIndex + 1);
+            selectRow(selectedNetworkIndex + 1);
         } else if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter) {
             if (actionMode)
                 activateAction(selectedActionIndex);
@@ -160,19 +181,103 @@ Column {
     }
 
     function focusAction(index) {
+        if (root.selectedEthernet && index === 1)
+            index = 0;
         if (index !== 1)
             confirmForget = false;
         selectedActionIndex = index;
         actionPage.focusAction(index);
     }
 
+    function helpEntries() {
+        if (!root.actionMode) {
+            return [
+                {
+                    name: "Select network",
+                    key: "↑ / ↓   j / k"
+                },
+                {
+                    name: "Connect",
+                    key: "Enter"
+                },
+                {
+                    name: "Start / stop scanning",
+                    key: "Ctrl+S"
+                },
+                {
+                    name: "Switch tab",
+                    key: "Tab"
+                },
+                {
+                    name: "Close",
+                    key: "Esc"
+                }
+            ];
+        }
+        const connected = root.selectedEthernet || (!!actionPage.selectedNetwork && actionPage.selectedNetwork.connected);
+        const entries = [
+            {
+                name: "Select action",
+                key: "← / →"
+            },
+            {
+                name: connected ? "Disconnect" : "Connect",
+                key: connected ? "d" : "c"
+            }
+        ];
+        if (!root.selectedEthernet)
+            entries.push({
+                name: "Forget network",
+                key: "f"
+            });
+        entries.push({
+            name: "Back / close",
+            key: "Esc"
+        });
+        return entries;
+    }
+
+    function footerStatusText() {
+        if (!network.wifiDevice) {
+            if (network.wiredConnected)
+                return network.wiredLinkSpeedLabel ? "Ethernet · " + network.wiredLinkSpeedLabel : "Ethernet connected";
+            return "No Wi-Fi adapter";
+        }
+        if (!Networking.wifiEnabled)
+            return "Wi-Fi off";
+        if (scanState.requested)
+            return "Scanning…";
+        return "";
+    }
+
+    function ethernetStatusText() {
+        if (!network.wiredDevice)
+            return "";
+        const name = network.wiredDevice.name || "";
+        if (!name)
+            return "";
+        const speed = network.wiredLinkSpeedLabel;
+        return speed ? `${name}  ·  ${speed}` : name;
+    }
+
     function openRow(row) {
+        if (row.ethernet) {
+            if (!network.wiredConnected)
+                return;
+            selectedEthernet = true;
+            selectedSsid = "";
+            selectedActionIndex = 0;
+            actionMode = true;
+            Qt.callLater(() => actionPage.focusAction(0));
+            return;
+        }
         var item = network.networkForSsid(row.ssid);
         if (!item || item.stateChanging)
             return;
 
         errorText = "";
         confirmForget = false;
+        selectedEthernet = false;
         if (item.connected || item.known) {
             selectedSsid = row.ssid;
             selectedActionIndex = 0;
@@ -194,12 +299,12 @@ Column {
 
     Component.onCompleted: {
         if (selectableRows.length > 0)
-            selectNetwork(0);
+            selectRow(0);
     }
     onSelectableRowsChanged: {
         if (!actionMode && !passwordMode) {
-            const index = selectableRows.findIndex(row => row.ssid === selectedSsid);
-            selectNetwork(index < 0 ? 0 : index);
+            const index = selectedEthernet ? selectableRows.findIndex(row => row.ethernet) : selectableRows.findIndex(row => !row.ethernet && row.ssid === selectedSsid);
+            selectRow(index < 0 ? 0 : index);
         }
     }
 
@@ -210,46 +315,25 @@ Column {
         spacing: 2
         visible: !root.passwordMode && !root.actionMode && !root.helpOpen
 
-        Item {
+        NetworkRow {
+            objectName: "networkEthernetRow"
             width: parent.width
-            height: root.network.wiredDevice && root.network.wiredDevice.connected ? 36 : 0
-            visible: height > 0
-
-            Item {
-                x: 4
-                width: 28
-                height: parent.height
-
-                Text {
-                    anchors.centerIn: parent
-                    color: root.config.selectionBackground
-                    font.family: root.config.iconFontFamily
-                    font.pointSize: root.config.iconSize
-                    text: "󰈀"
-                }
-            }
-
-            Column {
-                x: 38
-                width: parent.width - 44
-                anchors.verticalCenter: parent.verticalCenter
-                spacing: 0
-
-                Text {
-                    renderType: Text.NativeRendering
-                    color: root.config.fg
-                    font.pointSize: root.config.textSizeMedium
-                    font.weight: Font.DemiBold
-                    text: "Ethernet"
-                }
-
-                Text {
-                    renderType: Text.NativeRendering
-                    color: root.config.muted
-                    font.pointSize: root.config.textSizeSmall
-                    text: root.network.wiredDevice ? root.network.wiredDevice.name : ""
-                }
-            }
+            height: root.network.wiredConnected ? 40 : 0
+            visible: root.network.wiredConnected
+            config: root.config
+            row: root.ethernetRow || ({
+                    ssid: "",
+                    strength: 0,
+                    connected: false
+                })
+            iconOverride: "󰈀"
+            titleOverride: "Ethernet"
+            subtitleOverride: root.ethernetStatusText()
+            showStrength: false
+            secured: false
+            selected: root.selectedEthernet
+            onFocused: root.selectRow(root.selectableRows.findIndex(row => row.ethernet))
+            onActivated: root.openRow(root.ethernetRow)
         }
 
         NetworkRow {
@@ -268,12 +352,10 @@ Column {
                     connected: true
                 })
             secured: root.network.connectedWifi ? root.network.connectedWifi.security !== WifiSecurityType.Open : true
-            selected: root.network.connectedWifi !== null && root.selectedSsid === root.network.connectedWifi.name
+            selected: !root.selectedEthernet && root.network.connectedWifi !== null && root.selectedSsid === root.network.connectedWifi.name
             onFocused: {
-                if (root.network.connectedWifi) {
-                    root.selectedSsid = root.network.connectedWifi.name;
-                    root.selectedNetworkIndex = root.selectableRows.findIndex(row => row.ssid === root.selectedSsid);
-                }
+                if (root.network.connectedWifi)
+                    root.selectRow(root.selectableRows.findIndex(row => !row.ethernet && row.ssid === root.network.connectedWifi.name));
             }
             onActivated: {
                 if (root.network.connectedWifi)
@@ -299,7 +381,7 @@ Column {
                 secured: modelData.security !== WifiSecurityType.Open
                 enabled: !modelData.stateChanging
                 selected: modelData.ssid === root.selectedSsid
-                onFocused: root.selectNetwork(root.selectableRows.findIndex(row => row.ssid === modelData.ssid))
+                onFocused: root.selectRow(root.selectableRows.findIndex(row => !row.ethernet && row.ssid === modelData.ssid))
                 onActivated: root.openRow(modelData)
             }
         }
@@ -319,7 +401,7 @@ Column {
         Text {
             renderType: Text.NativeRendering
             width: parent.width
-            visible: !root.network.wiredConnected && root.network.wifiDevice && !Networking.wifiEnabled
+            visible: root.network.wifiDevice && !Networking.wifiEnabled
             horizontalAlignment: Text.AlignHCenter
             color: root.config.muted
             font.pointSize: root.config.textSizeMedium
@@ -359,7 +441,8 @@ Column {
         objectName: "networkActions"
 
         config: root.config
-        selectedNetwork: root.network.networkForSsid(root.selectedSsid)
+        selectedNetwork: root.selectedEthernet ? null : root.network.networkForSsid(root.selectedSsid)
+        ethernet: root.selectedEthernet
         onSelectedNetworkChanged: root.confirmForget = false
         confirmForget: root.confirmForget
         selectedIndex: root.selectedActionIndex
@@ -410,45 +493,7 @@ Column {
         width: parent.width
         visible: root.helpOpen && !root.passwordMode
         config: root.config
-        entries: root.actionMode ? [
-            {
-                name: "Select action",
-                key: "← / →"
-            },
-            {
-                name: actionPage.selectedNetwork && actionPage.selectedNetwork.connected ? "Disconnect" : "Connect",
-                key: actionPage.selectedNetwork && actionPage.selectedNetwork.connected ? "d" : "c"
-            },
-            {
-                name: "Forget network",
-                key: "f"
-            },
-            {
-                name: "Back / close",
-                key: "Esc"
-            }
-        ] : [
-            {
-                name: "Select network",
-                key: "↑ / ↓   j / k"
-            },
-            {
-                name: "Connect",
-                key: "Enter"
-            },
-            {
-                name: "Start / stop scanning",
-                key: "Ctrl+S"
-            },
-            {
-                name: "Switch tab",
-                key: "Tab"
-            },
-            {
-                name: "Close",
-                key: "Esc"
-            }
-        ]
+        entries: root.helpEntries()
     }
 
     // Bottom connection status and scan controls.
@@ -471,7 +516,7 @@ Column {
             renderType: Text.NativeRendering
             color: root.config.muted
             font.pointSize: root.config.textSizeSmall
-            text: !root.network.wifiDevice ? "No Wi-Fi adapter" : !Networking.wifiEnabled ? "Wi-Fi off" : root.network.wiredConnected ? "Ethernet connected" : scanState.requested ? "Scanning…" : ""
+            text: root.footerStatusText()
         }
 
         ShellButton {

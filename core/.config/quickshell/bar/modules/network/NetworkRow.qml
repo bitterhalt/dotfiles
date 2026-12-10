@@ -8,11 +8,18 @@ Item {
     required property var row
     property bool selected: false
     property bool secured: true
+    property bool showStrength: true
+    property string iconOverride: ""
+    property string titleOverride: ""
+    property string subtitleOverride: ""
     readonly property string statusText: {
+        if (root.subtitleOverride !== "")
+            return root.subtitleOverride;
         const state = root.row.connected ? "Connected" : (root.row.known ? "Saved" : "");
         const security = root.secured ? "Secured" : "Open";
         return state ? `${state}  ·  ${security}` : security;
     }
+    readonly property string title: root.titleOverride !== "" ? root.titleOverride : root.row.ssid
 
     signal activated
     signal focused
@@ -31,6 +38,8 @@ Item {
     }
 
     implicitHeight: 40
+    Accessible.role: Accessible.ListItem
+    Accessible.name: root.title
 
     SelectionIndicator {
         config: root.config
@@ -45,10 +54,11 @@ Item {
 
         Text {
             anchors.centerIn: parent
+            objectName: "networkRowIcon"
             color: rowMouse.containsMouse ? Qt.lighter(root.config.fg, 1.15) : root.config.fg
             font.family: root.config.iconFontFamily
             font.pointSize: root.config.iconSize
-            text: root.strengthIcon(root.row.strength)
+            text: root.iconOverride !== "" ? root.iconOverride : root.strengthIcon(root.row.strength)
         }
     }
 
@@ -61,16 +71,18 @@ Item {
 
         Text {
             renderType: Text.NativeRendering
+            objectName: "networkRowTitle"
             width: parent.width
             color: rowMouse.containsMouse ? Qt.lighter(root.config.fg, 1.15) : root.config.fg
             font.pointSize: root.config.textSizeMedium
             font.weight: root.selected ? Font.DemiBold : Font.Normal
             elide: Text.ElideRight
-            text: root.row.ssid
+            text: root.title
         }
 
         Text {
             renderType: Text.NativeRendering
+            objectName: "networkRowStatus"
             width: parent.width
             color: root.config.muted
             font.pointSize: root.config.textSizeSmall
@@ -82,6 +94,8 @@ Item {
     Text {
         id: signalLabel
         renderType: Text.NativeRendering
+        objectName: "networkRowStrength"
+        visible: root.showStrength
         anchors.right: parent.right
         anchors.rightMargin: 6
         anchors.verticalCenter: parent.verticalCenter
