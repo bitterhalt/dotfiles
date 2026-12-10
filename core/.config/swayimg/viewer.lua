@@ -7,9 +7,9 @@ swayimg.viewer.preload = 1
 
 local text = {
 	topleft = {
-		"{name} | {format} | Size: {sizehr} | {frame.width}x{frame.height}",
+		" {name} | {format} | Size: {sizehr} | {frame.width}x{frame.height} ",
 	},
-	topright = { "{list.index}/{list.total}" },
+	topright = { " {list.index}/{list.total} " },
 	bottomleft = {},
 	bottomright = {},
 }
