@@ -14,6 +14,7 @@ apps/.config/nvim/lazy-lock.json
 apps/.config/opencode/service.json
 apps/.config/opencode/plans
 bin/.local/bin/appimageupdatetool
+bin/.local/bin/etc-dot-sync
 # Nested skill repos are stowed as plain files, not gitlinks.
 apps/.config/opencode/skills/*/.git/
 bin/.local/bin/appimages
