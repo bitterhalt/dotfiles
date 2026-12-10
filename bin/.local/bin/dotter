@@ -4,13 +4,10 @@ set -euo pipefail
 DOTFILES="$HOME/Documents/projects/dotfiles"
 cd "$DOTFILES"
 
-case "${1:-add}" in
-add) ;;
-*)
-  echo "usage: dotter [add]" >&2
+if (($#)); then
+  echo "usage: dotter" >&2
   exit 2
-  ;;
-esac
+fi
 
 # $DOTFILES/.stowrc supplies --target and the ignore rules. Stow only reads it
 # from the current directory, so it works because this script cd's into the

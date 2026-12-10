@@ -87,6 +87,8 @@ _Generated automatically from `~/.config/niri/binds.kdl`._
 | --- | ------ |
 | `XF86AudioRaiseVolume` | Increase Volume |
 | `XF86AudioLowerVolume` | Decrease Volume |
+| `Ctrl+Shift+Up` | Increase Volume |
+| `Ctrl+Shift+Down` | Decrease Volume |
 | `Mod+WheelScrollDown` | Decrease Volume |
 | `Mod+WheelScrollUp` | Increase Volume |
 | `XF86AudioMute` | Mute Audio |
