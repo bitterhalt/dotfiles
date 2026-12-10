@@ -82,7 +82,6 @@ window-rule {
 // System monitors, custom terminals, and wallpaper setters (Large Center Floating)
 window-rule {
     match app-id="poptop"
-    match app-id="swayimg-setwall"
     open-floating true
     default-column-width { proportion 0.80; }
     default-window-height { proportion 0.80; }
@@ -90,24 +89,22 @@ window-rule {
 
 // Image viewer
 window-rule {
-    match app-id="swayimg-setwall"
-    open-floating true
-    default-column-width { proportion 0.80; }
-    default-window-height { proportion 0.80; }
-}
-
-window-rule {
     match app-id="swayimg"
     open-floating true
-    exclude app-id="swayimg-setwall"
 }
 
 // File manager dialogs and progress bars
 window-rule {
-    match app-id="(?i)^thunar$" title="Rename|File Operation Progress"
+    match app-id="(?i)^thunar$"
+    match title="Rename|File Operation Progress"
     open-floating true
 }
 
+// Nemo file/folder properties
+window-rule {
+    match app-id="nemo" title="Properties"
+    open-floating true
+}
 
 // App-specific overrides & floating windows
 
