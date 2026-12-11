@@ -44,16 +44,9 @@ QtObject {
         },
         {
             category: "cmd",
-            label: "Toggle Ollama",
-            keyword: "ollama",
-            command: "toggle-ollama",
-            confirm: false
-        },
-        {
-            category: "cmd",
-            label: "atop",
-            keyword: "atop",
-            command: "wezterm_run -e amdgpu_top --smi",
+            label: "glyph",
+            keyword: "nerd",
+            command: "menu-glyph",
             confirm: false
         },
         {
