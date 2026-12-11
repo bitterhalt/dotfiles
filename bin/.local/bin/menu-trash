@@ -1,0 +1,76 @@
+#!/usr/bin/env bash
+# Browse the trash and restore or delete entries. Requires trash-cli.
+
+set -euo pipefail
+
+all_label="󰩹 All items"
+
+pick() {
+  local prompt="$1"
+  shift
+  printf '%s\n' "$@" | $DMENU -p "$prompt"
+}
+
+confirm() {
+  local answer
+  answer=$(pick "$1  " "n ➜ No" "y ➜ Yes") || return 1
+  [[ "$answer" == *Yes* ]]
+}
+
+# trash-list prints "<date> <path>"; the date is always 19 characters plus a
+# space, and paths may contain spaces of their own.
+trashed_paths() {
+  trash-list | awk '{ p = substr($0, 21); if (!seen[p]++) print p }'
+}
+
+# trash-restore indexes its own oldest-first listing for a path, so the last
+# index is the most recent copy.
+restore_paths() {
+  local path count
+  for path in "$@"; do
+    count=$(trash-list | awk -v target="$path" 'substr($0, 21) == target' | wc -l)
+    ((count > 0)) || continue
+    printf '%s\n' "$((count - 1))" | trash-restore "$path" >/dev/null || true
+  done
+}
+
+mapfile -t items < <(trashed_paths)
+
+if ((${#items[@]} == 0)); then
+  $DMENU -p "No files" </dev/null || true
+  exit 0
+fi
+
+selection=$(pick "Trash" "$all_label" "${items[@]}") || exit 0
+[[ -n "$selection" ]] || exit 0
+
+if [[ "$selection" == "$all_label" ]]; then
+  action=$(pick "All items" "󰩹 Restore all" "󰆴 Delete all") || exit 0
+  case "$action" in
+  *Restore\ all*)
+    if confirm "Restore ${#items[@]} items?"; then
+      restore_paths "${items[@]}"
+    fi
+    ;;
+  *Delete\ all*)
+    if confirm "Permanently delete ${#items[@]} items?"; then
+      trash-empty -f
+    fi
+    ;;
+  esac
+  exit 0
+fi
+
+action=$(pick "Selected" "󰩹 Restore" "󰆴 Delete") || exit 0
+case "$action" in
+*Restore)
+  if confirm "Restore $(basename "$selection")?"; then
+    restore_paths "$selection"
+  fi
+  ;;
+*Delete)
+  if confirm "Permanently delete $(basename "$selection")?"; then
+    trash-rm "$selection"
+  fi
+  ;;
+esac

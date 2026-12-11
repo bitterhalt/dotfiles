@@ -9,6 +9,13 @@ QtObject {
         // CMD
         {
             category: "cmd",
+            label: "Trash menu",
+            keyword: "trash",
+            command: "menu-trash",
+            confirm: false
+        },
+        {
+            category: "cmd",
             label: "Set theme",
             keyword: "theme",
             command: "menu-theme",
