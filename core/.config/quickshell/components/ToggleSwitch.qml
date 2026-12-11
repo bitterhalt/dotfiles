@@ -10,11 +10,39 @@ Item {
 
     signal toggled
 
+    // Plain Items have no focusReason, so a pointer press records its own flag
+    // to keep the focus ring for keyboard navigation only.
+    property bool pointerFocused: false
+    readonly property bool keyFocused: keyboard && activeFocus && !pointerFocused
+
     implicitWidth: 32
     implicitHeight: 18
     activeFocusOnTab: keyboard
-    Keys.onSpacePressed: control.toggled()
-    Keys.onReturnPressed: control.toggled()
+    Keys.onSpacePressed: {
+        pointerFocused = false;
+        control.toggled();
+    }
+    Keys.onReturnPressed: {
+        pointerFocused = false;
+        control.toggled();
+    }
+    onActiveFocusChanged: {
+        if (!activeFocus)
+            pointerFocused = false;
+    }
+
+    // Keyboard focus ring; matches the ShellButton focus outline.
+    Rectangle {
+        objectName: "toggleFocusRing"
+
+        anchors.fill: parent
+        anchors.margins: -3
+        radius: height / 2
+        color: "transparent"
+        border.width: 1
+        border.color: control.config.muted
+        visible: control.keyFocused
+    }
 
     // Track and thumb; checked controls the thumb position and track fill.
     Rectangle {
@@ -36,7 +64,8 @@ Item {
         anchors.fill: parent
         cursorShape: Qt.PointingHandCursor
         onClicked: {
-            control.forceActiveFocus();
+            control.pointerFocused = true;
+            control.forceActiveFocus(Qt.MouseFocusReason);
             control.toggled();
         }
     }

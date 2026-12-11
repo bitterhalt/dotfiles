@@ -17,11 +17,39 @@ Item {
 
     signal moved(real value)
 
+    // Plain Items have no focusReason, so a pointer press records its own flag
+    // to keep the focus ring for keyboard navigation only.
+    property bool pointerFocused: false
+    readonly property bool keyFocused: activeFocus && !pointerFocused
+
     implicitWidth: content.implicitWidth
     implicitHeight: content.implicitHeight
     activeFocusOnTab: true
-    Keys.onLeftPressed: root.bump(-1)
-    Keys.onRightPressed: root.bump(1)
+    Keys.onLeftPressed: {
+        pointerFocused = false;
+        root.bump(-1);
+    }
+    Keys.onRightPressed: {
+        pointerFocused = false;
+        root.bump(1);
+    }
+    onActiveFocusChanged: {
+        if (!activeFocus)
+            pointerFocused = false;
+    }
+
+    // Keyboard focus ring around the whole control; same outline as ShellButton.
+    Rectangle {
+        objectName: "stepperFocusRing"
+
+        anchors.fill: parent
+        anchors.margins: -3
+        radius: 4
+        color: "transparent"
+        border.width: 1
+        border.color: root.config.muted
+        visible: root.keyFocused
+    }
 
     function bump(direction) {
         const next = Math.round((value + direction * step) * 1000) / 1000;
@@ -42,7 +70,8 @@ Item {
             focusPolicy: Qt.NoFocus
             text: "−"
             onClicked: {
-                root.forceActiveFocus();
+                root.pointerFocused = true;
+                root.forceActiveFocus(Qt.MouseFocusReason);
                 root.bump(-1);
             }
         }
@@ -66,7 +95,8 @@ Item {
             focusPolicy: Qt.NoFocus
             text: "+"
             onClicked: {
-                root.forceActiveFocus();
+                root.pointerFocused = true;
+                root.forceActiveFocus(Qt.MouseFocusReason);
                 root.bump(1);
             }
         }

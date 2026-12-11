@@ -188,7 +188,7 @@ Item {
             tryCompare(button, "keyFocused", true);
             keyClick(Qt.Key_Space);
             compare(clickSpy.count, 2);
-            compare(button.background.border.color, config.fg);
+            compare(button.background.border.color, config.muted);
             button.enabled = false;
             mouseClick(button, 10, 10);
             compare(clickSpy.count, 2);
@@ -210,6 +210,13 @@ Item {
             compare(button.background.color, Qt.tint(config.bg, Qt.alpha(config.selectionBackground, 0.10)));
             compare(button.background.border.color, config.selectionBackground);
             compare(button.contentItem.color, config.fg);
+        }
+        function test_button_hover_surface_keyboard_focus_uses_muted_border() {
+            const button = createTemporaryObject(surfaceButtonComponent, host);
+            host.forceActiveFocus();
+            button.forceActiveFocus(Qt.TabFocusReason);
+            tryCompare(button, "keyFocused", true);
+            compare(button.background.border.color, config.muted);
         }
         function test_icon_uses_explicit_font_and_button_colors() {
             const button = createTemporaryObject(iconButtonComponent, host);
@@ -290,6 +297,22 @@ Item {
             compare(toggleSpy.count, 3);
         }
 
+        function test_toggle_switch_focus_ring_is_keyboard_only() {
+            const toggle = createTemporaryObject(toggleComponent, host);
+            toggle.keyboard = true;
+            const ring = findChild(toggle, "toggleFocusRing");
+            verify(ring !== null);
+            verify(!ring.visible);
+            host.forceActiveFocus();
+            toggle.forceActiveFocus(Qt.TabFocusReason);
+            tryCompare(ring, "visible", true);
+            compare(ring.border.color, config.muted);
+            mouseClick(toggle, 10, 10);
+            verify(toggle.activeFocus);
+            verify(!toggle.keyFocused);
+            verify(!ring.visible);
+        }
+
         function test_separator_orientation_and_inset() {
             const holder = createTemporaryObject(separatorComponent, host);
             const separator = findChild(holder, "separator");
@@ -318,6 +341,21 @@ Item {
             stepper.value = 0;
             keyClick(Qt.Key_Left);
             fuzzyCompare(movedSpy.signalArguments[2][0], 0, 0.0001);
+        }
+
+        function test_stepper_focus_ring_is_keyboard_only() {
+            const stepper = createTemporaryObject(stepperComponent, host);
+            const ring = findChild(stepper, "stepperFocusRing");
+            verify(ring !== null);
+            verify(!ring.visible);
+            host.forceActiveFocus();
+            stepper.forceActiveFocus(Qt.TabFocusReason);
+            tryCompare(ring, "visible", true);
+            compare(ring.border.color, config.muted);
+            mouseClick(stepper, stepper.width - 5, stepper.height / 2);
+            verify(stepper.activeFocus);
+            verify(!stepper.keyFocused);
+            verify(!ring.visible);
         }
 
         function test_number_field_formats_and_parses_decimals() {
