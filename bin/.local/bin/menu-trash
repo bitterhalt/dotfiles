@@ -37,7 +37,7 @@ restore_paths() {
 mapfile -t items < <(trashed_paths)
 
 if ((${#items[@]} == 0)); then
-  $DMENU -p "No files" </dev/null || true
+  $DMENU --minimal-lines -p "No files" </dev/null || true
   exit 0
 fi
 
