@@ -45,6 +45,6 @@ vim.api.nvim_create_autocmd("BufWritePre", {
 -- Highlight yanked text
 vim.api.nvim_create_autocmd("TextYankPost", {
   callback = function()
-    vim.highlight.on_yank({ igroup = "IncSearch", timeout = 150, on_visual = true })
+    vim.hl.hl_op({ higroup = "IncSearch", timeout = 150 })
   end,
 })
