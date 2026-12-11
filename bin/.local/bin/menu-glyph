@@ -1,0 +1,10 @@
+#!/bin/sh
+cache="${XDG_CACHE_HOME:-$HOME/.cache}/nf-glyphnames.json"
+url=https://raw.githubusercontent.com/ryanoasis/nerd-fonts/master/glyphnames.json
+
+[ -f "$cache" ] || curl -sLo "$cache" "$url"
+
+sel=$(jq -r 'del(.METADATA) | to_entries[] | "\(.value.char)  \(.key)"' "$cache" |
+  dmenu-runner --minimal-lines -l 14) || exit
+
+printf %s "${sel%% *}" | wl-copy
