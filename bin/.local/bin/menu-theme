@@ -1,11 +1,10 @@
 #!/usr/bin/env bash
 
-DMENU="dmenu-runner"
 THEME_DIR="$HOME/.config/hellwal/themes"
 
 theme=$(find "$THEME_DIR" -maxdepth 1 -type f -printf '%f\n' |
   sort |
-  "${DMENU}" -i -p "")
+  "$DMENU" -i -p "")
 
 [[ -n "$theme" ]] || exit 0
 

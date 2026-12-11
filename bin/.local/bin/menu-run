@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 
 HISTORY_FILE="$HOME/.cache/dm-runhistory"
-PROMPT="dmenu-runner"
 
 mkdir -p "$(dirname "$HISTORY_FILE")"
 touch "$HISTORY_FILE"
@@ -36,7 +35,7 @@ filtered_binaries=$(
 choice=$(
   printf '%s\n%s\n' "$history_display" "$filtered_binaries" |
     sed '/^$/d' |
-    "$PROMPT"
+    "$DMENU"
 )
 
 if [ -n "$choice" ]; then

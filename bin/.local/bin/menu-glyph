@@ -5,6 +5,6 @@ url=https://raw.githubusercontent.com/ryanoasis/nerd-fonts/master/glyphnames.jso
 [ -f "$cache" ] || curl -sLo "$cache" "$url"
 
 sel=$(jq -r 'del(.METADATA) | to_entries[] | "\(.value.char)  \(.key)"' "$cache" |
-  dmenu-runner --minimal-lines -l 14) || exit
+  $DMENU -l 10) || exit
 
 printf %s "${sel%% *}" | wl-copy

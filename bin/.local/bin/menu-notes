@@ -4,7 +4,6 @@ set -euo pipefail
 
 NOTES_DIR="$HOME/Documents/personal/notes"
 EDITOR="${EDITOR:-nvim}"
-DMENU="dmenu-runner"
 
 mkdir -p "$NOTES_DIR"
 cd "$NOTES_DIR" || exit 1
