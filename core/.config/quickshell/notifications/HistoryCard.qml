@@ -3,7 +3,6 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Window
 import "../components"
-import "../components/CriticalColors.js" as CriticalColors
 import "HistoryModel.js" as HistoryModel
 
 Rectangle {
@@ -14,7 +13,7 @@ Rectangle {
     property bool selected: false
     property bool critical: false
     property bool expanded: false
-    readonly property color criticalTextColor: CriticalColors.text
+    readonly property color criticalTextColor: config.criticalYellow
     readonly property bool highlighted: selected || hover.hovered
     readonly property int expandedBodyLineLimit: 8
     readonly property bool expandableBody: bodyText.truncated || bodyText.text.length > 80 || actionEntries.length > 0 || expanded

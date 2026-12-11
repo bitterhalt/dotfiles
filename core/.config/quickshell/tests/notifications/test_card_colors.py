@@ -15,14 +15,12 @@ class NotificationCardTests(unittest.TestCase):
         with tempfile.TemporaryDirectory(prefix="shell-notification-card-") as directory:
             base = Path(directory)
             source = (ROOT / "notifications/NotificationCard.qml").read_text()
-            source = source.replace('import "../components/CriticalColors.js"', 'import "CriticalColors.js"')
             source = source.replace("import Quickshell.Services.Notifications\n", "")
             source = source.replace("import Quickshell\n", "")
             source = source.replace("NotificationUrgency.Critical", "2")
             source = source.replace("Quickshell.iconPath(name, fallback)", "fallback")
             (base / "NotificationCard.qml").write_text(source)
             (base / "HistoryModel.js").write_text((ROOT / "notifications/HistoryModel.js").read_text())
-            (base / "CriticalColors.js").write_text((ROOT / "components/CriticalColors.js").read_text())
             copy_control_config(base)
             (base / "tst_notification_card.qml").write_text('''import QtQuick
 import QtTest

@@ -1,4 +1,3 @@
-import "CriticalColors.js" as CriticalColors
 import QtQuick
 import Quickshell
 import Quickshell.Wayland
@@ -20,8 +19,8 @@ Item {
     property bool critical: false
 
     // Match critical notification cards, regardless of the current theme.
-    readonly property color criticalBorderColor: CriticalColors.border
-    readonly property color criticalTextColor: CriticalColors.text
+    readonly property color criticalBorderColor: config.criticalRed
+    readonly property color criticalTextColor: config.criticalYellow
 
     signal closed
 

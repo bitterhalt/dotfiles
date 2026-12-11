@@ -13,6 +13,10 @@ Item {
     readonly property color fallbackSelectionForeground: "#ffffff"
     readonly property color fallbackUrgent: "#bc5215"
 
+    // Fixed urgency colors, intentionally independent of the active theme.
+    readonly property color criticalRed: "#af3029"
+    readonly property color criticalYellow: "#ad8301"
+
     // Shared derivation values so fallback and palette paths stay consistent
     readonly property real mutedAlpha: 0.65
     readonly property real borderAlpha: 0.45

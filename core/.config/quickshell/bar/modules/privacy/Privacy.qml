@@ -65,7 +65,7 @@ Item {
             anchors.centerIn: parent
             font.family: root.config.iconFontFamily
             font.pointSize: root.config.iconSize
-            color: indicator.recording ? root.config.selectionBackground : root.config.fg
+            color: indicator.recording ? root.config.criticalRed : root.config.fg
             text: indicator.glyph
 
             SequentialAnimation on opacity {

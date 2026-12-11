@@ -1,4 +1,3 @@
-import "../components/CriticalColors.js" as CriticalColors
 import "HistoryModel.js" as HistoryModel
 import QtQuick
 import QtQuick.Window
@@ -13,7 +12,7 @@ Rectangle {
     property var notification: null
     readonly property int appIconSize: 34
     readonly property bool critical: notification && notification.urgency === NotificationUrgency.Critical
-    readonly property color criticalTextColor: CriticalColors.text
+    readonly property color criticalTextColor: config.criticalYellow
 
     implicitHeight: HistoryModel.toastHeight(config)
     clip: true

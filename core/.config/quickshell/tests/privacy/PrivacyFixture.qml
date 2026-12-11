@@ -137,7 +137,7 @@ Item {
             verify(recording.visible);
             tryVerify(() => recording.x >= mic.width);
             compare(mic.parent, recording.parent);
-            compare(findChild(indicator, "recordingPrivacyGlyph").color, fixtureConfig.selectionBackground);
+            compare(findChild(indicator, "recordingPrivacyGlyph").color, fixtureConfig.criticalRed);
             compare(findChild(indicator, "microphonePrivacyGlyph").color, fixtureConfig.fg);
             mouseClick(recording, recording.width / 2, recording.height / 2);
             compare(recorder.stops, 1);

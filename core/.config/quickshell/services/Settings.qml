@@ -43,6 +43,8 @@ Item {
     readonly property color fg: theme.fg
     readonly property color muted: theme.muted
     readonly property color urgent: theme.urgent
+    readonly property color criticalRed: theme.criticalRed
+    readonly property color criticalYellow: theme.criticalYellow
     readonly property color selectionBackground: theme.selectionBackground
     readonly property color selectionForeground: theme.selectionForeground
     readonly property string textFontFamily: systemFontMetrics.font.family

@@ -5,6 +5,8 @@ QtObject {
     property color fg: "#eeeeee"
     property color muted: "#888888"
     property color urgent: "#dd4444"
+    property color criticalRed: "#af3029"
+    property color criticalYellow: "#ad8301"
     property color border: "#444444"
     property color selectionBackground: "#6699cc"
     property color selectionForeground: "#ffffff"
