@@ -37,19 +37,19 @@ swayimg.gallery.on_key("F1", make_help_toggle(swayimg.gallery, text, "topleft", 
 bind_common(swayimg.gallery)
 
 swayimg.gallery.on_key("h", function()
-	swayimg.gallery.switch_image("left")
+	swayimg.gallery.select("left")
 end)
 
 swayimg.gallery.on_key("j", function()
-	swayimg.gallery.switch_image("down")
+	swayimg.gallery.select("down")
 end)
 
 swayimg.gallery.on_key("k", function()
-	swayimg.gallery.switch_image("up")
+	swayimg.gallery.select("up")
 end)
 
 swayimg.gallery.on_key("l", function()
-	swayimg.gallery.switch_image("right")
+	swayimg.gallery.select("right")
 end)
 
 swayimg.gallery.on_key("minus", function()
