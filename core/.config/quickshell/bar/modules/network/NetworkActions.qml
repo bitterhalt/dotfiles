@@ -26,9 +26,10 @@ Row {
 
     ShellButton {
         id: cancelAction
-        highlightFill: true
         objectName: "networkBackAction"
         config: root.config
+        outlined: true
+        hoverSurface: true
         selected: root.visible && root.selectedIndex === 2
         KeyNavigation.tab: connectAction
         KeyNavigation.backtab: root.ethernet ? connectAction : forgetAction
@@ -45,10 +46,10 @@ Row {
 
     ShellButton {
         id: connectAction
-        highlightFill: true
         objectName: "networkConnectAction"
         config: root.config
         outlined: true
+        hoverSurface: true
         outlineColor: root.config.border
         quiet: true
         selected: root.visible && root.selectedIndex === 0
@@ -63,13 +64,13 @@ Row {
 
     ShellButton {
         id: forgetAction
-        highlightFill: true
         objectName: "networkForgetAction"
         config: root.config
         visible: !root.ethernet
         selected: root.visible && root.selectedIndex === 1
         destructive: true
         outlined: true
+        hoverSurface: true
         outlineColor: root.config.border
         KeyNavigation.tab: cancelAction
         KeyNavigation.backtab: connectAction

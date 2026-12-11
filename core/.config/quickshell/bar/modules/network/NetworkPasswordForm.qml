@@ -69,8 +69,8 @@ Column {
             id: cancelPassword
             objectName: "networkCancelPassword"
             config: root.config
-            highlightFill: true
             outlined: true
+            hoverSurface: true
             outlineColor: root.config.border
             KeyNavigation.tab: connectButton
             KeyNavigation.backtab: passwordInput
@@ -83,8 +83,8 @@ Column {
             id: connectButton
             objectName: "networkSubmitPassword"
             config: root.config
-            highlightFill: true
             outlined: true
+            hoverSurface: true
             outlineColor: root.config.border
             KeyNavigation.tab: passwordInput
             KeyNavigation.backtab: cancelPassword

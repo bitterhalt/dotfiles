@@ -55,6 +55,6 @@ Button {
         radius: root.cornerRadius
         color: root.highlightFill && root.visuallyHighlighted ? root.config.selectionBackground : root.hoverSurface && root.interacting ? root.surfaceColor : root.tinted || root.filled || root.selected ? Qt.alpha(root.config.selectionBackground, 0.12) : "transparent"
         border.width: root.outlined || root.selected || root.keyFocused || (root.highlightFill && root.visuallyHighlighted) || (root.hoverSurface && root.interacting) ? 1 : 0
-        border.color: root.keyFocused ? root.config.muted : (root.highlightFill && root.visuallyHighlighted) || (root.hoverSurface && root.interacting) ? root.config.selectionBackground : root.selected ? root.config.selectionBackground : root.outlineColor
+        border.color: root.keyFocused ? root.config.border : (root.highlightFill && root.visuallyHighlighted) || (root.hoverSurface && root.interacting) ? root.config.selectionBackground : root.selected ? root.config.selectionBackground : root.outlineColor
     }
 }
