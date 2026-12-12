@@ -1,13 +1,13 @@
 layout {
 
     focus-ring {
-        active-color   "%%color6.hex%%"
+        active-color   "%%color6.hex%%73"
         inactive-color "%%background.hex%%"
         urgent-color   "%%color1.hex%%"
     }
 
     border {
-        active-color   "%%color6.hex%%"
+        active-color   "%%color6.hex%%73"
         inactive-color "%%background.hex%%"
         urgent-color   "%%color1.hex%%"
     }
