@@ -258,11 +258,6 @@ ShellRoot {
         }
     }
 
-    // Niri/keybind control:
-    //
-    //   qs ipc call bar toggle
-    //   qs ipc call bar hide
-    //   qs ipc call bar show
     IpcHandler {
         target: "bar"
 
