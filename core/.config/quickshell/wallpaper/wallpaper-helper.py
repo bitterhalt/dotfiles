@@ -242,7 +242,11 @@ def main():
     apply.add_argument("--bright-offset", type=dark_offset, default=0)
     apply.add_argument("--gray-scale", type=gray_scale, default=0)
     apply.add_argument("--static-background", type=static_background)
-    apply.add_argument("--settings", action="store_true", help="Read Hellwal options from quickshell-settings.json")
+    apply.add_argument(
+        "--settings",
+        action="store_true",
+        help="Read Hellwal options from quickshell-settings.json",
+    )
     refresh = commands.add_parser(
         "refresh", help="Regenerate Hellwal from the current wallpaper"
     )
@@ -251,7 +255,11 @@ def main():
     refresh.add_argument("--bright-offset", type=dark_offset, default=0)
     refresh.add_argument("--gray-scale", type=gray_scale, default=0)
     refresh.add_argument("--static-background", type=static_background)
-    refresh.add_argument("--settings", action="store_true", help="Read Hellwal options from quickshell-settings.json")
+    refresh.add_argument(
+        "--settings",
+        action="store_true",
+        help="Read Hellwal options from quickshell-settings.json",
+    )
     args = parser.parse_args()
     if args.settings:
         apply_saved_settings(args, load_settings())
