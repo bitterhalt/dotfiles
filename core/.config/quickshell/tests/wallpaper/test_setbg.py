@@ -14,7 +14,7 @@ import unittest
 from unittest.mock import patch
 
 helper_spec = importlib.util.spec_from_file_location(
-    "wallpaper_helper", Path(__file__).resolve().parents[2] / "wallpaper/wallpaper-helper.py"
+    "wallpaper_helper", Path(__file__).resolve().parents[2] / "services/wallpaper-helper.py"
 )
 setbg = importlib.util.module_from_spec(helper_spec)
 sys.modules[helper_spec.name] = setbg

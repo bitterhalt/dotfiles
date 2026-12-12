@@ -40,7 +40,7 @@ Item {
     property string themingError: ""
     property bool idleAttempted: false
     readonly property bool themingBusy: hellwalProcess.running
-    readonly property string helperPath: Quickshell.env("HOME") + "/.config/quickshell/wallpaper/wallpaper-helper.py"
+    readonly property string helperPath: Quickshell.env("HOME") + "/.config/quickshell/services/wallpaper-helper.py"
     // Section delegates, kept by index so the window can scroll to one.
     property var sectionItems: []
     // The Idle section draws its own controls; Apply needs to reach it.

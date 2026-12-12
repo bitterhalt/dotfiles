@@ -25,7 +25,7 @@ function set_wallpaper(with_hellwal)
 
 	local theme_args = with_hellwal and " --hellwal --settings" or ""
 	os.execute(string.format(
-		"( out=$(python3 ~/.config/quickshell/wallpaper/wallpaper-helper.py apply %s%s 2>&1)"
+		"( out=$(python3 ~/.config/quickshell/services/wallpaper-helper.py apply %s%s 2>&1)"
 			.. " || notify-send 'Wallpaper failed' \"$out\" ) >/dev/null 2>&1 &",
 		shellescape(image.path),
 		theme_args

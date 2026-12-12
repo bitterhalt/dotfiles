@@ -111,7 +111,6 @@ lock/           Lock screen components and PAM setup
 recorder/       Region selection overlay for the recorder
 translator/     DeepL translator
 updates/        Package update checks, popup, and upgrade script
-wallpaper/      Wallpaper helper used by swayimg
 weather/        Weather forecast popup and helper
 osd/            Volume and workspace overlays
 ```

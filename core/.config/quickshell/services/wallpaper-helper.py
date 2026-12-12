@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Wallpaper helper for swayimg and the settings menu. No interactive prompts.
+"""Wallpaper helper for swayimg and the shell's Theming settings. No interactive prompts.
 
 `apply` sets the wallpaper and emits one JSON result; `refresh` regenerates the
 Hellwal theme. Only `apply` changes the desktop. Existing Bash/Fuzzel workflows
