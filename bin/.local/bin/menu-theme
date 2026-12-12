@@ -1,11 +1,62 @@
 #!/usr/bin/env bash
+# Pick a Hellwal theme, or save the current palette as a reusable theme.
+
+set -euo pipefail
 
 THEME_DIR="$HOME/.config/hellwal/themes"
+CACHE_FILE="$HOME/.cache/hellwal/colors.lua"
+save_label="󰆓 Save current theme"
 
-theme=$(find "$THEME_DIR" -maxdepth 1 -type f -printf '%f\n' |
-  sort |
-  "$DMENU" -i -p "")
+mkdir -p "$THEME_DIR"
+
+pick() {
+  local prompt="$1"
+  shift
+  printf '%s\n' "$@" | $DMENU --minimal-lines -p "$prompt"
+}
+
+save_theme() {
+  if [[ ! -f "$CACHE_FILE" ]]; then
+    $DMENU --minimal-lines -p "No current palette" </dev/null || true
+    return
+  fi
+
+  local name file colors answer
+  name=$(echo -n | $DMENU --minimal-lines -p "Theme name") || return 0
+  # Trim surrounding whitespace, then keep the name safe as a filename.
+  name="${name#"${name%%[![:space:]]*}"}"
+  name="${name%"${name##*[![:space:]]}"}"
+  [[ -n "$name" ]] || return 0
+  name="${name//\//-}"
+  [[ "$name" == *.hellwal ]] || name="$name.hellwal"
+  file="$THEME_DIR/$name"
+
+  if [[ -e "$file" ]]; then
+    answer=$(pick "Overwrite $name?" "n ➜ No" "y ➜ Yes") || return 0
+    [[ "$answer" == *Yes* ]] || return 0
+  fi
+
+  colors=$(grep -oE 'color[0-9]+ = "#[0-9a-fA-F]{6}"' "$CACHE_FILE" |
+    sed -E 's/color([0-9]+) = "(#[0-9a-fA-F]{6})"/%% color\1 = \2 %%/') || true
+
+  if [[ $(grep -c '^%% color' <<<"$colors" || true) -ne 16 ]]; then
+    $DMENU --minimal-lines -p "Palette incomplete" </dev/null || true
+    return
+  fi
+
+  printf '%s\n' "$colors" >"$file"
+}
+
+theme=$({
+  printf '%s\n' "$save_label"
+  find "$THEME_DIR" -maxdepth 1 -type f -name '*.hellwal' -printf '%f\n' | sort
+} | "$DMENU" -i -p "") || exit 0
 
 [[ -n "$theme" ]] || exit 0
+
+if [[ "$theme" == "$save_label" ]]; then
+  save_theme
+  exit 0
+fi
 
 hellwal --theme "$theme"
