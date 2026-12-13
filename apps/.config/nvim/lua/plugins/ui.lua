@@ -33,7 +33,7 @@ return {
         max_name_length = 15, -- follows min_width when omitted
         min_width = 15, -- fixed buffer slot width (columns)
         close_icon = "×", -- empty string hides the close button
-        modified_icon = "󰧞",
+        modified_icon = "[m]",
         exclude_filetypes = {}, -- e.g. { "qf", "help" }
         exclude_buftypes = {}, -- e.g. { "terminal" }
       },
