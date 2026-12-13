@@ -248,6 +248,16 @@ return {
       vim.api.nvim_create_autocmd("ColorScheme", {
         callback = setup_cmp_colors,
       })
+
+      -- nvim-cmp still calls vim.lsp.util.stylize_markdown for its docs popup,
+      -- which Neovim 0.13 deprecated (removed in 0.14). Render with treesitter
+      -- instead, which is Neovim's documented replacement.
+      vim.lsp.util.stylize_markdown = function(bufnr, contents, opts)
+        vim.api.nvim_buf_set_lines(bufnr, 0, -1, false, contents)
+        pcall(vim.treesitter.start, bufnr, "markdown")
+        return contents
+      end
+
       cmp.setup({
         completion = {
           completeopt = "menu,menuone,preview,noselect",
