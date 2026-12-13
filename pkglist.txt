@@ -104,7 +104,6 @@ papirus-icon-theme
 pass
 pavucontrol
 pinta
-piper
 pipewire
 pipewire-alsa
 pipewire-jack

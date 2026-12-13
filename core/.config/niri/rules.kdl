@@ -32,7 +32,6 @@ window-rule {
     match app-id="nwg-look"
     match app-id="org.gnome.FileRoller"
     match app-id="org.pulseaudio.pavucontrol"
-    match app-id="piper"
     match app-id="polkit-gnome-authentication-agent-1"
     match app-id="qt6ct"
     match app-id="satty"
@@ -40,7 +39,6 @@ window-rule {
     match app-id="xdg-desktop-portal-gtk"
     match app-id="yad"
     match app-id="zenity"
-    match title="Vivaldi Settings: General - Vivaldi"
     open-floating true
 }
 
@@ -52,22 +50,6 @@ window-rule {
     open-floating true
     default-column-width { proportion 0.50; }
     default-window-height { proportion 0.60; }
-    default-floating-position x=16 y=16 relative-to="top"
-}
-
-window-rule {
-    match app-id="keybind-cc"
-    match app-id="shelldocs"
-    open-floating true
-    default-column-width { proportion 0.40; }
-    default-window-height { proportion 0.95; }
-}
-
-window-rule {
-    match app-id="makohist"
-    open-floating true
-    default-column-width { proportion 0.35; }
-    default-window-height { proportion 0.50; }
     default-floating-position x=16 y=16 relative-to="top"
 }
 
@@ -90,13 +72,6 @@ window-rule {
 // Image viewer
 window-rule {
     match app-id="swayimg"
-    open-floating true
-}
-
-// File manager dialogs and progress bars
-window-rule {
-    match app-id="(?i)^thunar$"
-    match title="Rename|File Operation Progress"
     open-floating true
 }
 
@@ -242,13 +217,13 @@ window-rule {
 
 window-rule {
     match app-id="lutris"
+    match app-id="pcsx3-qt"
     open-on-workspace "3"
     open-maximized true
 }
 
 window-rule {
     match app-id="steam"
-    match app-id="pcsx3-qt"
     open-on-workspace "3"
     open-focused false
     open-maximized true
@@ -294,7 +269,7 @@ layer-rule {
 //     }
 // }
 
-// Show blurred wallpaper behind the Niri overview interface
+// Show blurred wallpaper behind the Niri overview interface (for awww)
 layer-rule {
     match namespace="overview"
     place-within-backdrop true
