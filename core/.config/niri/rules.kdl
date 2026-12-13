@@ -241,9 +241,14 @@ window-rule {
 }
 
 window-rule {
+    match app-id="lutris"
+    open-on-workspace "3"
+    open-maximized true
+}
+
+window-rule {
     match app-id="steam"
     match app-id="pcsx3-qt"
-    match app-id="lutris"
     open-on-workspace "3"
     open-focused false
     open-maximized true

@@ -54,12 +54,16 @@ _Generated automatically from `~/.config/niri/binds.kdl`._
 | `Mod+Ctrl+W` | Display Weather |
 | `Mod+D` | Run Application Launcher |
 | `Mod+Escape` | Open Power Menu |
-| `Mod+F1` | Open Shell Guide |
+| `Mod+F1` | Open Quickshell Settings |
 | `Mod+F3` | Launch program |
 | `Mod+F4` | Process Killer |
 | `Mod+F5` | Passwords and AUTH |
 | `Mod+N` | Browse Notes |
-| `Mod+S` | Open Quickshell Settings |
+
+## Mod+S hotkey-overlay-title="File Search" { spawn-sh "qs ipc call launcher files"; }
+
+| Key | Action |
+| --- | ------ |
 | `Mod+Shift+D` | Run Launcher |
 
 ## Submaps

@@ -35,7 +35,7 @@ Many Quickshell setups use large Material Design menus and features I never touc
 | `notificationCenter` | `toggle`, `open`, `close`                                                           | Show or hide notification history                                  |
 | `notifications`      | `toggleDnd`, `enableDnd`, `disableDnd`, `isDnd`, `clear`, `count`                   | Control DND or notification history                                |
 | `power`              | `exit`, `suspend`, `reboot`, `shutdown`                                             | Run a session power action                                         |
-| `powermenu`          | `toggle`, `open`, `close`                                                           | Show or hide the standalone Power menu                              |
+| `powermenu`          | `toggle`, `open`, `close`                                                           | Show or hide the standalone Power menu                             |
 | `recorder`           | `fullscreen`, `region`, `stop`, `isRecording`                                       | Start or stop a recording, or query its state                      |
 | `theme`              | `refresh`, `usingHellwal`                                                           | Reload or query the active theme                                   |
 | `translator`         | `toggle`, `open`, `close`                                                           | Control the translator                                             |
@@ -93,7 +93,7 @@ Follow the [installation guide](assets/docs.md) for dependencies, Niri startup, 
 qs -p "$HOME/.config/quickshell" --no-detailed-logs
 ```
 
-The [shell guide](assets/guide.md) lists every IPC call and walks through the launcher. `Mod+F1` opens it in a terminal.
+The [shell guide](assets/guide.md) lists every IPC call and walks through the launcher.
 
 ## Structure
 
