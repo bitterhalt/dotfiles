@@ -78,7 +78,7 @@ Column {
             TextMetrics {
                 id: idleMetrics
 
-                font.pointSize: root.config.textSizeMedium
+                font.pointSize: config.textSizeMedium
                 text: idleInput.text
             }
 
@@ -90,7 +90,7 @@ Column {
                 width: idleRow.fieldWidth
                 fieldHeight: 28
                 config: root.config
-                font.pointSize: root.config.textSizeMedium
+                font.pointSize: config.textSizeMedium
                 Component.onCompleted: text = Duration.format(root.settingsService[idleRow.modelData.key])
                 onAccepted: root.applyRequested()
             }

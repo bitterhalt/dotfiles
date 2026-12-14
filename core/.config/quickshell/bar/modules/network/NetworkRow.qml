@@ -43,9 +43,9 @@ Item {
         Text {
             anchors.centerIn: parent
             objectName: "networkRowIcon"
-            color: rowMouse.containsMouse ? Qt.lighter(root.config.fg, 1.15) : root.config.fg
-            font.family: root.config.iconFontFamily
-            font.pointSize: root.config.iconSize
+            color: rowMouse.containsMouse ? Qt.lighter(config.fg, 1.15) : config.fg
+            font.family: config.iconFontFamily
+            font.pointSize: config.iconSize
             text: root.iconOverride !== "" ? root.iconOverride : Model.strengthIcon(root.row.strength)
         }
     }
@@ -61,8 +61,8 @@ Item {
             renderType: Text.NativeRendering
             objectName: "networkRowTitle"
             width: parent.width
-            color: rowMouse.containsMouse ? Qt.lighter(root.config.fg, 1.15) : root.config.fg
-            font.pointSize: root.config.textSizeMedium
+            color: rowMouse.containsMouse ? Qt.lighter(config.fg, 1.15) : config.fg
+            font.pointSize: config.textSizeMedium
             font.weight: root.selected ? Font.DemiBold : Font.Normal
             elide: Text.ElideRight
             text: root.title
@@ -72,8 +72,8 @@ Item {
             renderType: Text.NativeRendering
             objectName: "networkRowStatus"
             width: parent.width
-            color: root.config.muted
-            font.pointSize: root.config.textSizeSmall
+            color: config.muted
+            font.pointSize: config.textSizeSmall
             elide: Text.ElideRight
             text: root.statusText
         }
@@ -89,8 +89,8 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
         width: 44
         horizontalAlignment: Text.AlignRight
-        color: root.config.muted
-        font.pointSize: root.config.textSizeSmall
+        color: config.muted
+        font.pointSize: config.textSizeSmall
         text: `${Math.round(Math.max(0, Math.min(1, Number(root.row.strength) || 0)) * 100)}%`
     }
 

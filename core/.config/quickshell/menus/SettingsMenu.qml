@@ -370,7 +370,7 @@ Item {
         implicitHeight: card.implicitHeight
         anchors.top: true
         anchors.left: true
-        margins.top: root.config.popupGap
+        margins.top: config.popupGap
         margins.left: screen ? Math.max(0, Math.round((screen.width - width) / 2)) : 0
         color: "transparent"
         exclusiveZone: 0
@@ -385,7 +385,7 @@ Item {
             duration: 150
             surfaceHeight: menuWindow.height
             shown: root.opened
-            animationsEnabled: root.config.popupAnimations
+            animationsEnabled: config.popupAnimations
             animationType: "fade"
         }
 
@@ -474,8 +474,8 @@ Item {
                         id: listContent
 
                         width: list.width
-                        padding: root.config.panelPadding
-                        spacing: root.config.spacingControl
+                        padding: config.panelPadding
+                        spacing: config.spacingControl
 
                         Repeater {
                             model: root.sections
@@ -489,7 +489,7 @@ Item {
                                 readonly property bool open: root.isExpanded(sectionColumn.modelData)
 
                                 width: listContent.width - listContent.leftPadding - listContent.rightPadding
-                                spacing: root.config.spacingTight
+                                spacing: config.spacingTight
                                 Component.onCompleted: root.sectionItems[sectionColumn.index] = sectionColumn
                                 Component.onDestruction: root.sectionItems[sectionColumn.index] = null
 
@@ -505,7 +505,7 @@ Item {
 
                                 Column {
                                     width: parent.width
-                                    spacing: root.config.spacingTight
+                                    spacing: config.spacingTight
                                     visible: sectionColumn.open
 
                                     Repeater {

@@ -30,9 +30,9 @@ Item {
     Text {
         objectName: "networkIcon"
         anchors.centerIn: parent
-        color: root.networkService.connectionKind === "disconnected" || networkMouse.containsMouse ? root.config.muted : root.config.fg
-        font.family: root.config.iconFontFamily
-        font.pointSize: root.config.iconSize
+        color: root.networkService.connectionKind === "disconnected" || networkMouse.containsMouse ? config.muted : config.fg
+        font.family: config.iconFontFamily
+        font.pointSize: config.iconSize
         text: root.networkService.icon
     }
 

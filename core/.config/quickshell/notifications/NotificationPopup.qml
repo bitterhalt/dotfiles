@@ -140,7 +140,7 @@ Scope {
                 duration: 150
                 surfaceHeight: toastWindow.height
                 shown: toastWindow.toastActive
-                animationsEnabled: root.config.popupAnimations
+                animationsEnabled: config.popupAnimations
                 animationType: "slide"
                 onClosed: root.finishExit(toastWindow.modelData)
             }
@@ -148,7 +148,7 @@ Scope {
             screen: root.targetScreen
             anchors.top: true
             anchors.left: true
-            margins.top: root.config.popupGap + root.toastOffset(slot)
+            margins.top: config.popupGap + root.toastOffset(slot)
             margins.left: root.targetScreen ? Math.max(0, Math.round((root.targetScreen.width - root.toastWidth) / 2)) : 0
 
             WlrLayershell.namespace: "slim-notifications"
@@ -238,7 +238,7 @@ Scope {
         screen: root.targetScreen
         anchors.top: true
         anchors.left: true
-        margins.top: root.config.popupGap + root.toastOffset(root.renderedToasts.length)
+        margins.top: config.popupGap + root.toastOffset(root.renderedToasts.length)
         margins.left: root.targetScreen ? Math.max(0, Math.round((root.targetScreen.width - root.toastWidth) / 2)) : 0
 
         WlrLayershell.namespace: "slim-notifications"
@@ -255,7 +255,7 @@ Scope {
             duration: 150
             surfaceHeight: root.chipHeight
             shown: root.toasts.length > 0 && root.overflowCount > 0
-            animationsEnabled: root.config.popupAnimations
+            animationsEnabled: config.popupAnimations
             animationType: "slide"
         }
 
@@ -286,13 +286,13 @@ Scope {
             transform: Translate {
                 y: chipMotion.contentOffset
             }
-            border.color: root.config.selectionBackground
+            border.color: config.selectionBackground
 
             Text {
                 renderType: Text.NativeRendering
                 anchors.centerIn: parent
-                color: root.config.muted
-                font.pointSize: root.config.textSizeSmall
+                color: config.muted
+                font.pointSize: config.textSizeSmall
                 text: "+" + root.overflowCount + " more in notification center"
             }
 

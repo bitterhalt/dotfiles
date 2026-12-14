@@ -50,7 +50,7 @@ Row {
         config: root.config
         outlined: true
         hoverSurface: true
-        outlineColor: root.config.border
+        outlineColor: config.border
         quiet: true
         selected: root.visible && root.selectedIndex === 0
         KeyNavigation.tab: root.ethernet ? cancelAction : forgetAction
@@ -71,7 +71,7 @@ Row {
         destructive: true
         outlined: true
         hoverSurface: true
-        outlineColor: root.config.border
+        outlineColor: config.border
         KeyNavigation.tab: cancelAction
         KeyNavigation.backtab: connectAction
         onActiveFocusChanged: if (activeFocus)

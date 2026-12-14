@@ -34,7 +34,7 @@ Item {
         id: translatorMotion
         duration: 150
         shown: root.opened
-        animationsEnabled: root.config.popupAnimations
+        animationsEnabled: config.popupAnimations
         animationType: "fade"
     }
 

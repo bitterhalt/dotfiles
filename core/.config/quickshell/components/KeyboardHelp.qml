@@ -24,8 +24,8 @@ Column {
                 anchors.left: parent.left
                 anchors.leftMargin: 6
                 text: helpRow.modelData.name
-                color: root.config.fg
-                font.pointSize: root.config.textSizeMedium
+                color: config.fg
+                font.pointSize: config.textSizeMedium
             }
 
             Text {
@@ -33,8 +33,8 @@ Column {
                 anchors.right: parent.right
                 anchors.rightMargin: 6
                 text: helpRow.modelData.key
-                color: root.config.muted
-                font.pointSize: root.config.textSizeSmall
+                color: config.muted
+                font.pointSize: config.textSizeSmall
             }
         }
     }

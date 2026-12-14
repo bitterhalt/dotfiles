@@ -47,7 +47,7 @@ PanelWindow {
         duration: 150
         surfaceHeight: root.height
         shown: root.opened
-        animationsEnabled: root.config.popupAnimations
+        animationsEnabled: config.popupAnimations
         animationType: "fade"
         onClosed: root.finishClose()
     }
@@ -208,16 +208,16 @@ PanelWindow {
         width: root.panelWidth
         height: root.panelHeight
         anchors.top: parent.top
-        anchors.topMargin: root.config.popupGap
+        anchors.topMargin: config.popupGap
         anchors.horizontalCenter: parent.horizontalCenter
 
-        color: root.config.bg
+        color: config.bg
         opacity: popupMotion.contentOpacity
         enabled: root.opened
         transform: Translate {
             y: popupMotion.contentOffset
         }
-        radius: root.config.popupRadius
+        radius: config.popupRadius
         clip: true
 
         MouseArea {
@@ -233,7 +233,7 @@ PanelWindow {
             anchors.top: parent.top
             anchors.left: parent.left
             anchors.right: parent.right
-            height: Math.max(32, root.config.textSizeNormal + 16) + root.config.panelPadding * 2
+            height: Math.max(32, config.textSizeNormal + 16) + config.panelPadding * 2
             z: 1
 
             ShellTextField {
@@ -242,9 +242,9 @@ PanelWindow {
                 config: root.config
 
                 anchors.fill: parent
-                anchors.margins: root.config.panelPadding
-                leftPadding: root.config.spacingControl
-                rightPadding: root.config.spacingControl
+                anchors.margins: config.panelPadding
+                leftPadding: config.spacingControl
+                rightPadding: config.spacingControl
                 accentOnFocus: false
                 verticalAlignment: TextInput.AlignVCenter
                 placeholderText: "Search clipboard"
@@ -303,11 +303,11 @@ PanelWindow {
             anchors.top: header.bottom
             anchors.left: parent.left
             anchors.right: parent.right
-            anchors.leftMargin: root.config.panelPadding
-            anchors.rightMargin: root.config.panelPadding
+            anchors.leftMargin: config.panelPadding
+            anchors.rightMargin: config.panelPadding
             anchors.bottom: footer.top
-            anchors.bottomMargin: root.config.spacingControl
-            spacing: root.config.spacingControl
+            anchors.bottomMargin: config.spacingControl
+            spacing: config.spacingControl
 
             Item {
                 width: root.historyWidth
@@ -319,7 +319,7 @@ PanelWindow {
 
                     anchors.fill: parent
                     clip: true
-                    spacing: root.config.spacingTight
+                    spacing: config.spacingTight
                     model: root.filteredEntries
                     currentIndex: root.selectedIndex
 
@@ -355,35 +355,35 @@ PanelWindow {
             anchors.left: parent.left
             anchors.right: parent.right
             anchors.bottom: parent.bottom
-            height: Math.max(footerLabels.implicitHeight, footerHint.implicitHeight) + root.config.panelPadding * 2
+            height: Math.max(footerLabels.implicitHeight, footerHint.implicitHeight) + config.panelPadding * 2
 
             PanelSeparator {
                 objectName: "clipboardFooterSeparator"
                 config: root.config
-                horizontalInset: root.config.panelPadding
+                horizontalInset: config.panelPadding
                 anchors.top: parent.top
             }
 
             Row {
                 id: footerLabels
                 anchors.left: parent.left
-                anchors.leftMargin: root.config.panelPadding
+                anchors.leftMargin: config.panelPadding
                 anchors.verticalCenter: parent.verticalCenter
-                spacing: root.config.spacingControl
+                spacing: config.spacingControl
 
                 Text {
                     renderType: Text.NativeRendering
                     anchors.verticalCenter: parent.verticalCenter
-                    color: root.config.muted
-                    font.pointSize: root.config.textSizeSmall
+                    color: config.muted
+                    font.pointSize: config.textSizeSmall
                     text: "Clipboard History"
                 }
 
                 Text {
                     renderType: Text.NativeRendering
                     anchors.verticalCenter: parent.verticalCenter
-                    color: root.config.muted
-                    font.pointSize: root.config.textSizeSmall
+                    color: config.muted
+                    font.pointSize: config.textSizeSmall
                     text: `${root.filteredEntries.length} items`
                 }
             }
@@ -392,10 +392,10 @@ PanelWindow {
                 id: footerHint
                 renderType: Text.NativeRendering
                 anchors.right: parent.right
-                anchors.rightMargin: root.config.panelPadding
+                anchors.rightMargin: config.panelPadding
                 anchors.verticalCenter: parent.verticalCenter
-                color: root.config.muted
-                font.pointSize: root.config.textSizeSmall
+                color: config.muted
+                font.pointSize: config.textSizeSmall
                 text: "Enter:  Copy   Del:  Delete"
             }
         }
@@ -405,9 +405,9 @@ PanelWindow {
         Rectangle {
             anchors.fill: parent
             color: "transparent"
-            border.color: root.config.border
+            border.color: config.border
             border.width: 1
-            radius: root.config.popupRadius
+            radius: config.popupRadius
             z: 100
         }
     }

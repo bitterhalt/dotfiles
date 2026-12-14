@@ -28,7 +28,7 @@ Item {
         revealDuration: 160
         revealToLeft: true
         revealLocked: root.trayMenuOpen
-        spacing: root.config.spacingControl
+        spacing: config.spacingControl
 
         Item {
             id: toggleButton
@@ -40,9 +40,9 @@ Item {
                 id: toggleIcon
 
                 anchors.centerIn: parent
-                color: revealer.hovered || revealer.revealLocked ? root.config.fg : root.config.muted
-                font.family: root.config.iconFontFamily
-                font.pointSize: root.config.iconSize
+                color: revealer.hovered || revealer.revealLocked ? config.fg : config.muted
+                font.family: config.iconFontFamily
+                font.pointSize: config.iconSize
                 text: "󰅀"
                 rotation: revealer.revealActive ? 180 : 0
 

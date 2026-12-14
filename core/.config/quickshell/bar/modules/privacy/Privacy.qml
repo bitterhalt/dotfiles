@@ -17,8 +17,8 @@ Item {
         anchors.centerIn: parent
         width: parent.width
         height: Math.min(26, root.barWindow.height)
-        radius: root.config.popupRadius
-        color: Qt.alpha(root.config.selectionBackground, 0.12)
+        radius: config.popupRadius
+        color: Qt.alpha(config.selectionBackground, 0.12)
     }
 
     Row {
@@ -63,9 +63,9 @@ Item {
             id: glyphLabel
             objectName: indicator.recording ? "recordingPrivacyGlyph" : "microphonePrivacyGlyph"
             anchors.centerIn: parent
-            font.family: root.config.iconFontFamily
-            font.pointSize: root.config.iconSize
-            color: indicator.recording ? root.config.criticalRed : root.config.fg
+            font.family: config.iconFontFamily
+            font.pointSize: config.iconSize
+            color: indicator.recording ? config.criticalRed : config.fg
             text: indicator.glyph
 
             SequentialAnimation on opacity {

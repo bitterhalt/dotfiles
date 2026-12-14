@@ -44,9 +44,9 @@ Item {
         objectName: "bluetoothIcon"
         visible: root.hasBluetooth
         anchors.centerIn: parent
-        color: !root.adapter || !root.adapter.enabled || root.connectedCount === 0 || bluetoothMouse.containsMouse ? root.config.muted : root.config.fg
-        font.family: root.config.iconFontFamily
-        font.pointSize: root.config.iconSize
+        color: !root.adapter || !root.adapter.enabled || root.connectedCount === 0 || bluetoothMouse.containsMouse ? config.muted : config.fg
+        font.family: config.iconFontFamily
+        font.pointSize: config.iconSize
         text: root.adapter && root.adapter.enabled ? "󰂯" : "󰂲"
     }
 

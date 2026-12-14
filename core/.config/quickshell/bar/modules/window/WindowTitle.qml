@@ -41,8 +41,8 @@ Item {
         anchors.leftMargin: root.titleLeft
         anchors.verticalCenter: parent.verticalCenter
         width: parent.width - 10 - root.titleLeft
-        color: root.config.fg
-        font.pointSize: root.config.textSizeNormal
+        color: config.fg
+        font.pointSize: config.textSizeNormal
         elide: Text.ElideRight
         text: {
             const win = root.focusedWindow;

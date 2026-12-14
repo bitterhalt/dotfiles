@@ -52,10 +52,10 @@ ItemRevealer {
     // Primary bar time; the alternative date format is revealed on hover.
     Text {
         renderType: Text.NativeRendering
-        color: root.config.fg
-        font.pointSize: root.config.textSizeNormal
+        color: config.fg
+        font.pointSize: config.textSizeNormal
         font.weight: Font.DemiBold
-        text: Qt.formatDateTime(clock.date, root.config.clockFormat)
+        text: Qt.formatDateTime(clock.date, config.clockFormat)
 
         SystemClock {
             id: clock
@@ -67,26 +67,26 @@ ItemRevealer {
     revealData: [
         Text {
             renderType: Text.NativeRendering
-            color: root.config.fg
-            font.pointSize: root.config.textSizeNormal
+            color: config.fg
+            font.pointSize: config.textSizeNormal
             font.weight: Font.DemiBold
             textFormat: Text.RichText
 
             text: {
-                const formatted = Qt.formatDateTime(clock.date, root.config.clockAlternativeFormat);
+                const formatted = Qt.formatDateTime(clock.date, config.clockAlternativeFormat);
                 const longName = Qt.formatDateTime(clock.date, "dddd");
                 const shortName = Qt.formatDateTime(clock.date, "ddd");
 
                 // Check the long name first, since it usually contains the short one
                 const weekday = formatted.includes(longName) ? longName : shortName;
 
-                return formatted.replace(weekday, "<span style='color:" + root.config.selectionBackground + "'>" + weekday + "</span>");
+                return formatted.replace(weekday, "<span style='color:" + config.selectionBackground + "'>" + weekday + "</span>");
             }
         },
         Text {
             renderType: Text.NativeRendering
-            color: root.config.fg
-            font.pointSize: root.config.textSizeNormal
+            color: config.fg
+            font.pointSize: config.textSizeNormal
             font.weight: Font.DemiBold
             text: root.weatherData.data.available ? root.weatherData.data.temperature + "°C" : "N/A"
             MouseArea {

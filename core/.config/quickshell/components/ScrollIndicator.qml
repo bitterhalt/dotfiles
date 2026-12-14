@@ -23,7 +23,7 @@ Item {
         width: parent.width
         height: root.thumbHeight
         radius: width / 2
-        color: Qt.alpha(root.config.muted, 0.35)
+        color: Qt.alpha(config.muted, 0.35)
         y: root.maxScroll > 0 && root.flickable ? root.travel * Math.min(1, Math.max(0, root.flickable.contentY) / root.maxScroll) : 0
     }
 }

@@ -290,8 +290,8 @@ PanelWindow {
             anchors.top: parent.top
             anchors.left: parent.left
             anchors.right: parent.right
-            anchors.margins: root.config.panelPadding
-            spacing: root.config.spacingControl
+            anchors.margins: config.panelPadding
+            spacing: config.spacingControl
 
             ShellButton {
                 id: sourceButton
@@ -346,19 +346,19 @@ PanelWindow {
             objectName: "translatorBody"
 
             anchors.top: header.bottom
-            anchors.topMargin: root.config.panelPadding
+            anchors.topMargin: config.panelPadding
             anchors.bottom: footer.top
             anchors.left: parent.left
             anchors.right: parent.right
-            anchors.leftMargin: root.config.panelPadding
-            anchors.rightMargin: root.config.panelPadding
-            anchors.bottomMargin: root.config.spacingControl
+            anchors.leftMargin: config.panelPadding
+            anchors.rightMargin: config.panelPadding
+            anchors.bottomMargin: config.spacingControl
 
             // Input text and translated result panes.
             Column {
                 anchors.fill: parent
                 visible: root.picker === ""
-                spacing: root.config.spacingControl
+                spacing: config.spacingControl
 
                 ScrollView {
                     id: sourceScroll
@@ -372,8 +372,8 @@ PanelWindow {
                     background: Rectangle {
                         objectName: "translatorSourceCard"
                         radius: 5
-                        color: Qt.alpha(root.config.selectionBackground, 0.05)
-                        border.color: root.config.border
+                        color: Qt.alpha(config.selectionBackground, 0.05)
+                        border.color: config.border
                         border.width: 1
                     }
 
@@ -383,19 +383,19 @@ PanelWindow {
 
                         renderType: Text.NativeRendering
                         placeholderText: "Type or paste text…"
-                        placeholderTextColor: root.config.muted
-                        color: root.config.fg
-                        selectionColor: root.config.selectionBackground
-                        selectedTextColor: root.config.selectionForeground
-                        font.pointSize: root.config.textSizeNormal
+                        placeholderTextColor: config.muted
+                        color: config.fg
+                        selectionColor: config.selectionBackground
+                        selectedTextColor: config.selectionForeground
+                        font.pointSize: config.textSizeNormal
                         wrapMode: TextEdit.Wrap
                         textFormat: TextEdit.PlainText
                         selectByMouse: true
                         readOnly: root.busy
-                        leftPadding: root.config.panelPadding
-                        rightPadding: root.config.panelPadding
-                        topPadding: root.config.panelPadding
-                        bottomPadding: root.config.panelPadding
+                        leftPadding: config.panelPadding
+                        rightPadding: config.panelPadding
+                        topPadding: config.panelPadding
+                        bottomPadding: config.panelPadding
                         background: null
                         KeyNavigation.priority: KeyNavigation.BeforeItem
                         KeyNavigation.tab: outputArea
@@ -425,8 +425,8 @@ PanelWindow {
                     background: Rectangle {
                         objectName: "translatorOutputCard"
                         radius: 5
-                        color: Qt.alpha(root.config.selectionBackground, 0.05)
-                        border.color: root.config.border
+                        color: Qt.alpha(config.selectionBackground, 0.05)
+                        border.color: config.border
                         border.width: 1
                     }
 
@@ -436,20 +436,20 @@ PanelWindow {
                         renderType: Text.NativeRendering
                         text: root.translation
                         placeholderText: root.busy ? "Translating…" : "Translation"
-                        placeholderTextColor: root.config.muted
-                        color: root.config.fg
-                        selectionColor: root.config.selectionBackground
-                        selectedTextColor: root.config.selectionForeground
-                        font.pointSize: root.config.textSizeNormal
+                        placeholderTextColor: config.muted
+                        color: config.fg
+                        selectionColor: config.selectionBackground
+                        selectedTextColor: config.selectionForeground
+                        font.pointSize: config.textSizeNormal
                         wrapMode: TextEdit.Wrap
                         textFormat: TextEdit.PlainText
                         selectByMouse: true
                         readOnly: true
                         activeFocusOnTab: true
-                        leftPadding: root.config.panelPadding
-                        rightPadding: root.config.panelPadding
-                        topPadding: root.config.panelPadding
-                        bottomPadding: root.config.panelPadding
+                        leftPadding: config.panelPadding
+                        rightPadding: config.panelPadding
+                        topPadding: config.panelPadding
+                        bottomPadding: config.panelPadding
                         background: null
                         KeyNavigation.priority: KeyNavigation.BeforeItem
                         KeyNavigation.tab: translateButton.enabled ? translateButton : copyButton
@@ -461,7 +461,7 @@ PanelWindow {
             Column {
                 anchors.fill: parent
                 visible: root.picker !== ""
-                spacing: root.config.spacingControl
+                spacing: config.spacingControl
 
                 TextField {
                     id: languageSearch
@@ -471,11 +471,11 @@ PanelWindow {
                     width: parent.width
                     height: 34
                     placeholderText: "Search languages…"
-                    color: root.config.fg
-                    placeholderTextColor: root.config.muted
-                    selectionColor: root.config.selectionBackground
-                    selectedTextColor: root.config.selectionForeground
-                    font.pointSize: root.config.textSizeNormal
+                    color: config.fg
+                    placeholderTextColor: config.muted
+                    selectionColor: config.selectionBackground
+                    selectedTextColor: config.selectionForeground
+                    font.pointSize: config.textSizeNormal
                     onTextChanged: root.pickerIndex = 0
                     Keys.onPressed: event => {
                         switch (event.key) {
@@ -498,10 +498,10 @@ PanelWindow {
                     }
 
                     background: Rectangle {
-                        color: root.config.bg
+                        color: config.bg
                         radius: 4
                         border.width: 1
-                        border.color: root.config.selectionBackground
+                        border.color: config.selectionBackground
                     }
                 }
 
@@ -521,16 +521,16 @@ PanelWindow {
                         width: ListView.view.width
                         height: 32
                         radius: 4
-                        color: index === root.pickerIndex ? root.config.selectionBackground : "transparent"
+                        color: index === root.pickerIndex ? config.selectionBackground : "transparent"
 
                         Text {
                             renderType: Text.NativeRendering
                             anchors.fill: parent
-                            anchors.leftMargin: root.config.spacingControl
-                            anchors.rightMargin: root.config.spacingControl
+                            anchors.leftMargin: config.spacingControl
+                            anchors.rightMargin: config.spacingControl
                             verticalAlignment: Text.AlignVCenter
-                            font.pointSize: root.config.textSizeMedium
-                            color: index === root.pickerIndex ? root.config.selectionForeground : root.config.fg
+                            font.pointSize: config.textSizeMedium
+                            color: index === root.pickerIndex ? config.selectionForeground : config.fg
                             text: modelData.label
                         }
 
@@ -557,24 +557,24 @@ PanelWindow {
             anchors.leftMargin: 1
             anchors.rightMargin: 1
             anchors.bottomMargin: 1
-            height: Math.max(footerActions.implicitHeight, footerStatus.implicitHeight) + root.config.panelPadding * 2
+            height: Math.max(footerActions.implicitHeight, footerStatus.implicitHeight) + config.panelPadding * 2
 
             PanelSeparator {
                 objectName: "translatorFooterSeparator"
                 config: root.config
-                horizontalInset: root.config.panelPadding
+                horizontalInset: config.panelPadding
             }
 
             Text {
                 id: footerStatus
                 renderType: Text.NativeRendering
                 anchors.left: parent.left
-                anchors.leftMargin: root.config.panelPadding
+                anchors.leftMargin: config.panelPadding
                 anchors.right: footerActions.left
-                anchors.rightMargin: root.config.spacingControl
+                anchors.rightMargin: config.spacingControl
                 anchors.verticalCenter: parent.verticalCenter
-                color: root.errorText ? root.config.urgent : root.config.muted
-                font.pointSize: root.config.textSizeSmall
+                color: root.errorText ? config.urgent : config.muted
+                font.pointSize: config.textSizeSmall
                 elide: Text.ElideRight
                 text: root.errorText || root.noticeText || (root.picker !== "" ? "Tab Select · Enter Apply" : root.detectedLanguage !== "" && root.sourceLanguage === "" ? "Detected: " + Languages.label(root.detectedLanguage) : "DeepL · Ctrl+Enter Translate")
             }
@@ -583,9 +583,9 @@ PanelWindow {
                 id: footerActions
 
                 anchors.right: parent.right
-                anchors.rightMargin: root.config.panelPadding
+                anchors.rightMargin: config.panelPadding
                 anchors.verticalCenter: parent.verticalCenter
-                spacing: root.config.spacingControl
+                spacing: config.spacingControl
 
                 ShellButton {
                     id: translateButton

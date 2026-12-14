@@ -10,16 +10,16 @@ Item {
     Rectangle {
         anchors.fill: parent
         radius: 5
-        color: root.selected ? root.config.selectionBackground : "transparent"
+        color: root.selected ? config.selectionBackground : "transparent"
     }
 
     Text {
         anchors.left: parent.left
         anchors.leftMargin: 10
         anchors.verticalCenter: parent.verticalCenter
-        color: root.selected ? root.config.selectionForeground : root.config.selectionBackground
-        font.family: root.config.iconFontFamily
-        font.pointSize: root.config.iconSize
+        color: root.selected ? config.selectionForeground : config.selectionBackground
+        font.family: config.iconFontFamily
+        font.pointSize: config.iconSize
         text: root.entry.isImage ? "󰋩" : "󰉢"
     }
 
@@ -31,8 +31,8 @@ Item {
         anchors.right: parent.right
         anchors.rightMargin: 8
         anchors.verticalCenter: parent.verticalCenter
-        color: root.selected ? root.config.selectionForeground : root.config.fg
-        font.pointSize: root.config.textSizeMedium
+        color: root.selected ? config.selectionForeground : config.fg
+        font.pointSize: config.textSizeMedium
         text: root.entry.isImage ? "Image" : "Text"
     }
 }

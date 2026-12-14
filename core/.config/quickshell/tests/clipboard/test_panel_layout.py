@@ -111,7 +111,7 @@ Item {
             const surface = findChild(window.contentItem, "clipboardSurface");
             const input = findChild(surface, "clipboardSearchInput");
             verify(input !== null);
-            compare(input.surfaceColor, Qt.tint(fixtureConfig.bg, Qt.alpha(fixtureConfig.selectionBackground, 0.10)));
+            compare(input.surfaceColor, Qt.alpha(fixtureConfig.selectionBackground, 0.10));
             compare(input.background.color, input.surfaceColor);
             compare(input.background.border.color, fixtureConfig.border);
             input.forceActiveFocus();

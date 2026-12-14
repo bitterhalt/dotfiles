@@ -16,7 +16,7 @@ Item {
     Rectangle {
         anchors.fill: parent
         radius: 4
-        color: root.selected ? root.config.muted : "transparent"
+        color: root.selected ? config.muted : "transparent"
     }
 
     // Small pin at the right edge of pinned app rows.
@@ -25,13 +25,13 @@ Item {
 
         objectName: "launcherPinMark"
         anchors.right: parent.right
-        anchors.rightMargin: root.config.panelPadding
+        anchors.rightMargin: config.panelPadding
         anchors.verticalCenter: parent.verticalCenter
         visible: root.entry.type === "application" && root.entry.pinned === true
         renderType: Text.NativeRendering
-        color: root.selected ? root.config.selectionForeground : root.config.muted
-        font.family: root.config.iconFontFamily
-        font.pointSize: root.config.iconSize * 0.7
+        color: root.selected ? config.selectionForeground : config.muted
+        font.family: config.iconFontFamily
+        font.pointSize: config.iconSize * 0.7
         text: "󰐃"
     }
 
@@ -41,19 +41,19 @@ Item {
 
         objectName: "launcherShortcutNumber"
         anchors.right: parent.right
-        anchors.rightMargin: root.config.panelPadding + (pinMark.visible ? pinMark.implicitWidth + root.config.spacingControl : 0)
+        anchors.rightMargin: config.panelPadding + (pinMark.visible ? pinMark.implicitWidth + config.spacingControl : 0)
         anchors.verticalCenter: parent.verticalCenter
         visible: root.numberShortcut > 0
-        color: root.selected ? root.config.selectionForeground : root.config.muted
-        font.family: root.config.textFontFamily
-        font.pointSize: root.config.textSizeSmall
+        color: root.selected ? config.selectionForeground : config.muted
+        font.family: config.textFontFamily
+        font.pointSize: config.textSizeSmall
         renderType: Text.NativeRendering
         text: root.numberShortcut
     }
 
     IconImage {
         anchors.left: parent.left
-        anchors.leftMargin: root.config.panelPadding
+        anchors.leftMargin: config.panelPadding
         anchors.verticalCenter: parent.verticalCenter
         implicitSize: 22
         visible: source.toString() !== ""
@@ -62,22 +62,22 @@ Item {
 
     Text {
         anchors.left: parent.left
-        anchors.leftMargin: root.config.panelPadding
+        anchors.leftMargin: config.panelPadding
         anchors.verticalCenter: parent.verticalCenter
         visible: root.entry.type === "calculator" || root.entry.type === "file" || root.entry.type === "emoji"
         renderType: Text.NativeRendering
-        color: root.selected ? root.config.selectionForeground : root.config.selectionBackground
-        font.family: root.entry.type === "emoji" ? root.config.textFontFamily : root.config.iconFontFamily
-        font.pointSize: root.entry.type === "emoji" ? root.config.iconSize * 1.5 : root.config.iconSize
+        color: root.selected ? config.selectionForeground : config.selectionBackground
+        font.family: root.entry.type === "emoji" ? config.textFontFamily : config.iconFontFamily
+        font.pointSize: root.entry.type === "emoji" ? config.iconSize * 1.5 : config.iconSize
         text: root.entry.type === "emoji" ? root.entry.emoji : root.entry.type === "file" ? "󰈔" : "󰃬"
     }
 
     Column {
         anchors.left: parent.left
-        anchors.leftMargin: root.entry.type === "dmenu" ? root.config.panelPadding : root.config.panelPadding + 26 + root.config.spacingControl
+        anchors.leftMargin: root.entry.type === "dmenu" ? config.panelPadding : config.panelPadding + 26 + config.spacingControl
         anchors.right: parent.right
         // Long names elide before reaching the shortcut hint and pin.
-        anchors.rightMargin: root.config.panelPadding + (numberTip.visible ? numberTip.implicitWidth + root.config.spacingControl : 0) + (pinMark.visible ? pinMark.implicitWidth + root.config.spacingControl : 0)
+        anchors.rightMargin: config.panelPadding + (numberTip.visible ? numberTip.implicitWidth + config.spacingControl : 0) + (pinMark.visible ? pinMark.implicitWidth + config.spacingControl : 0)
         anchors.verticalCenter: parent.verticalCenter
         spacing: 0 // Keep the single title line compact, like device rows.
 
@@ -85,12 +85,12 @@ Item {
             objectName: "launcherResultTitle"
             renderType: Text.NativeRendering
             width: parent.width
-            color: root.selected ? root.config.selectionForeground : root.config.fg
-            font.pointSize: root.config.textSizeMedium
-            font.family: root.config.textFontFamily
+            color: root.selected ? config.selectionForeground : config.fg
+            font.pointSize: config.textSizeMedium
+            font.family: config.textFontFamily
             elide: Text.ElideRight
             textFormat: root.entry.type === "dmenu" ? Text.RichText : Text.AutoText
-            text: root.entry.type === "dmenu" ? Dmenu.richTextWithSymbols(root.entry.text, root.config.iconFontFamily) : root.entry.text
+            text: root.entry.type === "dmenu" ? Dmenu.richTextWithSymbols(root.entry.text, config.iconFontFamily) : root.entry.text
         }
     }
 }

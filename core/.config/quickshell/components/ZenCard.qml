@@ -46,8 +46,8 @@ PanelWindow {
 
     Rectangle {
         anchors.fill: parent
-        color: Qt.alpha(root.config.bg, root.config.bg.a * root.config.osdOpacity)
-        radius: root.config.popupRadius
+        color: Qt.alpha(config.bg, config.bg.a * config.osdOpacity)
+        radius: config.popupRadius
     }
 
     // Large date and time shown while the bar is hidden.
@@ -65,10 +65,10 @@ PanelWindow {
             width: labels.width
             renderType: Text.NativeRendering
             textFormat: Text.PlainText
-            text: Qt.formatDateTime(clock.date, root.config.clockFormat)
-            color: root.config.fg
-            font.family: root.config.textFontFamily
-            font.pointSize: root.config.fontSize * 2.8
+            text: Qt.formatDateTime(clock.date, config.clockFormat)
+            color: config.fg
+            font.family: config.textFontFamily
+            font.pointSize: config.fontSize * 2.8
             font.weight: Font.DemiBold
             horizontalAlignment: Text.AlignHCenter
             opacity: 0.8
@@ -80,10 +80,10 @@ PanelWindow {
             width: labels.width
             renderType: Text.NativeRendering
             textFormat: Text.PlainText
-            text: Qt.formatDateTime(clock.date, root.config.clockAlternativeFormat)
-            color: root.config.fg
-            font.family: root.config.textFontFamily
-            font.pointSize: root.config.fontSize
+            text: Qt.formatDateTime(clock.date, config.clockAlternativeFormat)
+            color: config.fg
+            font.family: config.textFontFamily
+            font.pointSize: config.fontSize
             font.weight: Font.DemiBold
             horizontalAlignment: Text.AlignHCenter
             opacity: 0.8

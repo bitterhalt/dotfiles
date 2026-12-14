@@ -17,7 +17,7 @@ PopoutPanel {
     readonly property int rowSpacing: 2
     readonly property int chromeHeight: 12 + status.height + root.spacing + footer.height
     readonly property real desiredBodyHeight: popupState.helpOpen ? helpRows.implicitHeight : popupState.contextOpen ? optionRows.implicitHeight : Math.max(rowHeight, popupState.rows.length * (rowHeight + rowSpacing) - rowSpacing)
-    readonly property real maximumBodyHeight: Math.max(rowHeight, Math.min(316, root.audioItem.barWindow.screen ? root.audioItem.barWindow.screen.height - root.config.popupGap - root.padding * 2 - chromeHeight - 24 : 316))
+    readonly property real maximumBodyHeight: Math.max(rowHeight, Math.min(316, root.audioItem.barWindow.screen ? root.audioItem.barWindow.screen.height - config.popupGap - root.padding * 2 - chromeHeight - 24 : 316))
 
     AudioPopupState {
         id: popupState
@@ -142,8 +142,8 @@ PopoutPanel {
                     anchors.centerIn: parent
                     visible: popupState.rows.length === 0
                     text: popupState.tabIndex === 3 ? (popupState.profiles && popupState.profiles.loading ? "Loading audio cards…" : "No audio cards") : popupState.tabIndex === 2 ? "No playback streams" : popupState.tabIndex === 1 ? "No input devices" : "No output devices"
-                    color: root.config.muted
-                    font.pointSize: root.config.textSizeMedium
+                    color: config.muted
+                    font.pointSize: config.textSizeMedium
                 }
             }
 
@@ -234,9 +234,9 @@ PopoutPanel {
             anchors.bottom: footer.top
             anchors.bottomMargin: root.spacing
             height: 18
-            text: popupState.helpOpen ? "Volume range: 0–" + Math.round((popupState.tabIndex === 0 ? root.config.maxVolume : Math.min(1, root.config.maxVolume)) * 100) + "% · keyboard step: 5% · ? Close help" : popupState.tabIndex === 3 ? (popupState.profiles && (popupState.profiles.errorText || (popupState.profiles.changing ? "Applying profile…" : "") || (popupState.profiles.loading ? "Loading cards…" : ""))) || (popupState.profileCard ? popupState.profileCard.name + " · Enter Apply · Esc Back" : "Enter Profiles · ? Help") : popupState.contextOpen ? "Options · " + (popupState.selectedRow ? popupState.selectedRow.name : "") + " · Esc Back · ? Help" : "? Help"
-            color: popupState.tabIndex === 3 && popupState.profiles && popupState.profiles.errorText ? root.config.urgent : root.config.muted
-            font.pointSize: root.config.textSizeSmall
+            text: popupState.helpOpen ? "Volume range: 0–" + Math.round((popupState.tabIndex === 0 ? config.maxVolume : Math.min(1, config.maxVolume)) * 100) + "% · keyboard step: 5% · ? Close help" : popupState.tabIndex === 3 ? (popupState.profiles && (popupState.profiles.errorText || (popupState.profiles.changing ? "Applying profile…" : "") || (popupState.profiles.loading ? "Loading cards…" : ""))) || (popupState.profileCard ? popupState.profileCard.name + " · Enter Apply · Esc Back" : "Enter Profiles · ? Help") : popupState.contextOpen ? "Options · " + (popupState.selectedRow ? popupState.selectedRow.name : "") + " · Esc Back · ? Help" : "? Help"
+            color: popupState.tabIndex === 3 && popupState.profiles && popupState.profiles.errorText ? config.urgent : config.muted
+            font.pointSize: config.textSizeSmall
             elide: Text.ElideRight
             verticalAlignment: Text.AlignVCenter
 
@@ -282,15 +282,15 @@ PopoutPanel {
                             anchors.fill: parent
                             anchors.margins: 2
                             radius: 4
-                            color: tab.highlighted ? root.config.selectionBackground : "transparent"
+                            color: tab.highlighted ? config.selectionBackground : "transparent"
                         }
                         Text {
                             renderType: Text.NativeRendering
                             anchors.centerIn: parent
                             objectName: "audioTabLabel-" + tab.modelData
                             text: tab.modelData
-                            color: tab.highlighted ? root.config.selectionForeground : root.config.muted
-                            font.pointSize: root.config.textSizeMedium
+                            color: tab.highlighted ? config.selectionForeground : config.muted
+                            font.pointSize: config.textSizeMedium
                         }
                         MouseArea {
                             id: tabMouse

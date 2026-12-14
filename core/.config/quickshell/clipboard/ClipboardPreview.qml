@@ -20,7 +20,7 @@ Rectangle {
 
     Image {
         anchors.fill: parent
-        anchors.margins: root.config.previewPadding
+        anchors.margins: config.previewPadding
         visible: root.ready && root.entry && root.entry.isImage
         source: root.ready ? "file://" + root.imagePath : ""
         fillMode: Image.PreserveAspectFit
@@ -34,11 +34,11 @@ Rectangle {
         objectName: "clipboardPreviewText"
         renderType: Text.NativeRendering
         anchors.fill: parent
-        anchors.margins: root.config.previewPadding
+        anchors.margins: config.previewPadding
         visible: root.entry && !root.entry.isImage
-        color: root.config.fg
+        color: config.fg
         font.family: "monospace"
-        font.pointSize: root.config.textSizeMedium
+        font.pointSize: config.textSizeMedium
         wrapMode: Text.WrapAnywhere
         text: root.previewText
         clip: true
@@ -49,8 +49,8 @@ Rectangle {
         renderType: Text.NativeRendering
         anchors.centerIn: parent
         visible: !root.entry
-        color: root.config.muted
-        font.pointSize: root.config.textSizeMedium
+        color: config.muted
+        font.pointSize: config.textSizeMedium
         text: root.historyEmpty ? "Clipboard history is empty" : "Select an item to preview"
     }
 }

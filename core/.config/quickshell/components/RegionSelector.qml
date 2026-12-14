@@ -56,7 +56,7 @@ PanelWindow {
         visible: root.selecting
         color: "transparent"
         border.width: 2
-        border.color: root.config.selectionBackground
+        border.color: config.selectionBackground
         radius: 2
     }
 

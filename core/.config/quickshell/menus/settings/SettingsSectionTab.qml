@@ -38,11 +38,11 @@ Rectangle {
 
         renderType: Text.NativeRendering
         anchors.left: parent.left
-        anchors.leftMargin: root.config.spacingControl
+        anchors.leftMargin: config.spacingControl
         anchors.verticalCenter: parent.verticalCenter
-        color: root.highlighted ? root.config.selectionForeground : root.config.fg
-        font.family: root.config.textFontFamily
-        font.pointSize: root.config.textSizeMedium
+        color: root.highlighted ? config.selectionForeground : config.fg
+        font.family: config.textFontFamily
+        font.pointSize: config.textSizeMedium
         font.weight: Font.DemiBold
         text: root.text
     }
@@ -51,24 +51,24 @@ Rectangle {
         objectName: "settingsSectionNumber"
         renderType: Text.NativeRendering
         anchors.right: parent.right
-        anchors.rightMargin: root.config.spacingControl
+        anchors.rightMargin: config.spacingControl
         anchors.verticalCenter: parent.verticalCenter
         visible: !root.expanded && root.number > 0
-        color: root.highlighted ? root.config.selectionForeground : root.config.muted
-        font.family: root.config.textFontFamily
-        font.pointSize: root.config.textSizeSmall
+        color: root.highlighted ? config.selectionForeground : config.muted
+        font.family: config.textFontFamily
+        font.pointSize: config.textSizeSmall
         text: root.number
     }
 
     Text {
         renderType: Text.NativeRendering
         anchors.right: parent.right
-        anchors.rightMargin: root.config.spacingControl
+        anchors.rightMargin: config.spacingControl
         anchors.verticalCenter: parent.verticalCenter
         visible: root.expanded || root.number === 0
-        color: root.highlighted ? root.config.selectionForeground : root.config.muted
-        font.family: root.config.iconFontFamily
-        font.pointSize: root.config.textSizeMedium
+        color: root.highlighted ? config.selectionForeground : config.muted
+        font.family: config.iconFontFamily
+        font.pointSize: config.textSizeMedium
         text: root.expanded ? "󰅃" : "󰅀"
     }
 

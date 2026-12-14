@@ -174,7 +174,7 @@ Item {
         implicitHeight: menuCard.implicitHeight
         anchors.top: true
         anchors.left: true
-        margins.top: root.config.popupGap
+        margins.top: config.popupGap
         margins.left: screen ? Math.max(0, Math.round((screen.width - menuCard.implicitWidth) / 2)) : 0
         color: "transparent"
         exclusiveZone: 0
@@ -189,7 +189,7 @@ Item {
             duration: 150
             surfaceHeight: menuWindow.height
             shown: root.opened
-            animationsEnabled: root.config.popupAnimations
+            animationsEnabled: config.popupAnimations
             animationType: "fade"
             onClosed: root.menuScreen = null
         }
@@ -255,8 +255,8 @@ Item {
             z: 1
             config: root.config
             contentWidth: 260
-            padding: root.config.panelPadding
-            spacing: root.config.spacingTight
+            padding: config.panelPadding
+            spacing: config.spacingTight
             anchors.top: parent.top
             anchors.horizontalCenter: parent.horizontalCenter
 
@@ -264,8 +264,8 @@ Item {
                 renderType: Text.NativeRendering
                 width: parent.width
                 visible: root.confirmItem !== null
-                color: root.config.urgent
-                font.pointSize: root.config.textSizeNormal
+                color: config.urgent
+                font.pointSize: config.textSizeNormal
                 font.weight: Font.Medium
                 wrapMode: Text.WordWrap
                 text: root.confirmItem ? root.confirmItem.label + "?" : ""

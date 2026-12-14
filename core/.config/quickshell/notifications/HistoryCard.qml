@@ -29,9 +29,8 @@ Rectangle {
     implicitHeight: Math.ceil(Math.max(collapsedHeight, content.implicitHeight + 20))
     radius: config.popupRadius
     clip: true
-    border.width: 1
-    border.color: root.config.border
-    color: Qt.alpha(root.config.selectionBackground, 0.05)
+    color: Qt.alpha(config.selectionBackground, 0.10)
+    border.width: 0
 
     SelectionIndicator {
         objectName: "historySelectionIndicator"
@@ -83,9 +82,9 @@ Rectangle {
             anchors.centerIn: parent
             visible: !thumbnail.visible
             text: root.critical ? "󰀧" : "󰂚"
-            color: root.critical ? root.criticalTextColor : root.highlighted ? root.config.fg : root.config.muted
-            font.family: root.config.iconFontFamily
-            font.pointSize: root.config.iconSize
+            color: root.critical ? root.criticalTextColor : root.highlighted ? config.fg : config.muted
+            font.family: config.iconFontFamily
+            font.pointSize: config.iconSize
         }
     }
 
@@ -95,7 +94,7 @@ Rectangle {
         x: 16
         y: 10
         width: Math.max(0, imageBox.x - x - 12)
-        spacing: root.config.spacingTight
+        spacing: config.spacingTight
 
         // Summary and timestamp share the first line, followed by the message body.
         Item {
@@ -119,8 +118,8 @@ Rectangle {
                 renderType: Text.NativeRendering
                 textFormat: Text.PlainText
                 text: root.notification ? HistoryModel.singleLine(root.notification.summary) || "Notification" : ""
-                color: root.critical ? root.criticalTextColor : root.config.fg
-                font.pointSize: root.config.textSizeNormal
+                color: root.critical ? root.criticalTextColor : config.fg
+                font.pointSize: config.textSizeNormal
                 font.weight: Font.Medium
                 wrapMode: Text.NoWrap
                 maximumLineCount: 1
@@ -134,8 +133,8 @@ Rectangle {
                 anchors.verticalCenter: parent.verticalCenter
                 renderType: Text.NativeRendering
                 text: root.timeLabel
-                color: root.highlighted ? root.config.fg : root.config.muted
-                font.pointSize: root.config.textSizeSmall
+                color: root.highlighted ? config.fg : config.muted
+                font.pointSize: config.textSizeSmall
             }
 
             Text {
@@ -145,9 +144,9 @@ Rectangle {
                 anchors.leftMargin: 6
                 anchors.verticalCenter: parent.verticalCenter
                 visible: root.expandableBody
-                color: root.highlighted ? root.config.selectionBackground : root.config.muted
-                font.family: root.config.iconFontFamily
-                font.pointSize: root.config.iconSize * 0.95
+                color: root.highlighted ? config.selectionBackground : config.muted
+                font.family: config.iconFontFamily
+                font.pointSize: config.iconSize * 0.95
                 text: root.expanded ? "󰅃" : "󰅀"
             }
         }
@@ -160,8 +159,8 @@ Rectangle {
             renderType: Text.NativeRendering
             textFormat: Text.PlainText
             text: root.notification ? root.notification.body || "" : ""
-            color: root.highlighted ? root.config.fg : root.config.muted
-            font.pointSize: root.config.textSizeMedium
+            color: root.highlighted ? config.fg : config.muted
+            font.pointSize: config.textSizeMedium
             wrapMode: Text.Wrap
             maximumLineCount: root.expanded ? root.expandedBodyLineLimit : 1
             elide: root.expanded ? Text.ElideNone : Text.ElideRight
@@ -169,7 +168,7 @@ Rectangle {
 
         Item {
             width: parent.width
-            height: Math.max(1, root.config.textSizeMedium * 1.35)
+            height: Math.max(1, config.textSizeMedium * 1.35)
             visible: !root.expanded && bodyText.text.length === 0
         }
 
@@ -188,7 +187,7 @@ Rectangle {
                     width: Math.min(actions.width, caption.implicitWidth + 16)
                     height: 26
                     radius: 4
-                    color: actionMouse.containsMouse ? root.config.selectionBackground : Qt.alpha(root.config.selectionBackground, 0.12)
+                    color: actionMouse.containsMouse ? config.selectionBackground : Qt.alpha(config.selectionBackground, 0.12)
                     Text {
                         id: caption
                         anchors.centerIn: parent
@@ -196,8 +195,8 @@ Rectangle {
                         renderType: Text.NativeRendering
                         textFormat: Text.PlainText
                         text: (actionButton.modelData.key ? "[" + actionButton.modelData.key + "] " : "") + actionButton.modelData.label
-                        color: actionMouse.containsMouse ? root.config.selectionForeground : root.config.fg
-                        font.pointSize: root.config.textSizeMedium
+                        color: actionMouse.containsMouse ? config.selectionForeground : config.fg
+                        font.pointSize: config.textSizeMedium
                         elide: Text.ElideRight
                     }
                     MouseArea {

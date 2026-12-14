@@ -391,8 +391,8 @@ Column {
             width: parent.width
             visible: !root.network.wifiDevice
             horizontalAlignment: Text.AlignHCenter
-            color: root.config.muted
-            font.pointSize: root.config.textSizeMedium
+            color: config.muted
+            font.pointSize: config.textSizeMedium
             text: "No Wi-Fi device found"
             topPadding: 10
             bottomPadding: 10
@@ -403,8 +403,8 @@ Column {
             width: parent.width
             visible: root.network.wifiDevice && !Networking.wifiEnabled
             horizontalAlignment: Text.AlignHCenter
-            color: root.config.muted
-            font.pointSize: root.config.textSizeMedium
+            color: config.muted
+            font.pointSize: config.textSizeMedium
             text: "Wi-Fi is turned off"
             topPadding: 10
             bottomPadding: 10
@@ -415,8 +415,8 @@ Column {
             width: parent.width
             visible: root.showNearby && root.network.wifiDevice && root.network.networkRows.length === 0
             horizontalAlignment: Text.AlignHCenter
-            color: root.config.muted
-            font.pointSize: root.config.textSizeMedium
+            color: config.muted
+            font.pointSize: config.textSizeMedium
             text: root.network.wifiDevice && root.network.wifiDevice.scannerEnabled ? "Scanning…" : "No networks found"
             topPadding: 10
             bottomPadding: 10
@@ -427,8 +427,8 @@ Column {
             width: parent.width
             visible: !root.showNearby && root.network.connectionKind === "disconnected" && scanState.canScan
             horizontalAlignment: Text.AlignHCenter
-            color: root.config.muted
-            font.pointSize: root.config.textSizeMedium
+            color: config.muted
+            font.pointSize: config.textSizeMedium
             text: "Not connected"
             topPadding: 10
             bottomPadding: 10
@@ -460,8 +460,8 @@ Column {
         width: parent.width
         visible: root.actionMode && root.confirmForget && !root.helpOpen
         renderType: Text.NativeRendering
-        color: root.config.urgent
-        font.pointSize: root.config.textSizeSmall
+        color: config.urgent
+        font.pointSize: config.textSizeSmall
         wrapMode: Text.WordWrap
         text: "Forget saved network? Enter Confirm · Esc Cancel"
     }
@@ -514,8 +514,8 @@ Column {
             anchors.verticalCenter: scanButton.verticalCenter
             visible: !root.helpHintVisible
             renderType: Text.NativeRendering
-            color: root.config.muted
-            font.pointSize: root.config.textSizeSmall
+            color: config.muted
+            font.pointSize: config.textSizeSmall
             text: root.footerStatusText()
         }
 
@@ -540,7 +540,7 @@ Column {
             anchors.top: parent.top
             anchors.topMargin: root.spacing
             compact: true
-            iconSize: root.config.iconSize * 0.78
+            iconSize: config.iconSize * 0.78
             quiet: true
             enabled: scanState.canScan
             text: scanState.requested ? "Stop" : "Scan"

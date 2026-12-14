@@ -141,8 +141,8 @@ FocusScope {
         visible: history.rows.length === 0
         renderType: Text.NativeRendering
         text: "No notifications"
-        color: root.config.muted
-        font.pointSize: root.config.textSizeMedium
+        color: config.muted
+        font.pointSize: config.textSizeMedium
     }
 
     // Clear action and the DND toggle.
@@ -183,8 +183,8 @@ FocusScope {
                 visible: root.notificationService.dnd
                 renderType: Text.NativeRendering
                 text: "DND"
-                color: root.notificationService.dnd ? root.config.selectionBackground : root.config.muted
-                font.pointSize: root.config.textSizeSmall
+                color: root.notificationService.dnd ? config.selectionBackground : config.muted
+                font.pointSize: config.textSizeSmall
             }
 
             ToggleSwitch {

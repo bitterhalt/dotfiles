@@ -19,14 +19,14 @@ Item {
 
         renderType: Text.NativeRendering
         anchors.left: parent.left
-        anchors.leftMargin: root.config.panelPadding
+        anchors.leftMargin: config.panelPadding
         anchors.right: parent.right
-        anchors.rightMargin: root.config.panelPadding
+        anchors.rightMargin: config.panelPadding
         anchors.top: parent.top
-        anchors.topMargin: root.config.spacingControl
+        anchors.topMargin: config.spacingControl
         elide: Text.ElideRight
-        color: root.statusIsError ? root.config.urgent : root.config.muted
-        font.pointSize: root.config.textSizeSmall
+        color: root.statusIsError ? config.urgent : config.muted
+        font.pointSize: config.textSizeSmall
         text: root.statusText
     }
 }

@@ -31,7 +31,7 @@ Item {
                 objectName: "volumeSegment-" + index
                 width: Math.max(0, (root.width - root.spacing * (root.segmentCount - 1)) / root.segmentCount)
                 height: root.height
-                color: index < root.activeSegments ? (root.muted ? root.config.muted : root.config.selectionBackground) : root.config.border
+                color: index < root.activeSegments ? (root.muted ? config.muted : config.selectionBackground) : config.border
             }
         }
     }

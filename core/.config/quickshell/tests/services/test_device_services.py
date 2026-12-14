@@ -88,9 +88,9 @@ Item {
                 networks: {values: [weak, strong]}};
             Networking.devices = {values: [unused, wifi]};
             const service = createTemporaryObject(network, host);
-            compare(service.wifiDevice, wifi);
-            compare(service.connectedWifi, strong);
-            compare(service.networkForSsid("home"), strong);
+            verify(service.wifiDevice === wifi);
+            verify(service.connectedWifi === strong);
+            verify(service.networkForSsid("home") === strong);
             compare(service.networkRows.length, 1);
             compare(service.connectionKind, "wifi");
             compare(service.icon, "󰤨");
@@ -101,7 +101,7 @@ Item {
             compare(service.wiredConnected, true);
             compare(service.wiredLinkSpeedLabel, "1 Gbps");
             compare(service.connectionKind, "ethernet");
-            compare(service.icon, "󰈀");
+            compare(service.icon, "󱘖");
             verify(service.wifiBrowsingAvailable);
             const unlinked = {type: DeviceType.Wired, connected: false, hasLink: false, linkSpeed: 0};
             Networking.devices = {values: [unused, wifi, unlinked]};

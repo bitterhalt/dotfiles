@@ -100,7 +100,7 @@ Item {
         id: motion
         duration: 150
         shown: root.opened
-        animationsEnabled: root.config.popupAnimations
+        animationsEnabled: config.popupAnimations
         animationType: "fade"
         onClosed: {
             // Dispose the view after the exit fade. Deferred so the loader is

@@ -521,17 +521,15 @@ Item {
             verify(icon !== null);
             compare(icon.color, card.criticalTextColor);
             verify(!findChild(card, "historyAppIcon").visible);
-            compare(card.border.color, config.border);
-            compare(card.color, Qt.alpha(config.selectionBackground, 0.05));
+            compare(card.color, Qt.alpha(config.selectionBackground, 0.10));
             compare(findText(card, note.summary).color, card.criticalTextColor);
             compare(findText(card, "12:34").color, config.muted);
             compare(findText(card, note.body).color, config.muted);
             card.selected = true;
             card.expanded = true;
             waitForPolish(host.Window.window);
-            compare(card.border.color, config.border);
             compare(findText(card, "[o] Open").color, config.fg);
-            compare(card.color, Qt.alpha(config.selectionBackground, 0.05));
+            compare(card.color, Qt.alpha(config.selectionBackground, 0.10));
             compare(findChild(card, "historyAction-o").color, Qt.alpha(config.selectionBackground, 0.12));
         }
 
@@ -542,26 +540,22 @@ Item {
                 config: config,
                 notification: note
             });
-            compare(card.color, Qt.alpha(config.selectionBackground, 0.05));
-            compare(card.border.width, 1);
-            compare(card.border.color, config.border);
+            compare(card.color, Qt.alpha(config.selectionBackground, 0.10));
+            compare(card.border.width, 0);
             compare(card.opacity, 1);
             const hover = findChild(card, "historyHoverHandler");
             verify(hover !== null);
             mouseMove(card, card.width / 2, card.height / 2);
             tryVerify(() => hover.hovered);
-            compare(card.color, Qt.alpha(config.selectionBackground, 0.05));
+            compare(card.color, Qt.alpha(config.selectionBackground, 0.10));
             compare(card.opacity, 1);
-            compare(card.border.color, config.border);
             mouseMove(host, host.width - 1, host.height - 1);
             tryVerify(() => !hover.hovered);
             compare(card.opacity, 1);
-            compare(card.border.color, config.border);
             // Assert selected treatment directly; hover itself is driven by
             // HoverHandler in the actual UI.
             card.selected = true;
-            compare(card.color, Qt.alpha(config.selectionBackground, 0.05));
-            compare(card.border.color, config.border);
+            compare(card.color, Qt.alpha(config.selectionBackground, 0.10));
             const indicator = findChild(card, "historySelectionIndicator");
             verify(indicator !== null);
             verify(indicator.visible);

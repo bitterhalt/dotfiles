@@ -81,7 +81,7 @@ Item {
     }
 
     Connections {
-        target: root.config
+        target: config
         function onBluetoothBatteryWarningPercentChanged() {
             Qt.callLater(root.checkBatteries);
         }

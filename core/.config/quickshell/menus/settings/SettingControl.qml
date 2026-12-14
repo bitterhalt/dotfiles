@@ -45,7 +45,7 @@ SettingRow {
     TextMetrics {
         id: contentMetrics
 
-        font.pointSize: root.config.textSizeMedium
+        font.pointSize: config.textSizeMedium
         text: root.formatText(root.kind, root.value)
     }
 
@@ -103,7 +103,7 @@ SettingRow {
         visible: root.kind === "choice"
         anchors.right: parent.right
         anchors.verticalCenter: parent.verticalCenter
-        spacing: root.config.spacingControl
+        spacing: config.spacingControl
 
         Repeater {
             model: root.modelData.options || []
@@ -134,7 +134,7 @@ SettingRow {
         config: root.config
         wrapMode: root.stacked ? TextInput.Wrap : TextInput.NoWrap
         verticalAlignment: root.stacked ? TextInput.AlignTop : TextInput.AlignVCenter
-        font.pointSize: root.config.textSizeMedium
+        font.pointSize: config.textSizeMedium
         text: root.formatText(root.kind, root.value)
         // Saved on Enter or blur; the stored value is shown again afterwards,
         // which also restores it after a rejected entry.

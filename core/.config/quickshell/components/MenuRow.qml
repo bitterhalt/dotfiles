@@ -23,7 +23,7 @@ Item {
     Rectangle {
         anchors.fill: parent
         radius: 4
-        color: root.selected ? root.config.selectionBackground : "transparent"
+        color: root.selected ? config.selectionBackground : "transparent"
     }
 
     Text {
@@ -34,21 +34,21 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
         width: 22
         horizontalAlignment: Text.AlignHCenter
-        color: root.selected ? root.config.selectionForeground : root.accentIcon ? root.config.selectionBackground : root.config.fg
-        font.family: root.config.iconFontFamily
-        font.pointSize: root.config.iconSize * root.iconScale
+        color: root.selected ? config.selectionForeground : root.accentIcon ? config.selectionBackground : config.fg
+        font.family: config.iconFontFamily
+        font.pointSize: config.iconSize * root.iconScale
         text: root.icon
     }
 
     Text {
         renderType: Text.NativeRendering
         anchors.left: rowIcon.right
-        anchors.leftMargin: root.config.spacingControl
+        anchors.leftMargin: config.spacingControl
         anchors.right: submenuIcon.visible ? submenuIcon.left : keyHint.left
-        anchors.rightMargin: root.config.spacingControl
+        anchors.rightMargin: config.spacingControl
         anchors.verticalCenter: parent.verticalCenter
-        color: root.selected ? root.config.selectionForeground : root.config.fg
-        font.pointSize: root.config.textSizeMedium
+        color: root.selected ? config.selectionForeground : config.fg
+        font.pointSize: config.textSizeMedium
         font.weight: Font.Medium
         elide: Text.ElideRight
         text: root.label
@@ -60,11 +60,11 @@ Item {
 
         visible: root.submenu
         anchors.right: keyHint.left
-        anchors.rightMargin: root.config.spacingControl
+        anchors.rightMargin: config.spacingControl
         anchors.verticalCenter: parent.verticalCenter
-        color: root.selected ? root.config.selectionForeground : root.config.muted
-        font.family: root.config.iconFontFamily
-        font.pointSize: root.config.iconSize
+        color: root.selected ? config.selectionForeground : config.muted
+        font.family: config.iconFontFamily
+        font.pointSize: config.iconSize
         text: "󰅂"
     }
 
@@ -77,8 +77,8 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
         width: 21
         horizontalAlignment: Text.AlignHCenter
-        color: root.selected ? root.config.selectionForeground : root.config.fg
-        font.pointSize: root.config.textSizeSmall
+        color: root.selected ? config.selectionForeground : config.fg
+        font.pointSize: config.textSizeSmall
         text: root.keyHint
     }
 }

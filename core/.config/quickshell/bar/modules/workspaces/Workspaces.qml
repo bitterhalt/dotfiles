@@ -74,7 +74,7 @@ Item {
                 width: modelData.is_active ? 24 : 8
                 height: 8
                 radius: 4
-                color: workspaceDot.modelData.is_urgent ? root.config.urgent : workspaceDot.modelData.is_active ? root.config.selectionBackground : root.config.muted
+                color: workspaceDot.modelData.is_urgent ? config.urgent : workspaceDot.modelData.is_active ? config.selectionBackground : config.muted
 
                 MouseArea {
                     anchors.fill: parent
@@ -117,7 +117,7 @@ Item {
             width: activeName.implicitWidth + 16
             height: 26
             radius: 4
-            color: root.config.selectionBackground
+            color: config.selectionBackground
 
             Text {
                 id: activeName
@@ -125,8 +125,8 @@ Item {
                 renderType: Text.NativeRendering
 
                 anchors.centerIn: parent
-                color: root.config.selectionForeground
-                font.pointSize: root.config.textSizeNormal
+                color: config.selectionForeground
+                font.pointSize: config.textSizeNormal
                 font.weight: Font.DemiBold
                 text: root.activeWorkspace ? (root.activeWorkspace.name || String(root.activeWorkspace.idx)) : "—"
             }
@@ -150,7 +150,7 @@ Item {
                     width: workspaceName.implicitWidth + 16
                     height: 24
                     radius: 4
-                    color: workspaceMouse.containsMouse ? root.config.selectionBackground : Qt.alpha(workspaceItem.modelData.is_urgent ? root.config.urgent : root.config.selectionBackground, 0.6)
+                    color: workspaceMouse.containsMouse ? config.selectionBackground : Qt.alpha(workspaceItem.modelData.is_urgent ? config.urgent : config.selectionBackground, 0.6)
 
                     Text {
                         id: workspaceName
@@ -158,8 +158,8 @@ Item {
                         renderType: Text.NativeRendering
 
                         anchors.centerIn: parent
-                        color: workspaceMouse.containsMouse ? root.config.selectionForeground : workspaceItem.modelData.is_urgent ? root.config.bg : root.config.selectionForeground
-                        font.pointSize: root.config.textSizeNormal
+                        color: workspaceMouse.containsMouse ? config.selectionForeground : workspaceItem.modelData.is_urgent ? config.bg : config.selectionForeground
+                        font.pointSize: config.textSizeNormal
                         font.weight: Font.DemiBold
                         text: workspaceItem.modelData.name || String(workspaceItem.modelData.idx)
                     }

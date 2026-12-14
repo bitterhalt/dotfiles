@@ -430,7 +430,7 @@ Item {
         } else if (item.type === "action") {
             if (root.pendingAction) {
                 if (item.confirmAction)
-                    root.config.run(root.pendingAction.command);
+                    config.run(root.pendingAction.command);
                 root.pendingAction = null;
                 if (item.confirmAction)
                     finalizeClose();
@@ -438,7 +438,7 @@ Item {
                 root.pendingAction = item.entry;
                 selectedIndex = 0;
             } else {
-                root.config.run(item.entry.command);
+                config.run(item.entry.command);
                 finalizeClose();
             }
         } else if (item.type === "emoji") {
@@ -557,7 +557,7 @@ Item {
             left: true
         }
 
-        margins.top: root.config.popupGap
+        margins.top: config.popupGap
         margins.left: root.targetScreen ? Math.max(0, Math.round((root.targetScreen.width - width) / 2)) : 0
 
         PanelSurface {
@@ -579,8 +579,8 @@ Item {
                 anchors.rightMargin: root.panelInset
                 fieldHeight: root.rowHeight
                 accentOnFocus: false
-                leftPadding: modePrefix.visible ? root.config.panelPadding + modePrefix.implicitWidth + root.config.spacingControl : root.config.spacingControl
-                rightPadding: root.config.spacingControl
+                leftPadding: modePrefix.visible ? config.panelPadding + modePrefix.implicitWidth + config.spacingControl : config.spacingControl
+                rightPadding: config.spacingControl
                 focus: true
                 verticalAlignment: TextInput.AlignVCenter
                 placeholderText: root.placeholder
@@ -696,11 +696,11 @@ Item {
                 objectName: "launcherModePrefix"
                 visible: root.modePrefixIcon !== ""
                 anchors.left: searchInput.left
-                anchors.leftMargin: root.config.panelPadding
+                anchors.leftMargin: config.panelPadding
                 anchors.verticalCenter: searchInput.verticalCenter
-                color: root.config.selectionBackground
-                font.family: root.config.iconFontFamily
-                font.pointSize: root.config.iconSize * 1.10
+                color: config.selectionBackground
+                font.family: config.iconFontFamily
+                font.pointSize: config.iconSize * 1.10
                 renderType: Text.NativeRendering
                 text: root.modePrefixIcon
             }
@@ -737,11 +737,11 @@ Item {
             Text {
                 renderType: Text.NativeRendering
                 anchors.top: searchInput.bottom
-                anchors.topMargin: root.config.panelPadding
+                anchors.topMargin: config.panelPadding
                 anchors.horizontalCenter: parent.horizontalCenter
                 visible: root.visibleRows > 0 && root.results.length === 0
-                color: root.config.muted
-                font.pointSize: root.config.textSizeMedium
+                color: config.muted
+                font.pointSize: config.textSizeMedium
                 text: root.dmenuMode ? "No matches" : root.calcPrefix ? (root.calcExpression === "" ? "Type an expression" : calculator.busy ? "Calculating…" : "Can't evaluate expression") : root.emojiMode ? "No emoji found" : root.fileMode && root.fileNeedle.length < 2 ? "Type at least two characters to search files" : root.fileMode && root.fileSearching ? "Searching…" : root.fileMode ? "No files found" : "No applications found"
             }
         }

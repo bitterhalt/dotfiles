@@ -23,7 +23,7 @@ Item {
     Row {
         id: chipRow
         anchors.centerIn: parent
-        spacing: root.config.spacingTight
+        spacing: config.spacingTight
 
         // Many volumes collapse to one counted chip; clicking expands again.
         Item {
@@ -40,17 +40,17 @@ Item {
 
                 Text {
                     anchors.verticalCenter: parent.verticalCenter
-                    color: root.config.muted
-                    font.family: root.config.iconFontFamily
-                    font.pointSize: root.config.iconSize * 0.88
+                    color: config.muted
+                    font.family: config.iconFontFamily
+                    font.pointSize: config.iconSize * 0.88
                     text: "󱊞"
                 }
 
                 Text {
                     anchors.verticalCenter: parent.verticalCenter
-                    color: root.config.muted
-                    font.family: root.config.textFontFamily
-                    font.pointSize: root.config.textSizeSmall
+                    color: config.muted
+                    font.family: config.textFontFamily
+                    font.pointSize: config.textSizeSmall
                     text: root.volumes.length
                 }
             }
@@ -90,23 +90,23 @@ Item {
                 Row {
                     id: chipContent
                     anchors.centerIn: parent
-                    spacing: root.config.spacingTight
+                    spacing: config.spacingTight
 
                     Text {
                         objectName: "driveGlyph/" + chip.volume.path
                         anchors.verticalCenter: parent.verticalCenter
-                        color: chip.volume.mounted ? root.config.fg : root.config.muted
-                        font.family: root.config.iconFontFamily
-                        font.pointSize: root.config.iconSize
+                        color: chip.volume.mounted ? config.fg : config.muted
+                        font.family: config.iconFontFamily
+                        font.pointSize: config.iconSize
                         text: chip.volume.locked ? "󰌾" : (chip.volume.loop ? "󰗮" : "󰕓")
                     }
 
                     Text {
                         objectName: "driveLabel/" + chip.volume.path
                         anchors.verticalCenter: parent.verticalCenter
-                        color: chip.volume.mounted ? root.config.fg : root.config.muted
-                        font.family: root.config.textFontFamily
-                        font.pointSize: root.config.textSizeMedium
+                        color: chip.volume.mounted ? config.fg : config.muted
+                        font.family: config.textFontFamily
+                        font.pointSize: config.textSizeMedium
                         renderType: Text.NativeRendering
                         text: chip.volume.label
                     }
@@ -114,9 +114,9 @@ Item {
                     Text {
                         objectName: "driveSize/" + chip.volume.path
                         anchors.verticalCenter: parent.verticalCenter
-                        color: chip.volume.mounted ? root.config.fg : root.config.muted
-                        font.family: root.config.textFontFamily
-                        font.pointSize: root.config.textSizeMedium
+                        color: chip.volume.mounted ? config.fg : config.muted
+                        font.family: config.textFontFamily
+                        font.pointSize: config.textSizeMedium
                         renderType: Text.NativeRendering
                         text: chip.volume.size
                         visible: text !== ""

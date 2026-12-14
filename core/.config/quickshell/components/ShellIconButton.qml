@@ -23,7 +23,7 @@ ShellButton {
                 height: contentRow.height
                 verticalAlignment: Text.AlignVCenter
                 renderType: Text.QtRendering
-                font.family: root.config.iconFontFamily
+                font.family: config.iconFontFamily
                 font.pointSize: root.iconSize
                 color: root.foregroundColor
                 text: root.iconText

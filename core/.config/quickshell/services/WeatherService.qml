@@ -72,8 +72,8 @@ Item {
     }
 
     Connections {
-        target: root.config
-        enabled: root.config.ready
+        target: config
+        enabled: config.ready
 
         function onWeatherUseEnvChanged(): void {
             root.refresh(true);

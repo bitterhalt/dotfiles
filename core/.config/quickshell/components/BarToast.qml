@@ -28,7 +28,7 @@ Item {
         id: toastMotion
 
         shown: root.shown
-        animationsEnabled: root.config.popupAnimations
+        animationsEnabled: config.popupAnimations
         animationType: "slide"
         duration: 150
         surfaceHeight: toast.height
@@ -39,7 +39,7 @@ Item {
         id: toast
 
         screen: root.targetScreen
-        margins.top: root.config.popupGap
+        margins.top: config.popupGap
         WlrLayershell.namespace: "slim-notifications"
         WlrLayershell.layer: WlrLayer.Overlay
         exclusiveZone: 0
@@ -59,7 +59,7 @@ Item {
             transform: Translate {
                 y: toastMotion.contentOffset
             }
-            border.color: root.critical ? root.criticalBorderColor : root.config.border
+            border.color: root.critical ? root.criticalBorderColor : config.border
 
             Item {
                 id: iconBox
@@ -82,9 +82,9 @@ Item {
                 Text {
                     anchors.centerIn: parent
                     visible: !imageIcon.visible
-                    color: root.critical ? root.criticalTextColor : root.config.selectionBackground
-                    font.family: root.config.iconFontFamily
-                    font.pointSize: root.config.iconSize
+                    color: root.critical ? root.criticalTextColor : config.selectionBackground
+                    font.family: config.iconFontFamily
+                    font.pointSize: config.iconSize
                     text: root.iconText
                 }
             }
@@ -100,8 +100,8 @@ Item {
                 Text {
                     renderType: Text.NativeRendering
                     width: parent.width
-                    color: root.critical ? root.criticalTextColor : root.config.fg
-                    font.pointSize: root.config.textSizeNormal * 0.94
+                    color: root.critical ? root.criticalTextColor : config.fg
+                    font.pointSize: config.textSizeNormal * 0.94
                     font.weight: Font.DemiBold
                     elide: Text.ElideRight
                     text: root.title
@@ -109,8 +109,8 @@ Item {
 
                 Text {
                     renderType: Text.NativeRendering
-                    color: root.critical ? root.criticalTextColor : root.config.muted
-                    font.pointSize: root.config.textSizeNormal * 0.80
+                    color: root.critical ? root.criticalTextColor : config.muted
+                    font.pointSize: config.textSizeNormal * 0.80
                     text: root.subtitle
                 }
             }

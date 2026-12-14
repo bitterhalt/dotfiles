@@ -41,7 +41,7 @@ MouseArea {
         Rectangle {
             Layout.fillWidth: true
             implicitHeight: 1
-            color: root.config.border
+            color: config.border
         }
 
         Item {
@@ -50,8 +50,8 @@ MouseArea {
 
             Rectangle {
                 anchors.fill: parent
-                radius: root.config.popupRadius
-                color: root.highlighted ? root.config.selectionBackground : "transparent"
+                radius: config.popupRadius
+                color: root.highlighted ? config.selectionBackground : "transparent"
             }
 
             RowLayout {
@@ -64,10 +64,10 @@ MouseArea {
                     objectName: root.objectName ? root.objectName + "Label" : ""
                     renderType: Text.NativeRendering
                     text: root.text
-                    color: root.highlighted ? root.config.selectionForeground : root.config.muted
+                    color: root.highlighted ? config.selectionForeground : config.muted
                     font.weight: Font.DemiBold
-                    font.family: root.config.textFontFamily
-                    font.pointSize: root.config.textSizeSmall
+                    font.family: config.textFontFamily
+                    font.pointSize: config.textSizeSmall
                 }
 
                 Text {
@@ -76,9 +76,9 @@ MouseArea {
                     objectName: root.objectName ? root.objectName + "Chevron" : ""
                     renderType: Text.NativeRendering
                     text: root.expanded ? "󰅃" : "󰅀"
-                    color: root.highlighted ? root.config.selectionForeground : root.config.muted
-                    font.family: root.config.iconFontFamily
-                    font.pointSize: root.config.textSizeMedium
+                    color: root.highlighted ? config.selectionForeground : config.muted
+                    font.family: config.iconFontFamily
+                    font.pointSize: config.textSizeMedium
                 }
             }
         }
@@ -86,7 +86,7 @@ MouseArea {
         Rectangle {
             Layout.fillWidth: true
             implicitHeight: 1
-            color: root.config.border
+            color: config.border
         }
     }
 }

@@ -21,8 +21,8 @@ Column {
     Text {
         renderType: Text.NativeRendering
         width: parent.width
-        color: root.config.fg
-        font.pointSize: root.config.textSizeNormal
+        color: config.fg
+        font.pointSize: config.textSizeNormal
         font.weight: Font.DemiBold
         elide: Text.ElideRight
         text: "Connect: " + root.ssid
@@ -32,8 +32,8 @@ Column {
         id: passwordInput
         objectName: "networkPasswordInput"
         config: root.config
-        outlineColor: root.config.selectionBackground
-        cornerRadius: root.config.popupRadius
+        outlineColor: config.selectionBackground
+        cornerRadius: config.popupRadius
         KeyNavigation.tab: cancelPassword
         KeyNavigation.backtab: connectButton
         width: parent.width
@@ -45,7 +45,7 @@ Column {
         echoMode: TextInput.Password
         passwordCharacter: "•"
         placeholderText: "Enter network password"
-        font.pointSize: root.config.textSizeNormal
+        font.pointSize: config.textSizeNormal
         Keys.onReturnPressed: if (connectButton.enabled)
             root.submitted(text)
         Keys.onEnterPressed: if (connectButton.enabled)
@@ -56,8 +56,8 @@ Column {
         renderType: Text.NativeRendering
         width: parent.width
         visible: root.errorText !== ""
-        color: root.config.urgent
-        font.pointSize: root.config.textSizeSmall
+        color: config.urgent
+        font.pointSize: config.textSizeSmall
         text: root.errorText
     }
 
@@ -71,7 +71,7 @@ Column {
             config: root.config
             outlined: true
             hoverSurface: true
-            outlineColor: root.config.border
+            outlineColor: config.border
             KeyNavigation.tab: connectButton
             KeyNavigation.backtab: passwordInput
             width: (parent.width - 6) / 2
@@ -85,7 +85,7 @@ Column {
             config: root.config
             outlined: true
             hoverSurface: true
-            outlineColor: root.config.border
+            outlineColor: config.border
             KeyNavigation.tab: passwordInput
             KeyNavigation.backtab: cancelPassword
             width: (parent.width - 6) / 2

@@ -6,7 +6,7 @@ TextField {
 
     required property var config
     // Solid card fill derived from the panel background and the current accent.
-    property color surfaceColor: Qt.tint(config.bg, Qt.alpha(config.selectionBackground, 0.10))
+    property color surfaceColor: Qt.alpha(config.selectionBackground, 0.10)
     property color outlineColor: config.border
     property real cornerRadius: 4
     // Search prompts keep a neutral border even when focused; settings fields
@@ -28,6 +28,6 @@ TextField {
         color: root.surfaceColor
         radius: root.cornerRadius
         border.width: 1
-        border.color: root.accentOnFocus && root.activeFocus ? root.config.selectionBackground : root.outlineColor
+        border.color: root.accentOnFocus && root.activeFocus ? config.selectionBackground : root.outlineColor
     }
 }

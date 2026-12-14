@@ -238,8 +238,8 @@ Column {
         renderType: Text.NativeRendering
         width: parent.width
         visible: root.confirmForget
-        color: root.config.urgent
-        font.pointSize: root.config.textSizeSmall
+        color: config.urgent
+        font.pointSize: config.textSizeSmall
         text: "Forget " + (root.forgetTarget ? root.forgetTarget.name : "device") + "? Enter Confirm · Esc Cancel"
         wrapMode: Text.WordWrap
     }
@@ -301,8 +301,8 @@ Column {
             anchors.verticalCenter: scanButton.verticalCenter
             visible: !root.helpHintVisible
             renderType: Text.NativeRendering
-            color: root.config.muted
-            font.pointSize: root.config.textSizeSmall
+            color: config.muted
+            font.pointSize: config.textSizeSmall
             text: root.adapter && root.adapter.discovering ? "Scanning…" : ""
         }
 
@@ -328,7 +328,7 @@ Column {
             anchors.top: parent.top
             anchors.topMargin: root.spacing
             compact: true
-            iconSize: root.config.iconSize * 0.78
+            iconSize: config.iconSize * 0.78
             quiet: true
             text: discoveryState.requested ? "Stop" : "Scan"
             onClicked: discoveryState.toggleDiscovery()

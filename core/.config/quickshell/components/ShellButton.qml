@@ -17,7 +17,7 @@ Button {
     property bool quiet: false
     readonly property bool keyFocused: activeFocus && focusReason !== Qt.MouseFocusReason
     readonly property bool interacting: enabled && (down || hovered || keyFocused)
-    readonly property color surfaceColor: Qt.tint(config.bg, Qt.alpha(config.selectionBackground, 0.10))
+    readonly property color surfaceColor: Qt.alpha(config.selectionBackground, 0.10)
     readonly property bool visuallyHighlighted: enabled && (down || hovered || keyFocused || selected || filled)
     property color foregroundColor: {
         if (!enabled)
@@ -53,8 +53,8 @@ Button {
 
     background: Rectangle {
         radius: root.cornerRadius
-        color: root.highlightFill && root.visuallyHighlighted ? root.config.selectionBackground : root.hoverSurface && root.interacting ? root.surfaceColor : root.tinted || root.filled || root.selected ? Qt.alpha(root.config.selectionBackground, 0.12) : "transparent"
+        color: root.highlightFill && root.visuallyHighlighted ? config.selectionBackground : root.hoverSurface && root.interacting ? root.surfaceColor : root.tinted || root.filled || root.selected ? Qt.alpha(config.selectionBackground, 0.12) : "transparent"
         border.width: root.outlined || root.selected || root.keyFocused || (root.highlightFill && root.visuallyHighlighted) || (root.hoverSurface && root.interacting) ? 1 : 0
-        border.color: root.keyFocused ? root.config.border : (root.highlightFill && root.visuallyHighlighted) || (root.hoverSurface && root.interacting) ? root.config.selectionBackground : root.selected ? root.config.selectionBackground : root.outlineColor
+        border.color: root.keyFocused ? config.border : (root.highlightFill && root.visuallyHighlighted) || (root.hoverSurface && root.interacting) ? config.selectionBackground : root.selected ? config.selectionBackground : root.outlineColor
     }
 }

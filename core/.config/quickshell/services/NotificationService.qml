@@ -24,7 +24,7 @@ Item {
 
     onNotificationsChanged: Qt.callLater(root.maintainHistory)
     Connections {
-        target: root.config
+        target: config
 
         function onNotificationHistoryLimitChanged() {
             Qt.callLater(root.maintainHistory);

@@ -57,8 +57,8 @@ Item {
         anchors.right: defaultLabel.visible ? defaultLabel.left : slider.right
         anchors.rightMargin: defaultLabel.visible ? 8 : slider.rightPadding
         y: 2
-        color: rowHover.hovered ? Qt.lighter(root.config.fg, 1.15) : root.config.fg
-        font.pointSize: root.config.textSizeMedium
+        color: rowHover.hovered ? Qt.lighter(config.fg, 1.15) : config.fg
+        font.pointSize: config.textSizeMedium
         font.weight: root.selected ? Font.DemiBold : Font.Normal
         elide: Text.ElideRight
         text: root.row.name
@@ -73,8 +73,8 @@ Item {
         y: 3
         visible: !!root.row.active || !!(root.nodeAudio && root.nodeAudio.muted)
         text: root.nodeAudio && root.nodeAudio.muted ? (root.row.active ? "Muted · Default" : "Muted") : "Default"
-        color: root.nodeAudio && root.nodeAudio.muted ? root.config.muted : root.config.selectionBackground
-        font.pointSize: root.config.textSizeSmall
+        color: root.nodeAudio && root.nodeAudio.muted ? config.muted : config.selectionBackground
+        font.pointSize: config.textSizeSmall
     }
 
     Text {
@@ -84,8 +84,8 @@ Item {
         anchors.right: slider.right
         anchors.rightMargin: slider.rightPadding
         y: 20
-        color: root.config.muted
-        font.pointSize: root.config.textSizeSmall
+        color: config.muted
+        font.pointSize: config.textSizeSmall
         elide: Text.ElideRight
         text: root.row.media || ""
         visible: root.row.kind === "playback" && text !== ""
@@ -105,7 +105,7 @@ Item {
         height: 18
         padding: 4
         from: 0
-        to: Math.max(0, Model.volumeLimit(root.node, root.config.maxVolume))
+        to: Math.max(0, Model.volumeLimit(root.node, config.maxVolume))
         stepSize: 0.01
         focusPolicy: Qt.NoFocus
         enabled: root.nodeAudio !== null

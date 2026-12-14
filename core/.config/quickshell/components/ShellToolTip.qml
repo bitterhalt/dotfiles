@@ -74,9 +74,9 @@ PopupWindow {
             textFormat: Text.PlainText
             renderType: Text.NativeRendering
             wrapMode: Text.Wrap
-            color: root.config.fg
-            font.family: root.config.textFontFamily
-            font.pointSize: root.config.textSizeMedium
+            color: config.fg
+            font.family: config.textFontFamily
+            font.pointSize: config.textSizeMedium
         }
     }
 }

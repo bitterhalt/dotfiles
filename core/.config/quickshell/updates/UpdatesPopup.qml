@@ -104,11 +104,11 @@ PanelWindow {
                 event.accepted = true;
                 break;
             case Qt.Key_Up:
-                root.scrollBy(-root.config.textSizeMedium * 3);
+                root.scrollBy(-config.textSizeMedium * 3);
                 event.accepted = true;
                 break;
             case Qt.Key_Down:
-                root.scrollBy(root.config.textSizeMedium * 3);
+                root.scrollBy(config.textSizeMedium * 3);
                 event.accepted = true;
                 break;
             case Qt.Key_PageUp:
@@ -148,16 +148,16 @@ PanelWindow {
             anchors.top: parent.top
             anchors.left: parent.left
             anchors.right: parent.right
-            anchors.margins: root.config.panelPadding
+            anchors.margins: config.panelPadding
             height: headerLabel.implicitHeight
 
             Text {
                 id: headerLabel
 
                 anchors.fill: parent
-                color: root.config.fg
+                color: config.fg
                 elide: Text.ElideRight
-                font.pointSize: root.config.textSizeNormal
+                font.pointSize: config.textSizeNormal
                 font.weight: Font.Medium
                 horizontalAlignment: Text.AlignHCenter
                 renderType: Text.NativeRendering
@@ -171,13 +171,13 @@ PanelWindow {
 
             objectName: "updatesList"
             anchors.top: header.bottom
-            anchors.topMargin: root.config.spacingControl
+            anchors.topMargin: config.spacingControl
             anchors.left: parent.left
             anchors.right: parent.right
-            anchors.leftMargin: root.config.panelPadding
-            anchors.rightMargin: root.config.panelPadding
+            anchors.leftMargin: config.panelPadding
+            anchors.rightMargin: config.panelPadding
             anchors.bottom: footer.top
-            anchors.bottomMargin: root.config.spacingControl
+            anchors.bottomMargin: config.spacingControl
             clip: true
             spacing: root.rowSpacing
             boundsBehavior: Flickable.StopAtBounds
@@ -189,7 +189,7 @@ PanelWindow {
                 required property var modelData
 
                 width: list.width
-                height: UpdateModel.rowHeight(root.config, modelData.kind)
+                height: UpdateModel.rowHeight(config, modelData.kind)
 
                 Item {
                     anchors.fill: parent
@@ -199,13 +199,13 @@ PanelWindow {
                         id: packageName
 
                         anchors.left: parent.left
-                        anchors.leftMargin: root.config.spacingControl
+                        anchors.leftMargin: config.spacingControl
                         anchors.right: versions.left
-                        anchors.rightMargin: root.config.spacingControl
+                        anchors.rightMargin: config.spacingControl
                         anchors.verticalCenter: parent.verticalCenter
-                        color: root.config.fg
+                        color: config.fg
                         elide: Text.ElideRight
-                        font.pointSize: root.config.textSizeMedium
+                        font.pointSize: config.textSizeMedium
                         renderType: Text.NativeRendering
                         text: row.modelData.name ?? ""
                     }
@@ -214,29 +214,29 @@ PanelWindow {
                         id: versions
 
                         anchors.right: parent.right
-                        anchors.rightMargin: root.config.spacingControl
+                        anchors.rightMargin: config.spacingControl
                         anchors.verticalCenter: parent.verticalCenter
-                        spacing: root.config.spacingTight
+                        spacing: config.spacingTight
 
                         Text {
-                            color: root.config.muted
-                            font.pointSize: root.config.textSizeSmall
+                            color: config.muted
+                            font.pointSize: config.textSizeSmall
                             renderType: Text.NativeRendering
                             text: row.modelData.old ?? ""
                             visible: text !== ""
                         }
 
                         Text {
-                            color: root.config.muted
-                            font.pointSize: root.config.textSizeSmall
+                            color: config.muted
+                            font.pointSize: config.textSizeSmall
                             renderType: Text.NativeRendering
                             text: "→"
                             visible: row.modelData.old !== ""
                         }
 
                         Text {
-                            color: root.config.selectionBackground
-                            font.pointSize: root.config.textSizeSmall
+                            color: config.selectionBackground
+                            font.pointSize: config.textSizeSmall
                             renderType: Text.NativeRendering
                             text: row.modelData.new ?? ""
                         }
@@ -245,13 +245,13 @@ PanelWindow {
 
                 Text {
                     anchors.left: parent.left
-                    anchors.leftMargin: root.config.spacingControl
+                    anchors.leftMargin: config.spacingControl
                     anchors.right: parent.right
-                    anchors.rightMargin: root.config.spacingControl
+                    anchors.rightMargin: config.spacingControl
                     anchors.verticalCenter: parent.verticalCenter
-                    color: row.modelData.level === "error" ? root.config.urgent : root.config.muted
+                    color: row.modelData.level === "error" ? config.urgent : config.muted
                     elide: Text.ElideRight
-                    font.pointSize: root.config.textSizeSmall
+                    font.pointSize: config.textSizeSmall
                     renderType: Text.NativeRendering
                     text: row.modelData.text ?? ""
                     visible: row.modelData.kind === "notice"
@@ -265,8 +265,8 @@ PanelWindow {
             horizontalAlignment: Text.AlignHCenter
             wrapMode: Text.WordWrap
             visible: root.rows.length === 0
-            color: root.hasError ? root.config.urgent : root.config.muted
-            font.pointSize: root.config.textSizeMedium
+            color: root.hasError ? config.urgent : config.muted
+            font.pointSize: config.textSizeMedium
             renderType: Text.NativeRendering
             text: root.hasError ? root.controller.errorText : root.controller.busy ? "Checking for updates…" : "System is up to date"
         }
@@ -289,8 +289,8 @@ PanelWindow {
             anchors.left: parent.left
             anchors.right: parent.right
             anchors.bottom: parent.bottom
-            anchors.margins: root.config.panelPadding
-            height: buttonHeight + root.config.spacingControl
+            anchors.margins: config.panelPadding
+            height: buttonHeight + config.spacingControl
 
             PanelSeparator {
                 config: root.config
@@ -316,13 +316,13 @@ PanelWindow {
 
             Text {
                 anchors.left: refreshButton.right
-                anchors.leftMargin: root.config.spacingControl
+                anchors.leftMargin: config.spacingControl
                 anchors.right: upgradeButton.left
-                anchors.rightMargin: root.config.spacingControl
+                anchors.rightMargin: config.spacingControl
                 anchors.verticalCenter: refreshButton.verticalCenter
-                color: root.hasError ? root.config.urgent : root.config.muted
+                color: root.hasError ? config.urgent : config.muted
                 elide: Text.ElideRight
-                font.pointSize: root.config.textSizeSmall
+                font.pointSize: config.textSizeSmall
                 renderType: Text.NativeRendering
                 text: root.statusLabel
             }

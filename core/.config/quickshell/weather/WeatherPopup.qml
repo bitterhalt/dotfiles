@@ -71,7 +71,7 @@ FocusScope {
 
             Icon {
                 text: "󰍎"
-                color: root.config.selectionBackground
+                color: config.selectionBackground
             }
 
             Label {
@@ -79,8 +79,8 @@ FocusScope {
                 Layout.minimumWidth: 0
                 text: root.weatherData.data.place || "Weather"
                 font.weight: Font.DemiBold
-                font.family: root.config.textFontFamily
-                font.pointSize: root.config.textSizeNormal
+                font.family: config.textFontFamily
+                font.pointSize: config.textSizeNormal
                 elide: Text.ElideRight
             }
 
@@ -91,7 +91,7 @@ FocusScope {
                 compact: true
                 quiet: true
                 focusPolicy: Qt.NoFocus
-                font.family: root.config.textFontFamily
+                font.family: config.textFontFamily
             }
         }
 
@@ -102,15 +102,15 @@ FocusScope {
             Rectangle {
                 Layout.preferredWidth: 78
                 Layout.preferredHeight: 78
-                radius: root.config.popupRadius
-                color: Qt.alpha(root.config.selectionBackground, 0.1)
+                radius: config.popupRadius
+                color: Qt.alpha(config.selectionBackground, 0.1)
 
                 Text {
                     objectName: "weatherConditionIcon"
                     anchors.centerIn: parent
                     text: root.weatherData.data.icon || "✨"
                     font.pointSize: root.mainIconSize
-                    font.family: root.config.textFontFamily
+                    font.family: config.textFontFamily
                 }
             }
 
@@ -124,15 +124,15 @@ FocusScope {
                     Layout.fillWidth: true
                     text: root.weatherData.data.available ? root.weatherData.data.temperature + "°C" : "N/A"
                     font.pointSize: root.mainTemperatureSize
-                    font.family: root.config.textFontFamily
+                    font.family: config.textFontFamily
                     font.weight: Font.Bold
                 }
 
                 Label {
                     Layout.fillWidth: true
                     wrapMode: Text.WordWrap
-                    color: root.config.muted
-                    font.pointSize: root.config.textSizeSmall
+                    color: config.muted
+                    font.pointSize: config.textSizeSmall
                     text: root.weatherData.data.available ? root.weatherData.data.condition + " · Feels like " + root.weatherData.data.feels + "°" : root.weatherData.refreshing ? "Loading weather…" : "Weather unavailable"
                 }
             }
@@ -194,14 +194,14 @@ FocusScope {
                     objectName: "weatherMoonIcon"
                     visible: !!root.weatherData.data.moon
                     text: root.weatherData.data.moon ? root.weatherData.data.moon.icon : ""
-                    font.family: root.config.textFontFamily
+                    font.family: config.textFontFamily
                     font.pointSize: root.moonIconSize * 1.30
                 }
 
                 Label {
                     text: "Moon"
-                    color: root.config.muted
-                    font.pointSize: root.config.textSizeSmall
+                    color: config.muted
+                    font.pointSize: config.textSizeSmall
                 }
 
                 Label {
@@ -210,7 +210,7 @@ FocusScope {
                     Layout.minimumWidth: 0
                     horizontalAlignment: Text.AlignHCenter
                     elide: Text.ElideRight
-                    font.pointSize: root.config.textSizeSmall
+                    font.pointSize: config.textSizeSmall
                     text: root.weatherData.data.moon ? root.weatherData.data.moon.name : "Moon information unavailable"
                 }
 
@@ -219,7 +219,7 @@ FocusScope {
                     Layout.preferredWidth: 34
                     Layout.rightMargin: 6
                     horizontalAlignment: Text.AlignRight
-                    font.pointSize: root.config.textSizeSmall
+                    font.pointSize: config.textSizeSmall
                     text: root.weatherData.data.moon ? root.weatherData.data.moon.illumination + "%" : ""
                 }
             }
@@ -247,8 +247,8 @@ FocusScope {
                 objectName: "weatherForecast-" + index
                 Layout.fillWidth: true
                 implicitHeight: 28
-                radius: root.config.popupRadius
-                color: Qt.alpha(root.config.selectionBackground, index % 2 === 0 ? 0.1 : 0.05)
+                radius: config.popupRadius
+                color: Qt.alpha(config.selectionBackground, index % 2 === 0 ? 0.1 : 0.05)
 
                 RowLayout {
                     anchors.fill: parent
@@ -260,7 +260,7 @@ FocusScope {
                         Layout.preferredWidth: 34
                         text: forecastRow.modelData.day
                         font.weight: Font.DemiBold
-                        font.pointSize: root.config.textSizeMedium
+                        font.pointSize: config.textSizeMedium
                     }
 
                     Label {
@@ -268,7 +268,7 @@ FocusScope {
                         Layout.preferredWidth: 28
                         text: forecastRow.modelData.icon
                         font.pointSize: root.forecastIconSize
-                        font.family: root.config.textFontFamily
+                        font.family: config.textFontFamily
                         horizontalAlignment: Text.AlignHCenter
                     }
 
@@ -279,14 +279,14 @@ FocusScope {
 
                     Icon {
                         text: "󰖗"
-                        color: root.config.muted
+                        color: config.muted
                     }
 
                     Label {
                         Layout.preferredWidth: 34
                         horizontalAlignment: Text.AlignRight
                         text: forecastRow.modelData.rain + "%"
-                        color: root.config.muted
+                        color: config.muted
                     }
                 }
             }
@@ -296,14 +296,14 @@ FocusScope {
     component Label: Text {
         renderType: Text.NativeRendering
         textFormat: Text.PlainText
-        color: root.config.fg
-        font.family: root.config.textFontFamily
-        font.pointSize: root.config.textSizeMedium
+        color: config.fg
+        font.family: config.textFontFamily
+        font.pointSize: config.textSizeMedium
     }
 
     component Icon: Label {
         objectName: "weatherDetailIcon"
-        font.family: root.config.iconFontFamily
+        font.family: config.iconFontFamily
         font.pointSize: root.detailIconSize
     }
 
@@ -320,16 +320,16 @@ FocusScope {
 
         Icon {
             text: detail.icon
-            color: root.config.selectionBackground
+            color: config.selectionBackground
         }
 
         Label {
             Layout.fillWidth: true
             Layout.minimumWidth: 0
             text: detail.label
-            color: root.config.muted
+            color: config.muted
             elide: Text.ElideRight
-            font.pointSize: root.config.textSizeSmall
+            font.pointSize: config.textSizeSmall
         }
 
         Item {
@@ -348,7 +348,7 @@ FocusScope {
                 verticalAlignment: Text.AlignVCenter
                 horizontalAlignment: Text.AlignRight
                 elide: Text.ElideRight
-                font.pointSize: root.config.textSizeSmall
+                font.pointSize: config.textSizeSmall
             }
         }
     }
@@ -356,6 +356,6 @@ FocusScope {
     component Separator: Rectangle {
         Layout.fillWidth: true
         implicitHeight: 1
-        color: root.config.border
+        color: config.border
     }
 }

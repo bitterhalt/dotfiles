@@ -43,8 +43,8 @@ PanelSurface {
         Text {
             renderType: Text.NativeRendering
             width: parent.width
-            color: root.config.fg
-            font.pointSize: root.config.textSizeNormal
+            color: config.fg
+            font.pointSize: config.textSizeNormal
             font.weight: Font.DemiBold
             wrapMode: Text.WordWrap
             text: root.flow ? root.flow.message : "Authentication required"
@@ -54,8 +54,8 @@ PanelSurface {
             renderType: Text.NativeRendering
             width: parent.width
             visible: !!root.flow && root.flow.actionId !== ""
-            color: root.config.muted
-            font.pointSize: root.config.textSizeSmall
+            color: config.muted
+            font.pointSize: config.textSizeSmall
             wrapMode: Text.WordWrap
             text: root.flow ? root.flow.actionId : ""
         }
@@ -64,8 +64,8 @@ PanelSurface {
             renderType: Text.NativeRendering
             width: parent.width
             visible: !!root.flow && root.flow.identities.length > 1
-            color: root.config.fg
-            font.pointSize: root.config.textSizeMedium
+            color: config.fg
+            font.pointSize: config.textSizeMedium
             text: "Authenticate as"
         }
 
@@ -83,8 +83,8 @@ PanelSurface {
             renderType: Text.NativeRendering
             width: parent.width
             visible: !!root.flow && root.flow.identities.length === 1
-            color: root.config.muted
-            font.pointSize: root.config.textSizeMedium
+            color: config.muted
+            font.pointSize: config.textSizeMedium
             text: root.flow && root.flow.selectedIdentity ? root.flow.selectedIdentity.displayName : ""
         }
 
@@ -92,8 +92,8 @@ PanelSurface {
             renderType: Text.NativeRendering
             width: parent.width
             visible: !!root.flow && root.flow.supplementaryMessage !== ""
-            color: root.flow && root.flow.supplementaryIsError ? root.config.urgent : root.config.muted
-            font.pointSize: root.config.textSizeSmall
+            color: root.flow && root.flow.supplementaryIsError ? config.urgent : config.muted
+            font.pointSize: config.textSizeSmall
             wrapMode: Text.WordWrap
             text: root.flow ? root.flow.supplementaryMessage : ""
         }
@@ -102,7 +102,7 @@ PanelSurface {
             id: responseField
             objectName: "polkitResponseField"
             config: root.config
-            outlineColor: root.config.muted
+            outlineColor: config.muted
             width: parent.width
             visible: !!root.flow && root.flow.isResponseRequired
             placeholderText: root.flow ? root.flow.inputPrompt : ""

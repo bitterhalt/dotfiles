@@ -235,7 +235,7 @@ Rectangle {
             anchors.horizontalCenter: parent.horizontalCenter
             renderType: Text.NativeRendering
             font.pointSize: 24
-            color: root.config.fg
+            color: config.fg
             opacity: 0.7
             text: Qt.formatDateTime(systemClock.date, "dddd, d MMMM")
         }
@@ -246,7 +246,7 @@ Rectangle {
             anchors.horizontalCenter: parent.horizontalCenter
             renderType: Text.NativeRendering
             font.pointSize: 80
-            color: root.config.fg
+            color: config.fg
             opacity: 0.7
             text: Qt.formatTime(systemClock.date, "HH:mm")
         }
@@ -258,7 +258,7 @@ Rectangle {
             renderType: Text.NativeRendering
             textFormat: Text.PlainText
             font.pointSize: 20
-            color: root.config.fg
+            color: config.fg
             opacity: 0.7
             text: root.weatherText
         }
@@ -349,7 +349,7 @@ Rectangle {
                                     width: 20
                                     height: 20
                                     radius: 10
-                                    color: root.config.selectionBackground
+                                    color: config.selectionBackground
                                     opacity: newest ? root.pulseOpacity : 0
                                     scale: newest ? root.pulseScale : 1
                                 }
@@ -360,7 +360,7 @@ Rectangle {
                                     width: newest ? 10 : 8
                                     height: width
                                     radius: width / 2
-                                    color: newest ? root.config.selectionBackground : root.config.border
+                                    color: newest ? config.selectionBackground : config.border
                                     scale: newest ? root.pulseScale : 1
                                 }
                             }
@@ -390,7 +390,7 @@ Rectangle {
 
                 return "";
             }
-            color: root.context.errorText !== "" || root.context.pamMessageIsError || root.context.showFailure ? root.error : root.config.muted
+            color: root.context.errorText !== "" || root.context.pamMessageIsError || root.context.showFailure ? root.error : config.muted
             font.pointSize: 13
             Layout.alignment: Qt.AlignHCenter
         }

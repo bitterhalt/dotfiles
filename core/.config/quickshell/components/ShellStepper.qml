@@ -47,7 +47,7 @@ Item {
         radius: 4
         color: "transparent"
         border.width: 1
-        border.color: root.config.muted
+        border.color: config.muted
         visible: root.keyFocused
     }
 
@@ -60,7 +60,7 @@ Item {
         id: content
 
         anchors.fill: parent
-        spacing: root.config.spacingControl
+        spacing: config.spacingControl
 
         ShellButton {
             config: root.config
@@ -82,8 +82,8 @@ Item {
             height: 28
             horizontalAlignment: Text.AlignHCenter
             verticalAlignment: Text.AlignVCenter
-            color: root.config.fg
-            font.pointSize: root.config.textSizeMedium
+            color: config.fg
+            font.pointSize: config.textSizeMedium
             text: (root.value * root.factor).toFixed(root.decimals) + root.suffix
         }
 

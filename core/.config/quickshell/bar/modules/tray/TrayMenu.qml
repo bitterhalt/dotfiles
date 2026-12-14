@@ -64,7 +64,7 @@ Item {
                 Rectangle {
                     anchors.fill: parent
                     radius: 3
-                    color: backMouse.containsMouse ? root.config.selectionBackground : "transparent"
+                    color: backMouse.containsMouse ? config.selectionBackground : "transparent"
                 }
 
                 Text {
@@ -73,8 +73,8 @@ Item {
                     anchors.leftMargin: 10
                     anchors.verticalCenter: parent.verticalCenter
 
-                    color: backMouse.containsMouse ? root.config.selectionForeground : root.config.muted
-                    font.pointSize: root.config.textSizeMedium
+                    color: backMouse.containsMouse ? config.selectionForeground : config.muted
+                    font.pointSize: config.textSizeMedium
                     text: "‹  Back"
                 }
 
@@ -133,7 +133,7 @@ Item {
             Rectangle {
                 anchors.fill: parent
                 radius: 4
-                color: row.highlighted ? root.config.selectionBackground : "transparent"
+                color: row.highlighted ? config.selectionBackground : "transparent"
             }
 
             Item {
@@ -155,8 +155,8 @@ Item {
                 Text {
                     anchors.centerIn: parent
                     visible: entry.icon === "" && entry.buttonType !== QsMenuButtonType.None
-                    color: row.highlighted ? root.config.selectionForeground : entry.enabled ? root.config.selectionBackground : root.config.muted
-                    font.pointSize: root.config.textSizeMedium
+                    color: row.highlighted ? config.selectionForeground : entry.enabled ? config.selectionBackground : config.muted
+                    font.pointSize: config.textSizeMedium
                     text: entry.checkState === Qt.Checked ? "✓" : ""
                 }
             }
@@ -169,8 +169,8 @@ Item {
                 anchors.rightMargin: 8
                 anchors.verticalCenter: parent.verticalCenter
 
-                color: row.highlighted ? root.config.selectionForeground : entry.enabled ? root.config.fg : root.config.muted
-                font.pointSize: root.config.textSizeMedium
+                color: row.highlighted ? config.selectionForeground : entry.enabled ? config.fg : config.muted
+                font.pointSize: config.textSizeMedium
                 elide: Text.ElideRight
                 text: entry.text
             }
@@ -183,9 +183,9 @@ Item {
                 anchors.verticalCenter: parent.verticalCenter
 
                 visible: entry.hasChildren
-                color: row.highlighted ? root.config.selectionForeground : root.config.muted
-                font.family: root.config.iconFontFamily
-                font.pointSize: root.config.iconSize
+                color: row.highlighted ? config.selectionForeground : config.muted
+                font.family: config.iconFontFamily
+                font.pointSize: config.iconSize
                 text: "󰅂"
             }
 

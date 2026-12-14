@@ -27,11 +27,11 @@ Item {
 
         renderType: Text.NativeRendering
         x: root.contentInset
-        y: root.stacked ? root.config.spacingTight : (root.height - height) / 2
-        width: root.stacked ? root.width - root.contentInset * 2 : Math.max(0, root.width - root.contentInset * 2 - root.controlInset - root.config.spacingControl)
+        y: root.stacked ? config.spacingTight : (root.height - height) / 2
+        width: root.stacked ? root.width - root.contentInset * 2 : Math.max(0, root.width - root.contentInset * 2 - root.controlInset - config.spacingControl)
         elide: root.stacked ? Text.ElideNone : Text.ElideRight
-        color: root.muted ? root.config.muted : root.config.fg
-        font.pointSize: root.config.textSizeMedium
+        color: root.muted ? config.muted : config.fg
+        font.pointSize: config.textSizeMedium
         text: root.label
     }
 
