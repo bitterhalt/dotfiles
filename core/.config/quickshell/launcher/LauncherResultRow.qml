@@ -16,7 +16,7 @@ Item {
     Rectangle {
         anchors.fill: parent
         radius: 4
-        color: root.selected ? config.muted : "transparent"
+        color: root.selected ? config.border : "transparent"
     }
 
     // Small pin at the right edge of pinned app rows.
@@ -29,7 +29,7 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
         visible: root.entry.type === "application" && root.entry.pinned === true
         renderType: Text.NativeRendering
-        color: root.selected ? config.selectionForeground : config.muted
+        color: root.selected ? config.fg : config.muted
         font.family: config.iconFontFamily
         font.pointSize: config.iconSize * 0.7
         text: "󰐃"
@@ -44,7 +44,7 @@ Item {
         anchors.rightMargin: config.panelPadding + (pinMark.visible ? pinMark.implicitWidth + config.spacingControl : 0)
         anchors.verticalCenter: parent.verticalCenter
         visible: root.numberShortcut > 0
-        color: root.selected ? config.selectionForeground : config.muted
+        color: root.selected ? config.fg : config.muted
         font.family: config.textFontFamily
         font.pointSize: config.textSizeSmall
         renderType: Text.NativeRendering
@@ -85,7 +85,7 @@ Item {
             objectName: "launcherResultTitle"
             renderType: Text.NativeRendering
             width: parent.width
-            color: root.selected ? config.selectionForeground : config.fg
+            color: root.selected ? config.fg : config.muted
             font.pointSize: config.textSizeMedium
             font.family: config.textFontFamily
             elide: Text.ElideRight
