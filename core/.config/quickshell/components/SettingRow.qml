@@ -14,6 +14,9 @@ Item {
     readonly property int stackedOffset: 32
     // Width reserved for the right-hand control so long labels elide first.
     property real controlInset: 0
+    // Rows share the section tab's inner inset, so labels line up with the tab
+    // text and controls line up with its chevron.
+    property real contentInset: config.spacingControl
     default property alias content: area.data
 
     width: parent ? parent.width : 0
@@ -23,8 +26,9 @@ Item {
         id: labelItem
 
         renderType: Text.NativeRendering
+        x: root.contentInset
         y: root.stacked ? root.config.spacingTight : (root.height - height) / 2
-        width: root.stacked ? root.width : Math.max(0, root.width - root.controlInset - root.config.spacingControl)
+        width: root.stacked ? root.width - root.contentInset * 2 : Math.max(0, root.width - root.contentInset * 2 - root.controlInset - root.config.spacingControl)
         elide: root.stacked ? Text.ElideNone : Text.ElideRight
         color: root.muted ? root.config.muted : root.config.fg
         font.pointSize: root.config.textSizeMedium
@@ -35,5 +39,7 @@ Item {
         id: area
 
         anchors.fill: parent
+        anchors.leftMargin: root.contentInset
+        anchors.rightMargin: root.contentInset
     }
 }

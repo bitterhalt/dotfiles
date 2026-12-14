@@ -38,7 +38,7 @@ Rectangle {
 
         renderType: Text.NativeRendering
         anchors.left: parent.left
-        anchors.leftMargin: 8
+        anchors.leftMargin: root.config.spacingControl
         anchors.verticalCenter: parent.verticalCenter
         color: root.highlighted ? root.config.selectionForeground : root.config.fg
         font.family: root.config.textFontFamily
@@ -51,7 +51,7 @@ Rectangle {
         objectName: "settingsSectionNumber"
         renderType: Text.NativeRendering
         anchors.right: parent.right
-        anchors.rightMargin: 8
+        anchors.rightMargin: root.config.spacingControl
         anchors.verticalCenter: parent.verticalCenter
         visible: !root.expanded && root.number > 0
         color: root.highlighted ? root.config.selectionForeground : root.config.muted
@@ -63,7 +63,7 @@ Rectangle {
     Text {
         renderType: Text.NativeRendering
         anchors.right: parent.right
-        anchors.rightMargin: 8
+        anchors.rightMargin: root.config.spacingControl
         anchors.verticalCenter: parent.verticalCenter
         visible: root.expanded || root.number === 0
         color: root.highlighted ? root.config.selectionForeground : root.config.muted
