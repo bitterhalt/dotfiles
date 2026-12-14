@@ -96,6 +96,8 @@ return {
       require("fzf-lua").setup({
         { "default", "hide" },
 
+        fzf_colors = true,
+
         winopts = {
           fullscreen = false,
         },
