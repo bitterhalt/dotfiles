@@ -238,7 +238,7 @@ window-rule {
 
 // Terminal for projects
 window-rule {
-    match app-id="wezterm-session"
+    match app-id="persistent-workspace"
     open-on-workspace "4"
     open-focused true
     open-maximized true
