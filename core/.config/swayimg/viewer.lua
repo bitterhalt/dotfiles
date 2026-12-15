@@ -89,12 +89,11 @@ swayimg.viewer.on_scroll(function(kmods, horizontal, vertical)
 			zoom(-vertical / 10)
 		end
 	else
-		-- pan by 5% of the window per wheel notch
 		local wnd = swayimg.get_window_size()
 		local pos = swayimg.viewer.get_position()
 		swayimg.viewer.set_abs_position(
-			math.floor(pos.x + wnd.width * 0.05 * horizontal),
-			math.floor(pos.y + wnd.height * 0.05 * vertical)
+			math.floor(pos.x - wnd.width * 0.05 * horizontal),
+			math.floor(pos.y - wnd.height * 0.05 * vertical)
 		)
 	end
 end)
