@@ -11,8 +11,8 @@ binds {
     Mod+F2 hotkey-overlay-title="Open Calculator" { spawn "galculator"; }
 
     // WWW/Mail/Downloads
-    Mod+W hotkey-overlay-title="Web browser" { spawn "helium-browser"; }
-    Mod+M hotkey-overlay-title="Open Email" { spawn "thunderbird"; }
+    Mod+W hotkey-overlay-title="Web browser" { spawn-sh "$WWW"; }
+    Mod+M hotkey-overlay-title="Open Email" { spawn-sh "$EMAIL"; }
     Mod+A hotkey-overlay-title="Launch Daily Applications" { spawn-sh "~/.config/niri/scripts/apps.sh"; }
 
     // File managers
