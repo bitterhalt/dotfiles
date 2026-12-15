@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -e
+
+input=${1:-}
+if [[ -z $input ]]; then
+  read -rp "Input video: " input
+fi
+
+if [[ -z $input || ! -f $input ]]; then
+  echo "Error: input video not found." >&2
+  exit 1
+fi
+
+read -rp "Output name [recording.gif]: " output
+output=${output:-recording.gif}
+[[ $output == *.gif ]] || output+=".gif"
+
+ffmpeg -i "$input" \
+  -vf "scale=480:-1:flags=lanczos,split[s0][s1];[s0]palettegen[p];[s1][p]paletteuse" \
+  -loop 0 "$output"
