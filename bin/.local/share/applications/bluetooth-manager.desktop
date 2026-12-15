@@ -1,4 +1,4 @@
 [Desktop Entry]
 Type=Application
 Name=Bluetui
-Exec=wezterm_run --class bluetui -e bluetui %u
+Exec=foot --class bluetui -e bluetui %u
