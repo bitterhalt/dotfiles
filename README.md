@@ -10,19 +10,19 @@ My Arch Linux setup: [Niri](https://github.com/YaLTeR/niri) with my [Quickshell]
 
 ## Stack
 
-|               |                                                                            |
-| ------------- | -------------------------------------------------------------------------- |
-| Distro        | [Arch Linux](https://archlinux.org)                                        |
-| Compositor    | [Niri](https://github.com/YaLTeR/niri)                                     |
-| Shell UI      | [Quickshell](https://quickshell.org/): bar, menus, lock screen             |
-| Colors        | [Hellwal](https://github.com/danihek/hellwal)                              |
-| Terminal      | [WezTerm](https://wezterm.org/), also my persistent tmux-style multiplexer |
-| Editor        | [Neovim](https://neovim.io/)                                               |
-| File manager  | [lf](https://github.com/gokcehan/lf)                                       |
-| Image viewer  | [swayimg](https://github.com/artemsen/swayimg)                             |
-| Media         | [mpv](https://mpv.io/)                                                     |
-| Login manager | [ly](https://codeberg.org/fairyglade/ly)                                   |
-| Shell         | bash                                                                       |
+|               |                                                                |
+| ------------- | -------------------------------------------------------------- |
+| Distro        | [Arch Linux](https://archlinux.org)                            |
+| Compositor    | [Niri](https://github.com/YaLTeR/niri)                         |
+| Shell UI      | [Quickshell](https://quickshell.org/): bar, menus, lock screen |
+| Colors        | [Hellwal](https://github.com/danihek/hellwal)                  |
+| Terminal      | [foot](https://codeberg.org/dnkl/foot)                         |
+| Editor        | [Neovim](https://neovim.io/)                                   |
+| File manager  | [lf](https://github.com/gokcehan/lf)                           |
+| Image viewer  | [swayimg](https://github.com/artemsen/swayimg)                 |
+| Media         | [mpv](https://mpv.io/)                                         |
+| Login manager | [ly](https://codeberg.org/fairyglade/ly)                       |
+| Shell         | bash                                                           |
 
 ## Gallery
 
@@ -63,7 +63,7 @@ The shell lives in [`core/.config/quickshell`](core/.config/quickshell). It repl
 | **Menus**    | Keyboard-driven Bluetooth, Wi-Fi, audio, and notification menus                                               |
 | **Launcher** | Apps, quick actions, file search, calculator, emoji, and dmenu mode                                           |
 | **Tools**    | Clipboard history, DeepL translator, screen recording, package updates                                        |
-| **Session**  | Lock screen, idle handling, polkit prompt, dynamic theming                                                   |
+| **Session**  | Lock screen, idle handling, polkit prompt, dynamic theming                                                    |
 
 Niri keybinds and scripts control it over IPC:
 

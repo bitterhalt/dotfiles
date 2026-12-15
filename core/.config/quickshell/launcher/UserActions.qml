@@ -60,14 +60,14 @@ QtObject {
             category: "cmd",
             label: "Gif Recorder",
             keyword: "gif",
-            command: "wezterm_run --class gifrec -e gif-rec",
+            command: "$TERMINAL --class gifrec -e gif-rec",
             confirm: false
         },
         {
             category: "cmd",
             label: "Update System",
             keyword: "sup",
-            command: "wezterm_run --class pop-upgrade -e sup",
+            command: "$TERMINAL --class pop-upgrade -e sup",
             confirm: false
         },
         // SETTINGS
@@ -132,14 +132,14 @@ QtObject {
             category: "sys",
             label: "Bluetooth Settings",
             keyword: "bt-settings",
-            command: "wezterm_run --class bluetui -e bluetui",
+            command: "$TERMINAL --class bluetui -e bluetui",
             confirm: false
         },
         {
             category: "sys",
             label: "Wifi Settings",
             keyword: "wifi-settings",
-            command: "wezterm_run --class impala -e impala",
+            command: "$TERMINAL --class impala -e impala",
             confirm: false
         },
         {
