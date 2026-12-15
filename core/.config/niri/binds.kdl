@@ -32,6 +32,7 @@ binds {
     Mod+Ctrl+N hotkey-overlay-title="Network Menu" { spawn-sh "qs ipc call network toggle"; }
     Mod+Ctrl+P hotkey-overlay-title="Color Picker" { spawn "wl-colorpicker"; }
     Mod+Ctrl+T hotkey-overlay-title="Open Translator" { spawn-sh "qs ipc call translator toggle"; }
+    Mod+Shift+T hotkey-overlay-title="Open Tmux Helper" { spawn-sh "menu-tmuxer"; }
     Mod+Ctrl+W hotkey-overlay-title="Display Weather" { spawn-sh "qs ipc call weather toggle"; }
     Mod+D hotkey-overlay-title="Run Application Launcher" { spawn-sh "qs ipc call launcher toggle"; }
     Mod+Escape hotkey-overlay-title="Open Power Menu" { spawn-sh "qs ipc call powermenu toggle"; }
