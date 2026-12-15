@@ -13,7 +13,6 @@ bc
 bluetui
 bluez
 bluez-utils
-brave-origin-bin
 brightnessctl
 btop
 btrfs-assistant
@@ -152,7 +151,6 @@ video-trimmer
 vulkan-radeon
 wayland-protocols
 wev
-wezterm-git
 wget
 wine
 winetricks

@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 
-TERMINAL="${TERMINAL:-foot}"
-menu=(dmenu-runner --minimal-lines)
+menu=("$DMENU" --minimal-lines)
 
 sessions=$(tmux list-sessions -F "#{session_name}" 2>/dev/null)
 
