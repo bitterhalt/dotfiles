@@ -112,6 +112,16 @@ return {
 
     keys = {
       { "<leader>ff", "<Cmd>FzfLua files<CR>", desc = "Search files" },
+      {
+        "<leader>fm",
+        function()
+          require("fzf-lua").files({
+            cwd = vim.fn.expand("~/Documents/personal/notes"),
+            glob = "*.md",
+          })
+        end,
+        desc = "Search markdown notes",
+      },
       { "<leader><tab>", "<Cmd>FzfLua buffers<CR>", desc = "Search buffers" },
 
       { "<leader>fw", "<Cmd>FzfLua live_grep resume=true<CR>", desc = "Resume live grep" },
