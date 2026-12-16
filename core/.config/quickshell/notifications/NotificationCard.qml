@@ -18,7 +18,7 @@ Rectangle {
     clip: true
     radius: config.popupRadius
     color: config.bg
-    border.color: config.border
+    border.color: config.selectionBackground
     border.width: 2
 
     Item {
