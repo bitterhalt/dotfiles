@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+set -u
+
+# 1. Try a clean shutdown first (respects WINEPREFIX if set)
+wineserver -k 2>/dev/null || true
+sleep 1
+
+patterns=(
+  "wineserver"
+  "wine-preloader"
+  "wine64-preloader"
+  "winedevice.exe"
+  "plugplay.exe"
+  "svchost.exe"
+  "services.exe"
+  "explorer.exe"
+  "rpcss.exe"
+  "conhost.exe"
+)
+
+for pat in "${patterns[@]}"; do
+  pkill -9 -f "$pat" 2>/dev/null || true
+done
+
+pkill -9 -f '\.exe([[:space:]]|$)' 2>/dev/null || true
