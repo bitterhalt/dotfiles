@@ -66,15 +66,7 @@ echo -e "\n=== 3. Exporting Package Manifests ==="
 echo "Dumping pacman package list..."
 pacman -Qqe >"$DOTFILES/pkglist.txt" 2>/dev/null || echo "pacman not found, skipping."
 
-echo "Dumping pipx package list..."
-if command -v pipx &>/dev/null; then
-  pipx list --short 2>/dev/null | awk '{print $1}' >"$DOTFILES/pipxlist.txt" \
-    || pipx list | awk '/^[[:space:]]*package / {print $2}' >"$DOTFILES/pipxlist.txt"
-else
-  echo "pipx not found, skipping."
-fi
-
-echo -e "\n=== 4. Running Helpers ==="
+echo -e "\n=== 3. Running Helpers ==="
 if command -v niri-keybind-parser.py &>/dev/null; then
   echo "Running Niri keybind parser..."
   niri-keybind-parser.py || true
@@ -87,7 +79,7 @@ if command -v update-desktop-database &>/dev/null; then
   update-desktop-database "$HOME/.local/share/applications" >/dev/null 2>&1 || true
 fi
 
-echo -e "\n=== 5. Repository Status ==="
+echo -e "\n=== 4. Repository Status ==="
 if [[ -n $(git status --porcelain) ]]; then
   git status -s
   echo "Commit and push when ready."
