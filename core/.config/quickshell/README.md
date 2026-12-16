@@ -1,11 +1,3 @@
-# Slimshell
-
-Slimshell combines my bar, notifications, and menus. It replaces several separate tools and Bash scripts.
-
-## Why?
-
-Many Quickshell setups use large Material Design menus and features I never touch. Slimshell keeps menus small and keyboard-driven. Every control works from the keyboard, and the Bluetooth and Wi-Fi menus take only the space they need.
-
 ## Features
 
 |              | What's included                                                                                                 |
@@ -71,7 +63,7 @@ printf '%s\n' Search 'New Note' TODO Delete | ./launcher/dmenu-runner -p "Notes"
 
 - Supported options: `-p`/`--prompt`, `-l <number>`/`--lines <number>`, `--minimal-lines`, and `--index` (returns the original zero-based input index; typed text returns `-1`).
 
-Slimshell must be running. It is a small dmenu-compatible runner, not a dmenu/rofi replacement.
+Quickshell must be running. It is a small dmenu-compatible runner, not a dmenu/rofi replacement.
 
 ## Testing
 
@@ -87,13 +79,11 @@ Tests need Qt 6's `qmltestrunner` on `PATH`, or set `QMLTESTRUNNER` to its full 
 
 ## Getting started
 
-Follow the [installation guide](assets/docs.md) for dependencies, Niri startup, keybindings, and optional feature setup. Install into `~/.config/quickshell`, then run:
+Follow the [Slimshell guide](assets/docs.md) for dependencies, Niri startup, keybindings, optional feature setup, every IPC call, and a walkthrough of the launcher. Install into `~/.config/quickshell`, then run:
 
 ```bash
 qs -p "$HOME/.config/quickshell" --no-detailed-logs
 ```
-
-The [shell guide](assets/guide.md) lists every IPC call and walks through the launcher.
 
 ## Structure
 
