@@ -10,7 +10,7 @@ QtObject {
             keyword: "reboot",
             command: "qs ipc call power reboot",
             confirm: true,
-            icon: "settings"
+            icon: "system-reboot"
         },
         {
             category: "quickshell",
@@ -18,7 +18,7 @@ QtObject {
             keyword: "shutdown",
             command: "qs ipc call power shutdown",
             confirm: true,
-            icon: "settings"
+            icon: "system-shutdown"
         },
         {
             category: "quickshell",
@@ -26,7 +26,7 @@ QtObject {
             keyword: "sleep",
             command: "qs ipc call power suspend",
             confirm: true,
-            icon: "settings"
+            icon: "system-suspend"
         },
         {
             category: "quickshell",
@@ -34,7 +34,7 @@ QtObject {
             keyword: "logout",
             command: "qs ipc call power exit",
             confirm: true,
-            icon: "settings"
+            icon: "system-log-out"
         },
         {
             category: "quickshell",
@@ -42,7 +42,7 @@ QtObject {
             keyword: "lock",
             command: "qs ipc call lock lock",
             confirm: false,
-            icon: "settings"
+            icon: "system-lock-screen"
         },
         {
             category: "quickshell",
@@ -74,7 +74,7 @@ QtObject {
             keyword: "recregion",
             command: "qs ipc call recorder region",
             confirm: false,
-            icon: "settings"
+            icon: "region"
         },
         {
             category: "quickshell",
@@ -82,7 +82,7 @@ QtObject {
             keyword: "recstop",
             command: "qs ipc call recorder stop",
             confirm: false,
-            icon: "settings"
+            icon: "stop"
         }
     ]
 }
