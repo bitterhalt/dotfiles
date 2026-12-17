@@ -44,13 +44,6 @@ QtObject {
         },
         {
             category: "cmd",
-            label: "System maintenance",
-            keyword: "maintenance",
-            command: "$TERMINAL -e system-mainenance",
-            confirm: false
-        },
-        {
-            category: "cmd",
             label: "glyph",
             keyword: "nerd",
             command: "menu-glyph",
@@ -61,13 +54,6 @@ QtObject {
             label: "Gif Recorder",
             keyword: "gif",
             command: "$TERMINAL --class gifrec -e gif-rec",
-            confirm: false
-        },
-        {
-            category: "cmd",
-            label: "Update System",
-            keyword: "sup",
-            command: "$TERMINAL --class pop-upgrade -e sup",
             confirm: false
         },
         // SETTINGS
@@ -101,59 +87,81 @@ QtObject {
         },
         {
             category: "settings",
-            label: "Wezterm Settings",
-            keyword: "wezterm",
-            command: "$TERMINAL sh -c 'cd ~/.config/wezterm && vopen . *'",
+            label: "Foot setting",
+            keyword: "terminal",
+            command: "$TERMINAL sh -c 'cd ~/.config/foot && nvim *'",
             confirm: false
         },
         {
             category: "settings",
             label: "Show Actions",
-            keyword: "showactions",
+            keyword: "actions",
             command: "$TERMINAL -e nvim ~/.config/quickshell/launcher/UserActions.qml",
             confirm: false
         },
-        // SYS
+        // CONNECTIONS
         {
-            category: "sys",
+            category: "connect",
             label: "Bluetooth Off",
             keyword: "bt-off",
             command: "bluetoothctl power off",
             confirm: false
         },
         {
-            category: "sys",
+            category: "connect",
             label: "Bluetooth On",
             keyword: "bt-on",
             command: "bluetoothctl power on",
             confirm: false
         },
         {
-            category: "sys",
+            category: "connect",
             label: "Bluetooth Settings",
-            keyword: "bt-settings",
+            keyword: "bt",
             command: "$TERMINAL --class bluetui -e bluetui",
             confirm: false
         },
         {
-            category: "sys",
+            category: "connect",
             label: "Wifi Settings",
-            keyword: "wifi-settings",
+            keyword: "wifi",
             command: "$TERMINAL --class impala -e impala",
             confirm: false
         },
         {
+            category: "connect",
+            label: "Network Manager",
+            keyword: "net",
+            command: "$TERMINAL -e nmtui",
+            confirm: false
+        },
+        // SYSTEM
+        {
             category: "sys",
             label: "Install Packages",
-            keyword: "packages",
+            keyword: "pkg",
             command: "$TERMINAL --app-id pacseek -e pacseek -m",
             confirm: false
         },
         {
             category: "sys",
-            label: "Network Manager",
-            keyword: "network",
-            command: "$TERMINAL -e nmtui",
+            label: "Snapshots",
+            keyword: "snap",
+            command: "$TERMINAL --class snap-tui -e snapshot-tui",
+            confirm: false
+        },
+        {
+            category: "sys",
+            label: "Update System",
+            keyword: "sup",
+            command: "$TERMINAL --class pop-upgrade -e sup",
+            confirm: false
+        },
+        {
+            category: "sys",
+            label: "System maintenance",
+            keyword: "clean",
+            command: "$TERMINAL -e system-mainenance",
             confirm: false
         },
     ]
