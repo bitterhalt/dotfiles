@@ -2,4 +2,4 @@
 
 pkill -x qs
 sleep 0.500
-qs --no-detailed-logs &
+qs -n --no-detailed-logs &
