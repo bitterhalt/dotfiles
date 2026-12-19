@@ -25,7 +25,7 @@ QtObject {
             label: "zZz",
             keyword: "sleep",
             command: "qs ipc call power suspend",
-            confirm: true,
+            confirm: false,
             icon: "system-suspend"
         },
         {
