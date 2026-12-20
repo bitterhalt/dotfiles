@@ -147,4 +147,4 @@ setOptions(opts)
 initAudioFilter()
 initVideoFilter()
 
-mp.add_key_binding("Tab", "skip-key", keypress)
+mp.add_key_binding("Alt+i", "skip-key", keypress)
