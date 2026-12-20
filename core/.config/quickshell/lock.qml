@@ -1,4 +1,7 @@
 //@ pragma Env QS_DISABLE_FILE_WATCHER=1
+//
+//@ pragma RenderControl
+//@ pragma DiskCache
 
 import Quickshell
 import Quickshell.Io
