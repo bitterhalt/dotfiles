@@ -13,7 +13,7 @@ Item {
 
     Process {
         id: launch
-        command: ["qs", "-n", "-d", "-p", Quickshell.env("HOME") + "/.config/quickshell/lock.qml", "--no-detailed-logs"]
+        command: ["slim-locker.py", "-n", "-d", "--no-detailed-logs"]
         onExited: exitCode => {
             if (exitCode !== 0)
                 Quickshell.execDetached(["notify-send", "Lock failed", "Could not start a session locker"]);

@@ -118,4 +118,4 @@ I build this shell with LLM assistance, direct the design, review every change, 
 
 - [x] Workspaces OSD on barless mode, once I nail the correct style
 - [ ] Theme service: add "--neon-mode" toggle for hellwal
-- [ ] Improve comments
+- [ ] Watch quickshell upstream for the dux runtime patches. Same maintainers, so DiskCache and RenderControl may land there. If they do, drop the slim wrappers and go back to qs.
