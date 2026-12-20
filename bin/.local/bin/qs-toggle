@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
 
-pkill -x qs
-sleep 0.500
-qs -n --no-detailed-logs &
+pkill -f 'bin/slim-runner.py'
+sleep 0.5
+slim-runner.py -n --no-detailed-logs &
