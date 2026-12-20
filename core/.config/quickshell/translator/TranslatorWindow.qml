@@ -143,7 +143,7 @@ FloatingWindow {
 
     screen: targetScreen
     visible: true
-    title: "Translator"
+    title: "slim-translator"
     color: "transparent"
     implicitWidth: 520
     implicitHeight: 410
