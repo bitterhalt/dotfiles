@@ -30,14 +30,6 @@ Item {
     onSourceLanguageChanged: persistLanguages()
     onTargetLanguageChanged: persistLanguages()
 
-    PopupMotion {
-        id: translatorMotion
-        duration: 150
-        shown: root.opened
-        animationsEnabled: config.popupAnimations
-        animationType: "fade"
-    }
-
     function open() {
         opened = true;
     }
@@ -49,12 +41,11 @@ Item {
     }
 
     LazyLoader {
-        active: translatorMotion.surfaceVisible
+        active: root.opened
 
         TranslatorWindow {
             config: root.config
             targetScreen: root.targetScreen
-            popupMotion: translatorMotion
             sourceLanguage: root.sourceLanguage
             targetLanguage: root.targetLanguage
             onSourceLanguageChanged: root.sourceLanguage = sourceLanguage

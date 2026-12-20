@@ -1,18 +1,15 @@
 import "../components"
 import "Languages.js" as Languages
 import QtQuick
-import QtQuick.Window
 import QtQuick.Controls.Basic
 import Quickshell
 import Quickshell.Io
-import Quickshell.Wayland
 
-PanelWindow {
+FloatingWindow {
     id: root
 
     required property var config
     required property var targetScreen
-    required property var popupMotion
     property string sourceLanguage: ""
     property string targetLanguage: "EN-GB"
     property string translation: ""
@@ -40,19 +37,17 @@ PanelWindow {
 
     signal closeRequested
 
-    Binding {
-        target: root.popupMotion
-        property: "surfaceHeight"
-        value: root.height
-    }
-
     function focusInput(): void {
-        if (!root.visible || !root.popupMotion.shown)
+        if (!root.visible)
             return;
         if (picker !== "")
             languageSearch.forceActiveFocus();
         else
             sourceInput.forceActiveFocus();
+    }
+
+    function requestCompositorClose(): void {
+        Qt.callLater(root.closeRequested);
     }
 
     function clearResult() {
@@ -147,20 +142,13 @@ PanelWindow {
     }
 
     screen: targetScreen
-    visible: root.popupMotion.surfaceVisible
+    visible: true
+    title: "Translator"
     color: "transparent"
     implicitWidth: 520
     implicitHeight: 410
-    exclusiveZone: 0
-    focusable: root.popupMotion.shown
-    anchors.top: true
-    anchors.left: true
-    margins.top: config.popupGap
-    margins.left: targetScreen ? Math.max(0, Math.round((targetScreen.width - width) / 2)) : 0
-    WlrLayershell.namespace: "slim-translator"
-    WlrLayershell.layer: WlrLayer.Overlay
-    WlrLayershell.keyboardFocus: root.popupMotion.shown ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
     Component.onCompleted: Qt.callLater(root.focusInput)
+    onClosed: root.requestCompositorClose()
     Component.onDestruction: {
         if (translateProcess.running)
             translateProcess.signal(15);
@@ -226,35 +214,12 @@ PanelWindow {
         }
     }
 
-    PopupCatcher {
-        targetScreen: root.targetScreen
-        visible: root.visible
-        onDismissed: root.closeRequested()
-    }
-
-    Connections {
-        target: root.popupMotion
-        function onShownChanged(): void {
-            if (root.popupMotion.shown)
-                Qt.callLater(root.focusInput);
-        }
-    }
-
     PanelSurface {
+        objectName: "translatorSurface"
         anchors.fill: parent
         config: root.config
-        enabled: root.popupMotion.shown
-        opacity: root.popupMotion.contentOpacity
-        transform: Translate {
-            y: root.popupMotion.contentOffset
-        }
+        showBorder: false
         clip: true
-
-        // Initial completion can precede compositor keyboard activation.
-        Window.onActiveChanged: {
-            if (Window.active)
-                Qt.callLater(root.focusInput);
-        }
 
         Shortcut {
             sequence: "Ctrl+Return"
@@ -279,7 +244,8 @@ PanelWindow {
 
         Shortcut {
             sequence: "Escape"
-            onActivated: root.picker !== "" ? root.closePicker() : root.closeRequested()
+            enabled: root.picker !== ""
+            onActivated: root.closePicker()
         }
 
         // Source/target language controls and swap action.

@@ -1,7 +1,6 @@
-"""Exercise the real translator UI offscreen; processes and layer-shell are inert."""
+"""Exercise the real translator UI offscreen; processes are inert."""
 
 from pathlib import Path
-import re
 import sys
 import tempfile
 import unittest
@@ -20,13 +19,6 @@ Item {
 TranslatorWindow {
     id: dialog
     targetScreen: null
-    popupMotion: QtObject {
-        property bool shown: true
-        property bool surfaceVisible: true
-        property real contentOpacity: 1
-        property real contentOffset: 0
-        property real surfaceHeight: 0
-    }
     config: ControlConfig {
         border: Qt.alpha(selectionBackground, 0.45)
         urgent: "#ff5555"
@@ -51,7 +43,6 @@ TranslatorWindow {
         }
         function init() {
             failOnWarning(/TypeError|ReferenceError|Binding loop/);
-            dialog.popupMotion.shown = true;
             dialog.picker = "";
             dialog.requestActivate();
             findChild(dialog.contentItem, "translatorSourceInput").text = "";
@@ -61,6 +52,24 @@ TranslatorWindow {
             tryCompare(source, "activeFocus", true);
             keyClick(Qt.Key_A);
             compare(source.text, "a");
+        }
+        Component {
+            id: closeSpyComponent
+            Item {
+                property int count: 0
+                Connections { target: dialog; function onCloseRequested() { ++count } }
+            }
+        }
+        function test_surface_lets_niri_draw_the_frame() {
+            const surface = findChild(dialog.contentItem, "translatorSurface");
+            verify(surface !== null);
+            compare(surface.border.width, 0);
+        }
+        function test_compositor_close_requests_close() {
+            const spy = createTemporaryObject(closeSpyComponent, dialog);
+            verify(spy !== null);
+            dialog.closed();
+            tryVerify(() => spy.count === 1);
         }
         function test_consistent_panel_insets_and_text_padding() {
             const header = findChild(dialog.contentItem, "translatorHeader");
@@ -107,11 +116,12 @@ TranslatorWindow {
             compare(source.text, "Hi");
             compare(dialog.translation, "Hei");
         }
-        function test_reopening_during_exit_restores_input_focus() {
+        function test_closing_picker_restores_source_focus() {
             const source = findChild(dialog.contentItem, "translatorSourceInput");
-            dialog.popupMotion.shown = false;
-            verify(!source.enabled);
-            dialog.popupMotion.shown = true;
+            dialog.openPicker("target");
+            const search = findChild(dialog.contentItem, "translatorLanguageSearch");
+            tryCompare(search, "activeFocus", true);
+            dialog.closePicker();
             tryCompare(source, "activeFocus", true);
             keyClick(Qt.Key_B);
             compare(source.text, "b");
@@ -138,8 +148,6 @@ class TranslatorFocusTests(unittest.TestCase):
             source = "\n".join(line for line in source.splitlines()
                                if not line.startswith("import Quickshell")
                                and line != 'import "../components"')
-            source = re.sub(r"^\s*WlrLayershell\.keyboardFocus:[^\n]*\n\s*\?[^\n]*\n", "\n", source, flags=re.M)
-            source = re.sub(r"^\s*WlrLayershell\.[^\n]*\n", "\n", source, flags=re.M)
             (base / "TranslatorWindow.qml").write_text('import "."\n' + source)
             (base / "Languages.js").write_text((ROOT / "Languages.js").read_text())
             (base / "PanelSeparator.qml").write_text((ROOT.parent / "components/PanelSeparator.qml").read_text())
@@ -151,28 +159,15 @@ class TranslatorFocusTests(unittest.TestCase):
                 'pragma Singleton\nimport QtQuick\nQtObject { function env(name) { return "/synthetic-home"; } }\n'
             )
             doubles = {
-                "PanelWindow": '''Window {
-                    property bool focusable: true
-                    property real exclusiveZone: 0
-                    property real implicitWidth: 0
-                    property real implicitHeight: 0
+                "FloatingWindow": '''Window {
+                    property var screen: null
+                    property int implicitWidth: 0
+                    property int implicitHeight: 0
                     width: implicitWidth
                     height: implicitHeight
-                    property PanelAnchors anchors: PanelAnchors {}
-                    property PanelLayout margins: PanelLayout {}
-                }''',
-                "PanelLayout": '''QtObject {
-                    property real top: 0
-                    property real left: 0
-                }''',
-                "PanelAnchors": '''QtObject {
-                    property bool top: false
-                    property bool left: false
-                }''',
-                "PopupCatcher": '''QtObject {
-                    property var targetScreen
-                    property bool visible
-                    signal dismissed()
+                    signal closed()
+                    default property alias data: surface.data
+                    Item { id: surface; anchors.fill: parent }
                 }''',
                 "Process": '''QtObject {
                     property bool running: false

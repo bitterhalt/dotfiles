@@ -72,6 +72,15 @@ Item {
         }
     }
     Component {
+        id: borderlessSurfaceComponent
+        PanelSurface {
+            config: host.controlConfig
+            showBorder: false
+            width: 200
+            height: 100
+        }
+    }
+    Component {
         id: indicatorComponent
         Item {
             width: 100
@@ -398,6 +407,9 @@ Item {
             compare(surface.color, config.bg);
             compare(surface.radius, config.popupRadius);
             compare(surface.border.color, config.border);
+            compare(surface.border.width, 1);
+            const borderless = createTemporaryObject(borderlessSurfaceComponent, host);
+            compare(borderless.border.width, 0);
             const parent = createTemporaryObject(indicatorComponent, host);
             const indicator = findChild(parent, "indicator");
             compare(indicator.height, 34);
