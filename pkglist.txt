@@ -26,6 +26,7 @@ ddcutil
 discord
 dmidecode
 downgrade
+dux-qt-runtime
 dysk
 efibootmgr
 exfatprogs
