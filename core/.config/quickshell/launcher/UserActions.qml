@@ -23,13 +23,6 @@ QtObject {
         },
         {
             category: "cmd",
-            label: "Run Hellwal",
-            keyword: "hw",
-            command: "hellwal -i ~/.local/share/wall/wallpaper.png --comfort-mode --dark-offset 0.20",
-            confirm: false
-        },
-        {
-            category: "cmd",
             label: "mpv (resume)",
             keyword: "mpvr",
             command: "mpv --player-operation-mode=pseudo-gui --script-opts-append=resume=yes",
@@ -133,6 +126,13 @@ QtObject {
             label: "Network Manager",
             keyword: "net",
             command: "$TERMINAL -e nmtui",
+            confirm: false
+        },
+        {
+            category: "connect",
+            label: "Network Toggle",
+            keyword: "net-toggle",
+            command: "network-toggle",
             confirm: false
         },
         // SYSTEM

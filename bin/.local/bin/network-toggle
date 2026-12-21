@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+
+if [ "$(nmcli -t -f STATE general)" = "connected" ]; then
+  nmcli networking off
+else
+  nmcli networking on
+fi
