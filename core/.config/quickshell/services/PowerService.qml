@@ -2,9 +2,9 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 
-// Session power commands live here so the Settings footer and launcher actions
-// cannot drift apart. Sleep goes through IdleService to keep the lock-then-
-// suspend handshake.
+// Session power commands live here so the launcher actions and the `power`
+// IPC call share one implementation. Sleep goes through IdleService to keep
+// the lock-then-suspend handshake.
 Item {
     id: root
     visible: false

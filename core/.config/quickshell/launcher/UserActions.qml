@@ -49,44 +49,44 @@ QtObject {
             command: "$TERMINAL --class gifrec -e gif-rec",
             confirm: false
         },
-        // SETTINGS
+        // CONFIGS
         {
-            category: "settings",
+            category: "cfg",
             label: "Niri Settings",
             keyword: "niri",
             command: "$TERMINAL sh -c 'cd ~/.config/niri/ && nvim *'",
             confirm: false
         },
         {
-            category: "settings",
+            category: "cfg",
             label: "Nvim Setting",
             keyword: "nvim",
             command: "$TERMINAL sh -c 'cd ~/.config/nvim && vopen .'",
             confirm: false
         },
         {
-            category: "settings",
+            category: "cfg",
             label: "Hellwal Settings",
             keyword: "hellwal",
             command: "$TERMINAL -e nvim ~/.config/hellwal/templates/*",
             confirm: false
         },
         {
-            category: "settings",
+            category: "cfg",
             label: "Quickshell Settings",
             keyword: "quickshell",
             command: "$TERMINAL sh -c 'cd ~/.config/quickshell && vopen .'",
             confirm: false
         },
         {
-            category: "settings",
+            category: "cfg",
             label: "Foot setting",
             keyword: "terminal",
             command: "$TERMINAL sh -c 'cd ~/.config/foot && nvim *'",
             confirm: false
         },
         {
-            category: "settings",
+            category: "cfg",
             label: "Show Actions",
             keyword: "actions",
             command: "$TERMINAL -e nvim ~/.config/quickshell/launcher/UserActions.qml",
@@ -148,13 +148,6 @@ QtObject {
             label: "Snapshots",
             keyword: "snap",
             command: "$TERMINAL --class snap-tui -e snapshot-tui",
-            confirm: false
-        },
-        {
-            category: "sys",
-            label: "Update System",
-            keyword: "sup",
-            command: "$TERMINAL --class pop-upgrade -e sup",
             confirm: false
         },
         {

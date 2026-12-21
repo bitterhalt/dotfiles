@@ -94,7 +94,7 @@ Startup takes effect on your next session. Don't launch a second copy if one is 
 
 Your choices land in `~/.local/share/quickshell-config.json`, and Slimshell reloads that file when you edit it. Invalid values get replaced with safe defaults, and a malformed JSON file leaves your previous settings alone. No file yet means the built-in defaults apply. `quickshell-settings.json` holds idle timeouts, workspace layout, bar visibility and the Theming color options. In the Theming section, the Bar opacity and OSD opacity settings save immediately. Idle and the color controls need Apply (Ctrl+Enter), and applying colors rebuilds them from the current wallpaper.
 
-A status line under the list carries errors and save confirmations. Power actions sit in the Power menu (`Mod+Escape`) and the launcher.
+A status line under the list carries errors and save confirmations. Power actions sit in the launcher.
 
 ### Clipboard history
 
@@ -188,7 +188,6 @@ qs ipc call <target> <call> [arguments]
 | `clipboard`          | `toggle`, `open`, `close`, `refresh`, `copySelected`, `deleteSelected` | Clipboard picker |
 | `network`            | `toggle`, `open`, `close`                                | Network menu                            |
 | `notificationCenter` | `toggle`, `open`, `close`                                | Notification history                    |
-| `powermenu`          | `toggle`, `open`, `close`                                | Power menu                              |
 | `settings`           | `toggle`, `open`, `close`                                | Settings window                         |
 | `translator`         | `toggle`, `open`, `close`                                | Translator                              |
 | `updates`            | `toggle`, `open`, `close`                                | Package updates popup                   |

@@ -16,7 +16,7 @@ import "components"
 import "services"
 import "osd"
 import "bar"
-import "menus"
+import "settings"
 import "bar/modules/bluetooth"
 import "notifications"
 import "launcher"
@@ -184,16 +184,7 @@ ShellRoot {
     }
 
     PowerService {
-        id: appPowerService
         idleService: appIdleService
-    }
-
-    PowerMenu {
-        id: powerMenu
-        config: appConfig
-        lockService: appLockService
-        powerService: appPowerService
-        targetScreen: root.activeScreen
     }
 
     SettingsMenu {

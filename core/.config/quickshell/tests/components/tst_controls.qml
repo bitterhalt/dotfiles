@@ -1,7 +1,7 @@
 import QtQuick
 import QtTest
 import "../../components"
-import "../../menus/settings"
+import "../../settings/settings"
 
 Item {
     id: host

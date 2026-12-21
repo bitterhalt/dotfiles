@@ -54,7 +54,6 @@ _Generated automatically from `~/.config/niri/binds.kdl`._
 | `Mod+Shift+T` | Open Tmux Helper |
 | `Mod+Ctrl+W` | Display Weather |
 | `Mod+D` | Run Application Launcher |
-| `Mod+Escape` | Open Power Menu |
 | `Mod+F1` | Open Quickshell Settings |
 | `Mod+F3` | Launch program |
 | `Mod+F4` | Process Killer |

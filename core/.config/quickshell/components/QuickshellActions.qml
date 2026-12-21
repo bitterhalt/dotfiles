@@ -7,7 +7,7 @@ QtObject {
         {
             category: "quickshell",
             label: "Reboot",
-            keyword: "reboot",
+            keyword: "boot",
             command: "qs ipc call power reboot",
             confirm: true,
             icon: "system-reboot"
@@ -15,7 +15,7 @@ QtObject {
         {
             category: "quickshell",
             label: "Shut down",
-            keyword: "shutdown",
+            keyword: "off",
             command: "qs ipc call power shutdown",
             confirm: true,
             icon: "system-shutdown"
@@ -31,7 +31,7 @@ QtObject {
         {
             category: "quickshell",
             label: "Exit",
-            keyword: "logout",
+            keyword: "out",
             command: "qs ipc call power exit",
             confirm: true,
             icon: "system-log-out"
