@@ -3,7 +3,7 @@
 |              | What's included                                                                                                 |
 | ------------ | --------------------------------------------------------------------------------------------------------------- |
 | **Bar**      | Workspaces, Window title, Clock, Weather, Battery, Connections, Privacy indicators, Removable drives, Tray etc. |
-| **Menus**    | Keyboard-driven menus for Bluetooth and Wi-Fi (one tabbed popup), Audio, and Notifications                      |
+| **Menus**    | Menus for Bluetooth and Wi-Fi (one tabbed popup), Audio, and Notifications                                      |
 | **Launcher** | Dmenu-compatible app launcher with modes for File search, Calculator, Emojis, and Quick actions                 |
 | **Tools**    | Clipboard, DeepL translation, Screen recording, Update checker                                                  |
 | **Session**  | Lock screen, Dynamic theming with [Hellwal](https://hellwal.danihek.xyz/)                                       |
