@@ -5,7 +5,7 @@ import QtQuick
 QtObject {
     readonly property var actions: [
         {
-            category: "quickshell",
+            category: "pwr",
             label: "Reboot",
             keyword: "boot",
             command: "qs ipc call power reboot",
@@ -13,7 +13,7 @@ QtObject {
             icon: "system-reboot"
         },
         {
-            category: "quickshell",
+            category: "pwr",
             label: "Shut down",
             keyword: "off",
             command: "qs ipc call power shutdown",
@@ -21,7 +21,7 @@ QtObject {
             icon: "system-shutdown"
         },
         {
-            category: "quickshell",
+            category: "pwr",
             label: "zZz",
             keyword: "sleep",
             command: "qs ipc call power suspend",
@@ -29,7 +29,7 @@ QtObject {
             icon: "system-suspend"
         },
         {
-            category: "quickshell",
+            category: "pwr",
             label: "Exit",
             keyword: "out",
             command: "qs ipc call power exit",
@@ -37,7 +37,7 @@ QtObject {
             icon: "system-log-out"
         },
         {
-            category: "quickshell",
+            category: "pwr",
             label: "Lock Screen",
             keyword: "lock",
             command: "qs ipc call lock lock",
@@ -66,7 +66,7 @@ QtObject {
             keyword: "rec",
             command: "qs ipc call recorder fullscreen",
             confirm: false,
-            icon: "settings"
+            icon: "record"
         },
         {
             category: "quickshell",
