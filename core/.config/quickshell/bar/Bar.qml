@@ -91,7 +91,7 @@ PanelWindow {
     Row {
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.verticalCenter: parent.verticalCenter
-        spacing: 8
+        spacing: 4
 
         Clock {
             config: barWindow.config
