@@ -1,10 +1,12 @@
-#!/usr/bin/env python3
+#!/usr/bin/python3
 
 import ctypes
 import signal
 import sys
 
 signal.signal(signal.SIGINT, signal.SIG_DFL)
+
+ctypes.CDLL(None).prctl(15, b"slimshell", 0, 0, 0)
 
 lib = ctypes.CDLL("libdux-qt-runtime.so.0")
 lib.dqr_main.argtypes = [ctypes.c_int, ctypes.POINTER(ctypes.c_char_p)]

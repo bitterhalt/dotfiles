@@ -1,10 +1,12 @@
-#!/usr/bin/env python3
+#!/usr/bin/python3
+
 import ctypes
 import os
 import signal
 import sys
 
 signal.signal(signal.SIGINT, signal.SIG_DFL)
+ctypes.CDLL(None).prctl(15, b"slimlocker", 0, 0, 0)
 
 CONFIG = os.path.expanduser("~/.config/quickshell/lock.qml")
 
