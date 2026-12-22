@@ -5,7 +5,7 @@ import QtQuick
 QtObject {
     readonly property var actions: [
         {
-            category: "pwr",
+            category: "power",
             label: "Reboot",
             keyword: "boot",
             command: "qs ipc call power reboot",
@@ -13,7 +13,7 @@ QtObject {
             icon: "system-reboot"
         },
         {
-            category: "pwr",
+            category: "power",
             label: "Shut down",
             keyword: "off",
             command: "qs ipc call power shutdown",
@@ -21,7 +21,7 @@ QtObject {
             icon: "system-shutdown"
         },
         {
-            category: "pwr",
+            category: "power",
             label: "zZz",
             keyword: "sleep",
             command: "qs ipc call power suspend",
@@ -29,7 +29,7 @@ QtObject {
             icon: "system-suspend"
         },
         {
-            category: "pwr",
+            category: "power",
             label: "Exit",
             keyword: "out",
             command: "qs ipc call power exit",
@@ -37,7 +37,7 @@ QtObject {
             icon: "system-log-out"
         },
         {
-            category: "pwr",
+            category: "power",
             label: "Lock Screen",
             keyword: "lock",
             command: "qs ipc call lock lock",
@@ -61,25 +61,49 @@ QtObject {
             icon: "settings"
         },
         {
-            category: "quickshell",
+            category: "screenshot",
+            label: "Screenshot Fullscreen",
+            keyword: "scf",
+            command: "wl-shot -f",
+            confirm: false,
+            icon: "camera"
+        },
+        {
+            category: "screenshot",
+            label: "Screenshot Region",
+            keyword: "scr",
+            command: "wl-shot -r",
+            confirm: false,
+            icon: "camera"
+        },
+        {
+            category: "screenshot",
+            label: "Screenshot Delay (5sec)",
+            keyword: "sct",
+            command: "wl-shot -t",
+            confirm: false,
+            icon: "camera"
+        },
+        {
+            category: "record",
             label: "Record Fullscreen",
-            keyword: "rec",
+            keyword: "recf",
             command: "qs ipc call recorder fullscreen",
             confirm: false,
             icon: "record"
         },
         {
-            category: "quickshell",
+            category: "record",
             label: "Record Region",
-            keyword: "recregion",
+            keyword: "recr",
             command: "qs ipc call recorder region",
             confirm: false,
             icon: "region"
         },
         {
-            category: "quickshell",
+            category: "record",
             label: "Stop Recording",
-            keyword: "recstop",
+            keyword: "recs",
             command: "qs ipc call recorder stop",
             confirm: false,
             icon: "stop"
