@@ -5,7 +5,7 @@ binds {
     Mod+Ctrl+Delete hotkey-overlay-title="HTOP" { spawn-sh "$TERMINAL --class poptop -e htop"; }
     Mod+Shift+F11 hotkey-overlay-title="Toggle Idle-deamon" { spawn-sh "qs ipc call idle toggle"; }
     Mod+V hotkey-overlay-title="Open Editor" { spawn-sh "$TERMINAL nvim"; }
-    Mod+F11 hotkey-overlay-title="Lock Screen" { spawn-sh "slim-locker.py -n -d --no-detailed-logs"; }
+    Mod+F11 hotkey-overlay-title="Lock Screen" { spawn-sh "qs ipc call lock lock"; }
     Mod+Shift+A { spawn-sh "~/.config/niri/scripts/apps.sh"; }
     Mod+T hotkey-overlay-title="Display Time" { spawn "noti-time"; }
     Mod+F2 hotkey-overlay-title="Open Calculator" { spawn "galculator"; }
