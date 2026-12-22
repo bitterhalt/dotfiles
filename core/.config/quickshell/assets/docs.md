@@ -49,7 +49,7 @@ Appearance and behavior live in the Settings menu (`qs ipc call settings open`).
 Stop Mako, Dunst, or whatever notification daemon you're running, and don't start a second polkit agent. If you're replacing an old bar, turn off its autostart too.
 
 ```sh
-qs -p "$HOME/.config/quickshell" --no-detailed-logs
+slim-runner.py -n --no-detailed-logs
 ```
 
 Leave the terminal open so you can see errors. Ctrl+C stops the foreground instance.
@@ -181,51 +181,51 @@ qs ipc call <target> <call> [arguments]
 
 ### Popups and menus
 
-| Target               | Calls                                                    | Effect                                  |
-| -------------------- | -------------------------------------------------------- | --------------------------------------- |
-| `audio`              | `toggle`, `open`, `close`                                | Audio menu                              |
-| `bluetooth`          | `toggle`, `open`, `close`                                | Bluetooth menu                          |
-| `clipboard`          | `toggle`, `open`, `close`, `refresh`, `copySelected`, `deleteSelected` | Clipboard picker |
-| `network`            | `toggle`, `open`, `close`                                | Network menu                            |
-| `notificationCenter` | `toggle`, `open`, `close`                                | Notification history                    |
-| `settings`           | `toggle`, `open`, `close`                                | Settings window                         |
-| `translator`         | `toggle`, `open`, `close`                                | Translator                              |
-| `updates`            | `toggle`, `open`, `close`                                | Package updates popup                   |
-| `weather`            | `toggle`, `open`, `close`                                | Weather forecast                        |
+| Target               | Calls                                                                  | Effect                |
+| -------------------- | ---------------------------------------------------------------------- | --------------------- |
+| `audio`              | `toggle`, `open`, `close`                                              | Audio menu            |
+| `bluetooth`          | `toggle`, `open`, `close`                                              | Bluetooth menu        |
+| `clipboard`          | `toggle`, `open`, `close`, `refresh`, `copySelected`, `deleteSelected` | Clipboard picker      |
+| `network`            | `toggle`, `open`, `close`                                              | Network menu          |
+| `notificationCenter` | `toggle`, `open`, `close`                                              | Notification history  |
+| `settings`           | `toggle`, `open`, `close`                                              | Settings window       |
+| `translator`         | `toggle`, `open`, `close`                                              | Translator            |
+| `updates`            | `toggle`, `open`, `close`                                              | Package updates popup |
+| `weather`            | `toggle`, `open`, `close`                                              | Weather forecast      |
 
 ### Launcher
 
-| Call               | Effect                              |
-| ------------------ | ----------------------------------- |
-| `toggle`           | Open or close                       |
-| `open`, `close`    | Open in Apps mode or close          |
-| `apps`             | Apps mode                           |
-| `emoji`            | Emoji mode                          |
-| `files`, `search`  | File Search mode                    |
-| `calculator`       | Apps mode with `=` typed            |
-| `dmenuSession`     | Current dmenu session ID            |
-| `dmenu ...`        | Internal dmenu runner call          |
+| Call              | Effect                     |
+| ----------------- | -------------------------- |
+| `toggle`          | Open or close              |
+| `open`, `close`   | Open in Apps mode or close |
+| `apps`            | Apps mode                  |
+| `emoji`           | Emoji mode                 |
+| `files`, `search` | File Search mode           |
+| `calculator`      | Apps mode with `=` typed   |
+| `dmenuSession`    | Current dmenu session ID   |
+| `dmenu ...`       | Internal dmenu runner call |
 
 ### Bar and appearance
 
-| Target  | Calls                     | Effect                                |
-| ------- | ------------------------- | ------------------------------------- |
-| `bar`   | `toggle`, `hide`, `show`, `isVisible` | Bar visibility             |
-| `bg`    | `reload`                  | Reload wallpaper                      |
-| `theme` | `refresh`, `usingHellwal` | Regenerate palette or query source    |
+| Target  | Calls                                 | Effect                             |
+| ------- | ------------------------------------- | ---------------------------------- |
+| `bar`   | `toggle`, `hide`, `show`, `isVisible` | Bar visibility                     |
+| `bg`    | `reload`                              | Reload wallpaper                   |
+| `theme` | `refresh`, `usingHellwal`             | Regenerate palette or query source |
 
 ### Session and hardware
 
-| Target          | Calls                                                         | Effect                              |
-| --------------- | ------------------------------------------------------------- | ----------------------------------- |
+| Target          | Calls                                                                                   | Effect                                            |
+| --------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------- |
 | `drives`        | `status`, `refresh`, `mount <path>`, `unmount <path>`, `poweroff <path>`, `open <path>` | Removable drives. Actions return `ok` or `error`. |
-| `idle`          | `toggle`, `isDisabled`, `settings`                            | Idle handling                       |
-| `lock`          | `lock`                                                        | Lock the session                    |
-| `locker`        | `isSecure`                                                    | Lock screen state                   |
-| `notifications` | `toggleDnd`, `enableDnd`, `disableDnd`, `isDnd`, `clear`, `count` | Do Not Disturb and history      |
-| `power`         | `suspend`, `exit`, `reboot`, `shutdown`                       | Power actions                       |
-| `recorder`      | `fullscreen`, `region`, `stop`, `isRecording`                 | Screen recording                    |
-| `volume`        | `up`, `down`, `mute`                                          | Output volume and OSD               |
+| `idle`          | `toggle`, `isDisabled`, `settings`                                                      | Idle handling                                     |
+| `lock`          | `lock`                                                                                  | Lock the session                                  |
+| `locker`        | `isSecure`                                                                              | Lock screen state                                 |
+| `notifications` | `toggleDnd`, `enableDnd`, `disableDnd`, `isDnd`, `clear`, `count`                       | Do Not Disturb and history                        |
+| `power`         | `suspend`, `exit`, `reboot`, `shutdown`                                                 | Power actions                                     |
+| `recorder`      | `fullscreen`, `region`, `stop`, `isRecording`                                           | Screen recording                                  |
+| `volume`        | `up`, `down`, `mute`                                                                    | Output volume and OSD                             |
 
 ## Launcher guide
 
@@ -233,11 +233,11 @@ Open with `Mod+D` or `qs ipc call launcher toggle`. Typing filters the current m
 
 ### Modes
 
-| Mode  | Shortcut | Searches                               |
-| ----- | -------- | -------------------------------------- |
-| Apps  | `Ctrl+A` | Applications and quick actions         |
-| Emoji | `Ctrl+E` | Emoji by name                          |
-| Files | `Ctrl+S` | Local files                            |
+| Mode  | Shortcut | Searches                       |
+| ----- | -------- | ------------------------------ |
+| Apps  | `Ctrl+A` | Applications and quick actions |
+| Emoji | `Ctrl+E` | Emoji by name                  |
+| Files | `Ctrl+S` | Local files                    |
 
 `Ctrl+←` and `Ctrl+→` cycle modes.
 
