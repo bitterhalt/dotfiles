@@ -13,6 +13,8 @@ Rectangle {
     readonly property int appIconSize: 34
     readonly property bool critical: notification && notification.urgency === NotificationUrgency.Critical
     readonly property color criticalTextColor: config.criticalYellow
+    readonly property string iconSource: HistoryModel.appIconSource(root.notification, (name, fallback) => Quickshell.iconPath(name, fallback))
+    readonly property bool showIcon: root.iconSource !== "" && (appIcon.status === Image.Loading || appIcon.status === Image.Ready)
 
     implicitHeight: HistoryModel.toastHeight(config)
     clip: true
@@ -26,33 +28,24 @@ Rectangle {
 
         objectName: "notificationIconBox"
         anchors.right: parent.right
-        anchors.rightMargin: config.panelPadding
+        anchors.rightMargin: root.showIcon ? config.previewPadding : 0
         anchors.verticalCenter: parent.verticalCenter
-        width: root.appIconSize
-        height: width
+        width: root.showIcon ? root.appIconSize : 0
+        height: root.appIconSize
+        visible: root.showIcon
 
         Image {
             id: appIcon
             objectName: "notificationIcon"
 
             anchors.fill: parent
-            source: root.critical ? "" : HistoryModel.appIconSource(root.notification, (name, fallback) => Quickshell.iconPath(name, fallback))
-            sourceSize.width: Math.ceil(width * Screen.devicePixelRatio * 2)
-            sourceSize.height: Math.ceil(height * Screen.devicePixelRatio * 2)
+            source: root.iconSource
+            sourceSize.width: Math.ceil(root.appIconSize * Screen.devicePixelRatio * 2)
+            sourceSize.height: Math.ceil(root.appIconSize * Screen.devicePixelRatio * 2)
             fillMode: Image.PreserveAspectFit
             smooth: true
             asynchronous: true
             visible: status === Image.Ready
-        }
-
-        Text {
-            objectName: "notificationFallbackIcon"
-            anchors.centerIn: parent
-            visible: !appIcon.visible
-            color: root.critical ? root.criticalTextColor : config.muted
-            font.family: config.iconFontFamily
-            font.pointSize: config.iconSize
-            text: root.critical ? "󰀧" : "󰂚"
         }
     }
 
@@ -61,11 +54,11 @@ Rectangle {
         objectName: "notificationContent"
 
         anchors.left: parent.left
-        anchors.leftMargin: config.panelPadding
+        anchors.leftMargin: config.previewPadding
         anchors.right: imageBox.left
-        anchors.rightMargin: config.panelPadding
+        anchors.rightMargin: config.previewPadding
         anchors.verticalCenter: parent.verticalCenter
-        spacing: config.panelPadding
+        spacing: config.spacingControl
 
         Text {
             objectName: "notificationTitle"

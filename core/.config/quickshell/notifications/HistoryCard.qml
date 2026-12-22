@@ -16,10 +16,14 @@ Rectangle {
     readonly property color criticalTextColor: config.criticalYellow
     readonly property bool highlighted: selected || hover.hovered
     readonly property int expandedBodyLineLimit: 8
+    readonly property int edgePadding: 16
+    readonly property int appIconSize: 34
+    readonly property int iconGap: 12
     readonly property bool expandableBody: bodyText.truncated || bodyText.text.length > 80 || actionEntries.length > 0 || expanded
     property string timeLabel: ""
     property string appIconSource: ""
     property var actionEntries: []
+    readonly property bool showIcon: root.appIconSource !== "" && (thumbnail.status === Image.Loading || thumbnail.status === Image.Ready)
 
     signal picked
     signal expandRequested
@@ -54,46 +58,38 @@ Rectangle {
         }
     }
 
-    // Notification icon on the right; app photos are not expanded here.
+    // Real notification icon on the right; no placeholder when one is missing.
     Item {
         id: imageBox
         objectName: "historyIconBox"
 
         anchors.right: parent.right
-        anchors.rightMargin: 16
+        anchors.rightMargin: root.showIcon ? root.edgePadding : 0
         anchors.verticalCenter: parent.verticalCenter
-        width: 34
-        height: 34
+        width: root.showIcon ? root.appIconSize : 0
+        height: root.appIconSize
+        visible: root.showIcon
 
         Image {
             id: thumbnail
             objectName: "historyAppIcon"
             anchors.fill: parent
-            source: root.critical ? "" : root.appIconSource
-            sourceSize.width: Math.ceil(width * Screen.devicePixelRatio * 2)
-            sourceSize.height: Math.ceil(height * Screen.devicePixelRatio * 2)
+            source: root.appIconSource
+            sourceSize.width: Math.ceil(root.appIconSize * Screen.devicePixelRatio * 2)
+            sourceSize.height: Math.ceil(root.appIconSize * Screen.devicePixelRatio * 2)
             fillMode: Image.PreserveAspectFit
             smooth: true
             asynchronous: true
             visible: status === Image.Ready
-        }
-
-        Text {
-            anchors.centerIn: parent
-            visible: !thumbnail.visible
-            text: root.critical ? "󰀧" : "󰂚"
-            color: root.critical ? root.criticalTextColor : root.highlighted ? config.fg : config.muted
-            font.family: config.iconFontFamily
-            font.pointSize: config.iconSize
         }
     }
 
     Column {
         id: content
         objectName: "historyCardContent"
-        x: 16
+        x: root.edgePadding
         y: 10
-        width: Math.max(0, imageBox.x - x - 12)
+        width: Math.max(0, parent.width - x - (root.showIcon ? root.appIconSize + root.iconGap + root.edgePadding : root.edgePadding))
         spacing: config.spacingTight
 
         // Summary and timestamp share the first line, followed by the message body.

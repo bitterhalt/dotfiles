@@ -454,6 +454,34 @@ Item {
             compare(iconBox.y + iconBox.height / 2, card.height / 2);
         }
 
+        function test_missing_icon_reclaims_space_for_text() {
+            const note = notification(1);
+            const plain = createTemporaryObject(cardComponent, host, {
+                width: 340,
+                config: config,
+                notification: note
+            });
+            waitForPolish(host.Window.window);
+            compare(findText(plain, "󰂚"), null);
+            compare(findChild(plain, "historyIconBox").width, 0);
+            const edgePadding = 16;
+            const plainWidth = findChild(plain, "historyCardContent").width;
+            compare(plainWidth, plain.width - edgePadding * 2);
+            plain.destroy();
+            wait(0);
+
+            const svgIcon = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"><rect width="16" height="16" fill="blue"/></svg>');
+            card = createTemporaryObject(cardComponent, host, {
+                width: 340,
+                config: config,
+                notification: note,
+                appIconSource: svgIcon
+            });
+            waitForPolish(host.Window.window);
+            tryVerify(() => findChild(card, "historyAppIcon").visible);
+            compare(findChild(card, "historyCardContent").width, plainWidth - card.appIconSize - card.iconGap);
+        }
+
         function test_low_urgency_toast_policy() {
             verify(ToastPolicy.shouldShow({
                 urgency: 0,
@@ -517,10 +545,8 @@ Item {
                 "actionEntries": Model.actionsFor(note.actions)
             });
             waitForPolish(host.Window.window);
-            const icon = findText(card, "󰀧");
-            verify(icon !== null);
-            compare(icon.color, card.criticalTextColor);
-            verify(!findChild(card, "historyAppIcon").visible);
+            compare(findText(card, "󰀧"), null);
+            tryVerify(() => findChild(card, "historyAppIcon").visible);
             compare(card.color, Qt.alpha(config.selectionBackground, 0.10));
             compare(findText(card, note.summary).color, card.criticalTextColor);
             compare(findText(card, "12:34").color, config.muted);
