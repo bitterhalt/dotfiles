@@ -78,7 +78,7 @@ Tests need Qt 6's `qmltestrunner` on `PATH`, or set `QMLTESTRUNNER` to its full 
 
 ## Getting started
 
-Follow the [Slimshell guide](assets/docs.md) for dependencies, Niri startup, keybindings, optional feature setup, every IPC call, and a walkthrough of the launcher. Install into `~/.config/quickshell`, then run:
+Follow the [Slimshell guide](assets/docs.md) for Niri startup, keybindings, optional feature setup, every IPC call, and a walkthrough of the launcher. Install into `~/.config/quickshell`, then run:
 
 ```bash
 qs -p "$HOME/.config/quickshell" --no-detailed-logs

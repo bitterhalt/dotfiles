@@ -2,35 +2,7 @@
 
 Slimshell runs inside a Niri session you already have up and running. Your compositor config stays exactly as it is.
 
-## 1. Install dependencies
-
-Grab these from your distro's package manager:
-
-- Niri plus a current Qt 6 build of [Quickshell](https://quickshell.org/docs/guide/install-setup/), with its Wayland, PipeWire, Networking, Bluetooth, UPower, Polkit and PAM modules.
-- PipeWire, NetworkManager, BlueZ, UPower and polkit, and make sure those services are actually running.
-- Symbols Nerd Font Mono for the icons, plus whatever text font you like.
-- Git, for cloning the repo.
-- `dbus-monitor`, which ships with D-Bus. Clocks refresh right after resume because of it.
-
-Only install the extras for features you'll use:
-
-| Feature                    | Dependencies                                                              |
-| -------------------------- | ------------------------------------------------------------------------- |
-| Clipboard history          | `cliphist`, `wl-clipboard`                                                |
-| File search                | `fd`; file opening also uses `file`, `xdg-open`, a terminal and an editor |
-| Administrator file editing | `sudo` with permission to use `sudoedit`                                  |
-| Calculator                 | `qalc`, `wl-copy`                                                         |
-| Emoji                      | An emoji list, described below; `wl-copy` to copy selections              |
-| Audio card profiles        | `pactl` and PipeWire's PulseAudio compatibility service                   |
-| Removable drives           | `udisks2` (`udisksctl`) and `lsblk`; `xdg-open` to open mountpoints       |
-| Screen recording           | `gpu-screen-recorder`, `notify-send`                                      |
-| Wallpaper helper           | Python 3, ImageMagick (`magick`), `awww`; Hellwal for generated colors    |
-| Translation                | Python 3, `wl-copy`, and a DeepL API key                                  |
-| Locking and suspension     | Linux-PAM, Bash and systemd/logind; see the lock-screen check below       |
-
-`notify-send` comes from a package called `libnotify` on most distros. Some rename `fd`, but Slimshell looks for `fd` on `PATH`. Menus launch `$TERMINAL` and commands go through a shell, so set `TERMINAL` and `EDITOR` in whatever starts the shell. Leave them unset and file search uses `foot` and `nvim`.
-
-## 2. Install the configuration
+## 1. Install the configuration
 
 Back up any existing `~/.config/quickshell` before you start. Then clone the dotfiles and link the shell in:
 
@@ -44,7 +16,7 @@ Keep that `~/.config/quickshell` path: several helpers hard-code it. If you put 
 
 Appearance and behavior live in the Settings menu (`qs ipc call settings open`). The optional launcher actions in `launcher/UserActions.qml` cover local tools like `sup`, `vopen`, and `tmux-sysmon.sh`. Some of those entries point at personal scripts from my [dotfiles](https://github.com/bitterhalt/dotfiles), so look them over and swap out anything you don't want. None of this touches your own dmenu scripts.
 
-## 3. Try it in your Niri session
+## 2. Try it in your Niri session
 
 Stop Mako, Dunst, or whatever notification daemon you're running, and don't start a second polkit agent. If you're replacing an old bar, turn off its autostart too.
 
@@ -66,12 +38,12 @@ Make sure you can unlock again before you trust automatic locking or suspension.
 
 Automatic locking, monitor power-off and suspension are on the Idle page of the Settings menu (`qs ipc call idle settings`). A timeout of `0` turns that action off.
 
-## 4. Add Niri startup and keybindings
+## 3. Add Niri startup and keybindings
 
 Drop this into your Niri config, folding the bindings into your existing `binds` block:
 
 ```kdl
-spawn-sh-at-startup "qs -n --no-detailed-logs"
+spawn-sh-at-startup "slim-runner.py -n --no-detailed-logs"
 
 binds {
     Mod+Space { spawn-sh "qs ipc call launcher toggle"; }
@@ -86,7 +58,7 @@ binds {
 
 Startup takes effect on your next session. Don't launch a second copy if one is already up. The [IPC cheat sheet](#ipc-cheat-sheet) below lists the other calls.
 
-## 5. Set up optional features
+## 4. Set up optional features
 
 ### Settings
 
@@ -279,4 +251,4 @@ printf '%s\n' Search 'New Note' TODO Delete | ~/.config/quickshell/launcher/dmen
 
 Update with `git -C ~/.config/quickshell pull --ff-only`. Commit or stash local changes first, since Git won't overwrite conflicting work.
 
-If startup breaks, stop the running instance and rerun the foreground command from step 3. A missing QML module means your Quickshell build is too old or missing an integration. Missing icons usually means you skipped the Nerd Font.
+If startup breaks, stop the running instance and rerun the foreground command from step 2. A missing QML module means your Quickshell build is too old or missing an integration. Missing icons usually mean the Nerd Font isn't installed.
