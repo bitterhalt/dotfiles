@@ -64,6 +64,9 @@ Item {
             compare(metrics.contentSpacing, fixtureConfig.panelPadding);
             compare(metrics.cardHeight, metrics.dmenuChromeHeight + metrics.rowHeight * 7);
             compare(metrics.dmenuChromeHeight, metrics.inputHeight + metrics.contentSpacing + metrics.panelInset);
+            metrics.visibleRows = 0;
+            compare(metrics.cardHeight, metrics.inputHeight + metrics.panelInset);
+            metrics.visibleRows = 7;
             metrics.targetScreen = {height: 400};
             metrics.visibleRows = metrics.availableDmenuRows;
             verify(metrics.cardHeight <= 400 - fixtureConfig.popupGap * 2);

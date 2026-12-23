@@ -13,6 +13,7 @@ bc
 bluetui
 bluez
 bluez-utils
+brave-origin-bin
 brightnessctl
 btop
 btrfs-assistant

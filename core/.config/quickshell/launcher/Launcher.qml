@@ -244,7 +244,7 @@ Item {
     readonly property int availableDmenuRows: targetScreen ? Math.max(0, Math.floor((targetScreen.height - config.popupGap * 2 - dmenuChromeHeight) / rowHeight)) : maxVisibleRows
     readonly property int visibleRows: dmenuMode ? Dmenu.visibleRows(dmenuLines, dmenuMinimalLines, dmenuItems.length, availableDmenuRows) : maxVisibleRows
 
-    readonly property int cardHeight: dmenuChromeHeight + visibleRows * rowHeight
+    readonly property int cardHeight: inputHeight + panelInset + (visibleRows > 0 ? contentSpacing + visibleRows * rowHeight : 0)
 
     function close(): void {
         finalizeClose();

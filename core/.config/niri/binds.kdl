@@ -35,6 +35,7 @@ binds {
     Mod+Shift+T hotkey-overlay-title="Open Tmux Helper" { spawn-sh "menu-tmuxer"; }
     Mod+Ctrl+W hotkey-overlay-title="Display Weather" { spawn-sh "qs ipc call weather toggle"; }
     Mod+D hotkey-overlay-title="Run Application Launcher" { spawn-sh "qs ipc call launcher toggle"; }
+    Mod+S hotkey-overlay-title="Search Local Files" { spawn-sh "qs ipc call launcher files"; }
     Mod+F1 hotkey-overlay-title="Open Quickshell Settings" { spawn-sh "qs ipc call settings toggle"; }
     Mod+F3 { spawn-sh "$TERMINAL --class keybind-cc -e nvim ~/.config/niri/keybinds.md"; }
     Mod+F4  hotkey-overlay-title="Process Killer" { spawn "menu-killer"; }
