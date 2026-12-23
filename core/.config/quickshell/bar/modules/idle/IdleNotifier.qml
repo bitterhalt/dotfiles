@@ -9,11 +9,11 @@ Item {
 
     visible: false
 
-    property string state: ""
+    property string statusText: ""
     property bool toastShown: false
 
-    function show(newState): void {
-        state = newState;
+    function show(message): void {
+        statusText = message;
         toastShown = true;
         toastTimer.restart();
     }
@@ -25,7 +25,7 @@ Item {
         surfaceWidth: 160
         iconText: "󱐋"
         title: "Idle timer"
-        subtitle: root.state
+        subtitle: root.statusText
     }
 
     Timer {

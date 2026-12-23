@@ -188,7 +188,6 @@ FocusScope {
             }
 
             ToggleSwitch {
-                id: dndSwitch
                 config: root.config
                 checked: root.notificationService.dnd
                 onToggled: {

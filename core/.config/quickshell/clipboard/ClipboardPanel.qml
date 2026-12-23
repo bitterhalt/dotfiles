@@ -314,7 +314,6 @@ PanelWindow {
                 height: parent.height
 
                 ListView {
-                    id: entriesList
                     objectName: "clipboardEntries"
 
                     anchors.fill: parent

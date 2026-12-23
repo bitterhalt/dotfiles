@@ -9,7 +9,7 @@ Item {
     required property var config
 
     property string text: "…"
-    property var data: ({
+    property var result: ({
             available: false,
             forecast: []
         })
@@ -32,7 +32,7 @@ Item {
     }
 
     function unavailable(): void {
-        data = {
+        result = {
             available: false,
             forecast: []
         };
@@ -46,11 +46,11 @@ Item {
             onStreamFinished: {
                 root.replyReceived = true;
                 try {
-                    const result = JSON.parse(text);
-                    if (typeof result.available !== "boolean")
+                    const parsed = JSON.parse(text);
+                    if (typeof parsed.available !== "boolean")
                         throw new Error("Invalid weather response");
-                    root.data = result;
-                    root.text = result.text || "⚠ N/A";
+                    root.result = parsed;
+                    root.text = parsed.text || "⚠ N/A";
                 } catch (_) {
                     root.unavailable();
                 }

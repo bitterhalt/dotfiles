@@ -1,6 +1,6 @@
 import QtQuick
 
-// Shared highlighted row used by the main and recorder menus.
+// Shared highlighted row for menus and popup lists.
 Item {
     id: root
 

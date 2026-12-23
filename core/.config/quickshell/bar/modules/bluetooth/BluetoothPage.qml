@@ -162,7 +162,6 @@ Column {
     }
 
     Column {
-        id: deviceList
         objectName: "bluetoothDeviceList"
         width: parent.width
         spacing: 2
@@ -245,7 +244,6 @@ Column {
     }
 
     KeyboardHelp {
-        id: bluetoothHelp
         objectName: "bluetoothKeyboardHelp"
         width: parent.width
         visible: root.helpOpen

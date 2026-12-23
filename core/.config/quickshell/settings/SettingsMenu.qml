@@ -454,8 +454,6 @@ Item {
             }
 
             Item {
-                id: bodyArea
-
                 width: parent.width
                 height: list.height
 

@@ -233,8 +233,6 @@ Scope {
 
     // "+N more" chip, in its own surface right below the last toast.
     PanelWindow {
-        id: chipWindow
-
         screen: root.targetScreen
         anchors.top: true
         anchors.left: true

@@ -1,7 +1,6 @@
 import QtQuick
 import Quickshell
 import Quickshell.Wayland
-import "../components"
 
 // Workspace overview for a hidden bar: shown only on focused-output workspace
 // switches while the bar is off, so it never duplicates the bar's module.
@@ -59,8 +58,6 @@ Item {
         active: osd.osdVisible
 
         PanelWindow {
-            id: osdWindow
-
             screen: osd.targetScreen
             anchors {
                 top: true
@@ -126,7 +123,7 @@ Item {
                             renderType: Text.NativeRendering
                             text: chip.modelData.name || String(chip.modelData.idx)
                             color: chip.active ? osd.config.selectionForeground : chip.urgent ? osd.config.urgent : osd.config.muted
-                            font.pointSize: osd.config.textSize
+                            font.pointSize: osd.config.textSizeNormal
                             font.weight: chip.active ? Font.DemiBold : Font.Normal
                         }
                     }

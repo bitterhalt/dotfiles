@@ -87,7 +87,6 @@ ShellRoot {
     }
 
     Updates {
-        id: appUpdates
         config: appConfig
         targetScreen: root.activeScreen
     }
@@ -230,7 +229,6 @@ ShellRoot {
     }
 
     VolumeOsd {
-        id: appVolumeOsd
         config: appConfig
         targetScreen: root.activeScreen
     }

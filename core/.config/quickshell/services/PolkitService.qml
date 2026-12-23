@@ -39,8 +39,6 @@ Scope {
     }
 
     PanelWindow {
-        id: promptWindow
-
         screen: root.targetScreen
         visible: agent.isActive
         color: "transparent"

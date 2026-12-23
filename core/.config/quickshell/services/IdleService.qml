@@ -65,7 +65,6 @@ Item {
         wakeScreens()
 
     IdleMonitor {
-        id: lockIdle
         // When both deadlines match, the monitor-off readiness check locks first.
         enabled: root.automaticEnabled && root.lockTimeout > 0 && (root.offTimeout === 0 || root.lockTimeout !== root.offTimeout)
         timeout: root.lockTimeout
@@ -94,7 +93,6 @@ Item {
     }
 
     IdleMonitor {
-        id: suspendIdle
         enabled: root.automaticEnabled && root.suspendTimeout > 0
         timeout: root.suspendTimeout
         respectInhibitors: true

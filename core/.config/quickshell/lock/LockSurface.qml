@@ -223,15 +223,11 @@ Rectangle {
 
     // Date and time above the password prompt.
     Column {
-        id: clockGroup
-
         anchors.horizontalCenter: parent.horizontalCenter
         y: 80
         spacing: 8
 
         Label {
-            id: dateLabel
-
             anchors.horizontalCenter: parent.horizontalCenter
             renderType: Text.NativeRendering
             font.pointSize: 24
@@ -266,8 +262,6 @@ Rectangle {
 
     // Password feedback and authentication status.
     ColumnLayout {
-        id: feedbackColumn
-
         spacing: 16
 
         anchors {

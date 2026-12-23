@@ -196,8 +196,6 @@ PanelWindow {
                     visible: row.modelData.kind === "package"
 
                     Text {
-                        id: packageName
-
                         anchors.left: parent.left
                         anchors.leftMargin: config.spacingControl
                         anchors.right: versions.left

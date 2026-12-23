@@ -533,8 +533,6 @@ Item {
     }
 
     PanelWindow {
-        id: launcherWindow
-
         screen: root.targetScreen
         visible: root.opened
         color: "transparent"

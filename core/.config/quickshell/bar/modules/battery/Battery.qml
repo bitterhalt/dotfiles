@@ -1,8 +1,6 @@
 import QtQuick
 
 Item {
-    id: batteryModule
-
     required property var config
     required property var barWindow
     required property var battery

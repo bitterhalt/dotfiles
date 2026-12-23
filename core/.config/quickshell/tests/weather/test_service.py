@@ -62,18 +62,18 @@ Item {
             process.stdout.text = JSON.stringify({available: true, text: "12°C", forecast: []});
             process.stdout.streamFinished();
             compare(service.text, "12°C");
-            verify(service.data.available);
+            verify(service.result.available);
             process.running = false;
             service.refresh(false);
             compare(process.command.length, 2);
             process.stdout.text = "broken";
             process.stdout.streamFinished();
-            verify(!service.data.available);
+            verify(!service.result.available);
             compare(service.text, "⚠ N/A");
             process.running = false;
             service.refresh(false);
             process.exited(1);
-            verify(!service.data.available);
+            verify(!service.result.available);
         }
 
         function test_manual_location_adds_argument() {

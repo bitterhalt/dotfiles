@@ -31,14 +31,10 @@ Item {
         spacing: config.spacingControl
 
         Item {
-            id: toggleButton
-
             width: root.trayItemWidth
             height: revealer.height
 
             Text {
-                id: toggleIcon
-
                 anchors.centerIn: parent
                 color: revealer.hovered || revealer.revealLocked ? config.fg : config.muted
                 font.family: config.iconFontFamily

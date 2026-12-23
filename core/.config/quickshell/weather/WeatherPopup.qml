@@ -77,7 +77,7 @@ FocusScope {
             Label {
                 Layout.fillWidth: true
                 Layout.minimumWidth: 0
-                text: root.weatherData.data.place || "Weather"
+                text: root.weatherData.result.place || "Weather"
                 font.weight: Font.DemiBold
                 font.family: config.textFontFamily
                 font.pointSize: config.textSizeNormal
@@ -108,7 +108,7 @@ FocusScope {
                 Text {
                     objectName: "weatherConditionIcon"
                     anchors.centerIn: parent
-                    text: root.weatherData.data.icon || "✨"
+                    text: root.weatherData.result.icon || "✨"
                     font.pointSize: root.mainIconSize
                     font.family: config.textFontFamily
                 }
@@ -122,7 +122,7 @@ FocusScope {
                 Label {
                     objectName: "weatherTemperature"
                     Layout.fillWidth: true
-                    text: root.weatherData.data.available ? root.weatherData.data.temperature + "°C" : "N/A"
+                    text: root.weatherData.result.available ? root.weatherData.result.temperature + "°C" : "N/A"
                     font.pointSize: root.mainTemperatureSize
                     font.family: config.textFontFamily
                     font.weight: Font.Bold
@@ -133,7 +133,7 @@ FocusScope {
                     wrapMode: Text.WordWrap
                     color: config.muted
                     font.pointSize: config.textSizeSmall
-                    text: root.weatherData.data.available ? root.weatherData.data.condition + " · Feels like " + root.weatherData.data.feels + "°" : root.weatherData.refreshing ? "Loading weather…" : "Weather unavailable"
+                    text: root.weatherData.result.available ? root.weatherData.result.condition + " · Feels like " + root.weatherData.result.feels + "°" : root.weatherData.refreshing ? "Loading weather…" : "Weather unavailable"
                 }
             }
         }
@@ -150,37 +150,37 @@ FocusScope {
             Detail {
                 icon: "󰖌"
                 label: "Humidity"
-                value: root.weatherData.data.humidity + "%"
+                value: root.weatherData.result.humidity + "%"
             }
 
             Detail {
                 icon: "󰖝"
                 label: "Wind"
-                value: root.weatherData.data.wind + " km/h " + root.weatherData.data.windDirection
+                value: root.weatherData.result.wind + " km/h " + root.weatherData.result.windDirection
             }
 
             Detail {
                 icon: "󰈈"
                 label: "Visibility"
-                value: root.weatherData.data.visibility + " km"
+                value: root.weatherData.result.visibility + " km"
             }
 
             Detail {
                 icon: "󰖙"
                 label: "UV index"
-                value: String(root.weatherData.data.uv)
+                value: String(root.weatherData.result.uv)
             }
 
             Detail {
                 icon: "󰖜"
                 label: "Sunrise"
-                value: root.weatherData.data.sunrise || ""
+                value: root.weatherData.result.sunrise || ""
             }
 
             Detail {
                 icon: "󰖛"
                 label: "Sunset"
-                value: root.weatherData.data.sunset || ""
+                value: root.weatherData.result.sunset || ""
             }
 
             RowLayout {
@@ -192,8 +192,8 @@ FocusScope {
 
                 Icon {
                     objectName: "weatherMoonIcon"
-                    visible: !!root.weatherData.data.moon
-                    text: root.weatherData.data.moon ? root.weatherData.data.moon.icon : ""
+                    visible: !!root.weatherData.result.moon
+                    text: root.weatherData.result.moon ? root.weatherData.result.moon.icon : ""
                     font.family: config.textFontFamily
                     font.pointSize: root.moonIconSize * 1.30
                 }
@@ -211,7 +211,7 @@ FocusScope {
                     horizontalAlignment: Text.AlignHCenter
                     elide: Text.ElideRight
                     font.pointSize: config.textSizeSmall
-                    text: root.weatherData.data.moon ? root.weatherData.data.moon.name : "Moon information unavailable"
+                    text: root.weatherData.result.moon ? root.weatherData.result.moon.name : "Moon information unavailable"
                 }
 
                 Label {
@@ -220,14 +220,12 @@ FocusScope {
                     Layout.rightMargin: 6
                     horizontalAlignment: Text.AlignRight
                     font.pointSize: config.textSizeSmall
-                    text: root.weatherData.data.moon ? root.weatherData.data.moon.illumination + "%" : ""
+                    text: root.weatherData.result.moon ? root.weatherData.result.moon.illumination + "%" : ""
                 }
             }
         }
 
         ExpanderHeader {
-            id: forecastToggle
-
             objectName: "weatherForecastToggle"
             config: root.config
             text: "7-DAY FORECAST"
@@ -236,7 +234,7 @@ FocusScope {
         }
 
         Repeater {
-            model: root.forecastExpanded ? (root.weatherData.data.forecast || []) : []
+            model: root.forecastExpanded ? (root.weatherData.result.forecast || []) : []
 
             delegate: Rectangle {
                 id: forecastRow
@@ -344,7 +342,7 @@ FocusScope {
                 anchors.fill: parent
                 anchors.leftMargin: 6
                 anchors.rightMargin: 6
-                text: root.weatherData.data.available ? detail.value : "—"
+                text: root.weatherData.result.available ? detail.value : "—"
                 verticalAlignment: Text.AlignVCenter
                 horizontalAlignment: Text.AlignRight
                 elide: Text.ElideRight

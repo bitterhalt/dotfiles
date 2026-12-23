@@ -17,7 +17,7 @@ Item {
     }
     QtObject {
         id: weather
-        property var data: ({
+        property var result: ({
                 available: false,
                 forecast: []
             })
@@ -50,7 +50,7 @@ Item {
             weather.refreshing = false;
             weather.forecastExpanded = false;
             weather.calls = 0;
-            weather.data = {
+            weather.result = {
                 available: false,
                 forecast: []
             };
@@ -89,7 +89,7 @@ Item {
         }
         function test_icon_and_text_sizes_are_independent() {
             weather.forecastExpanded = true;
-            weather.data = {
+            weather.result = {
                 available: true,
                 temperature: 12,
                 moon: {
@@ -141,7 +141,7 @@ Item {
             // Regression: capping the value width from the detail row's own
             // width fed layout output back into its input, so Qt logged
             // "Detected recursive rearrange" and aborted the layout pass.
-            weather.data = {
+            weather.result = {
                 available: true,
                 place: "Example",
                 icon: "☀",
@@ -164,7 +164,7 @@ Item {
             verify(probe !== null);
             wait(50);
             for (let i = 0; i < 30; ++i) {
-                weather.data = Object.assign({}, weather.data, {
+                weather.result = Object.assign({}, weather.result, {
                     wind: 1234 + i,
                     visibility: 12345 + i
                 });
@@ -175,7 +175,7 @@ Item {
             verify(popup.width > 0);
         }
         function test_forecast_starts_collapsed_and_toggles() {
-            weather.data = {
+            weather.result = {
                 available: true,
                 forecast: Array.from({
                     length: 7
@@ -216,7 +216,7 @@ Item {
         }
         function test_complete_forecast_fits_surface() {
             weather.forecastExpanded = true;
-            weather.data = {
+            weather.result = {
                 available: true,
                 place: "Example",
                 icon: "☀",

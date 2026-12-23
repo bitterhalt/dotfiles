@@ -88,7 +88,7 @@ ItemRevealer {
             color: config.fg
             font.pointSize: config.textSizeNormal
             font.weight: Font.DemiBold
-            text: root.weatherData.data.available ? root.weatherData.data.temperature + "°C" : "N/A"
+            text: root.weatherData.result.available ? root.weatherData.result.temperature + "°C" : "N/A"
             MouseArea {
                 anchors.fill: parent
                 cursorShape: Qt.PointingHandCursor

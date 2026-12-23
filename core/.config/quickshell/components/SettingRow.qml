@@ -23,8 +23,6 @@ Item {
     implicitHeight: stacked ? stackedOffset + stackedHeight : 32
 
     Text {
-        id: labelItem
-
         renderType: Text.NativeRendering
         x: root.contentInset
         y: root.stacked ? config.spacingTight : (root.height - height) / 2
