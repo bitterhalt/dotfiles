@@ -43,7 +43,6 @@ return {
         -- warn = "W ",
         colors = { error = "#cc241d", warn = "#d79921" },
       },
-      git = { enabled = true, icon = "", max_length = 24 },
       cursor = { enabled = true, separator = " | ", progress = false },
       highlights = {
         -- SlimlineActive = { bold = true },
