@@ -163,13 +163,6 @@ window-rule {
     default-window-height { fixed 300; }
 }
 
-
-window-rule {
-    match app-id="org.quickshell" title="slim-translator"
-    open-floating true
-    default-floating-position x=10 y=10 relative-to="top-right"
-}
-
 window-rule {
     match app-id="galculator"
     open-floating true
