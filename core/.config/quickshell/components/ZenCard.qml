@@ -8,7 +8,7 @@ PanelWindow {
     required property var config
     required property var targetScreen
     required property var resumeService
-    readonly property int horizontalPadding: 24
+    readonly property int horizontalPadding: 12
     readonly property int verticalPadding: 12
 
     screen: targetScreen

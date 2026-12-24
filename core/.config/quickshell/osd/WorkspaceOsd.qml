@@ -14,8 +14,7 @@ Item {
     required property var targetScreen
     required property bool barVisible
 
-    // Match ZenCard's inset; the surface opacity comes from Settings.
-    readonly property int horizontalPadding: 24
+    readonly property int horizontalPadding: 12
     readonly property int verticalPadding: 12
 
     property bool osdVisible: false
