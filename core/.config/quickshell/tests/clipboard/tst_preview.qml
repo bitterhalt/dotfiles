@@ -40,12 +40,24 @@ Item {
             const label = findChild(row, "clipboardHistoryLabel");
             compare(label.text, "Text");
             compare(label.color, fixtureConfig.fg);
+            compare(label.elide, Text.ElideRight);
             row.entry = {
-                isImage: true
+                isImage: true,
+                preview: "Image (1920x1080)"
             };
             row.selected = true;
-            compare(label.text, "Image");
+            compare(label.text, "Image (1920x1080)");
             compare(label.color, fixtureConfig.selectionForeground);
+            row.entry = {
+                isImage: false,
+                preview: "first line\nsecond\tline  "
+            };
+            compare(label.text, "first line second line");
+            row.entry = {
+                isImage: false,
+                preview: "   "
+            };
+            compare(label.text, "Text");
         }
 
         function test_empty_and_text_states() {

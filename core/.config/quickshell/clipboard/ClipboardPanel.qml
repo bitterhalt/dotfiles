@@ -29,7 +29,6 @@ PanelWindow {
 
     readonly property int panelWidth: 720
     readonly property int panelHeight: 420
-    readonly property int historyWidth: 160
     readonly property int rowHeight: 36
     readonly property string previewPath: (Quickshell.env("XDG_RUNTIME_DIR") || "/tmp") + "/quickshell/clipboard-preview-" + Quickshell.processId + ".img"
     readonly property var filteredEntries: {
@@ -297,7 +296,7 @@ PanelWindow {
             }
         }
 
-        // Left: compact history rows. Right: preview for the selected entry.
+        // Left: history rows with snippets. Right: preview for the selected entry.
         Row {
             objectName: "clipboardBody"
             anchors.top: header.bottom
@@ -310,7 +309,8 @@ PanelWindow {
             spacing: config.spacingControl
 
             Item {
-                width: root.historyWidth
+                objectName: "clipboardHistory"
+                width: (parent.width - parent.spacing) / 2
                 height: parent.height
 
                 ListView {
@@ -342,7 +342,7 @@ PanelWindow {
                 imagePath: root.previewPath
                 previewText: root.selectedText
                 historyEmpty: root.entries.length === 0
-                width: Math.max(0, parent.width - root.historyWidth - parent.spacing)
+                width: (parent.width - parent.spacing) / 2
                 height: parent.height
             }
         }

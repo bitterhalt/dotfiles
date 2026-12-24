@@ -6,6 +6,10 @@ Item {
     required property var config
     required property var entry
     property bool selected: false
+    readonly property string label: {
+        const snippet = String(root.entry.preview || "").replace(/[\r\n\t]+/g, " ").trim();
+        return snippet !== "" ? snippet : (root.entry.isImage ? "Image" : "Text");
+    }
 
     Rectangle {
         anchors.fill: parent
@@ -33,6 +37,7 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
         color: root.selected ? config.selectionForeground : config.fg
         font.pointSize: config.textSizeMedium
-        text: root.entry.isImage ? "Image" : "Text"
+        elide: Text.ElideRight
+        text: root.label
     }
 }
