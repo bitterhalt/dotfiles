@@ -61,7 +61,7 @@ QtObject {
             icon: "settings"
         },
         {
-            category: "screenshot",
+            category: "capture",
             label: "Screenshot Fullscreen",
             keyword: "scf",
             command: "wl-shot -f",
@@ -69,7 +69,7 @@ QtObject {
             icon: "camera"
         },
         {
-            category: "screenshot",
+            category: "capture",
             label: "Screenshot Region",
             keyword: "scr",
             command: "wl-shot -r",
@@ -77,7 +77,7 @@ QtObject {
             icon: "camera"
         },
         {
-            category: "screenshot",
+            category: "capture",
             label: "Screenshot Delay (5sec)",
             keyword: "sct",
             command: "wl-shot -t",
@@ -85,23 +85,23 @@ QtObject {
             icon: "camera"
         },
         {
-            category: "record",
+            category: "capture",
             label: "Record Fullscreen",
             keyword: "recf",
             command: "qs ipc call recorder fullscreen",
             confirm: false,
-            icon: "record"
+            icon: "video"
         },
         {
-            category: "record",
+            category: "capture",
             label: "Record Region",
             keyword: "recr",
             command: "qs ipc call recorder region",
             confirm: false,
-            icon: "region"
+            icon: "video"
         },
         {
-            category: "record",
+            category: "capture",
             label: "Stop Recording",
             keyword: "recs",
             command: "qs ipc call recorder stop",
