@@ -12,6 +12,8 @@ alias mkdir="mkdir -pv"
 alias mv="mv -iv"
 alias rm="rm -vI"
 # Git
+alias ga="git add"
+alias gp="git push"
 alias lg="lazygit"
 # Pacman
 alias cleanup="sudo pacman -Rns $(pacman -Qtdq)" # remove orphaned packages
