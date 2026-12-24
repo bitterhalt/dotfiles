@@ -269,7 +269,7 @@ ShellRoot {
     Variants {
         model: Quickshell.screens
 
-        ZenCard {
+        ClockBox {
             required property var modelData
 
             targetScreen: modelData
