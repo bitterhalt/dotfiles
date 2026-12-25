@@ -57,6 +57,8 @@ binds {
     // Media - Volume
     XF86AudioRaiseVolume hotkey-overlay-title="Increase Volume" allow-when-locked=true { spawn-sh "qs ipc call volume up"; }
     XF86AudioLowerVolume hotkey-overlay-title="Decrease Volume" allow-when-locked=true { spawn-sh "qs ipc call volume down"; }
+    // XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05+ -l 1.0"; }
+    // XF86AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05-"; }
     Ctrl+Shift+Up hotkey-overlay-title="Increase Volume" allow-when-locked=true { spawn-sh "qs ipc call volume up"; }
     Ctrl+Shift+Down hotkey-overlay-title="Decrease Volume" allow-when-locked=true { spawn-sh "qs ipc call volume down"; }
     Mod+WheelScrollDown cooldown-ms=100 hotkey-overlay-title="Decrease Volume" allow-when-locked=true { spawn-sh "qs ipc call volume down"; }
