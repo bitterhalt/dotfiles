@@ -36,7 +36,7 @@ Item {
         Indicator {
             objectName: "recordingPrivacyIndicator"
             visible: root.recorderService.runningNow
-            glyph: "󰑋"
+            glyph: "󰙦"
             description: "Recording screen · Click to stop"
             actionable: true
             recording: true
