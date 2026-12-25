@@ -176,12 +176,6 @@ Rectangle {
         fillMode: Image.PreserveAspectCrop
     }
 
-    Rectangle {
-        anchors.fill: parent
-        color: root.bg
-        opacity: 0.3
-    }
-
     Connections {
         function onPamActivatedChanged() {
             if (!root.context.pamActivated)

@@ -115,6 +115,8 @@ class WallpaperTests(unittest.TestCase):
         self.assertEqual(self.calls[4][:4], ["awww", "img", "-n", "overview"])
         self.assertIn("2560x1440^", self.calls[1])
         self.assertEqual(self.calls[1][1], str(image) + "[0]")
+        # The lock screen itself has no dim overlay; the helper dims its copy.
+        self.assertEqual(self.calls[2][2:6], ["-blur", "0x55", "-modulate", "80"])
 
     def test_hellwal_failure_propagates(self):
         self.calls = []
