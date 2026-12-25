@@ -6,7 +6,7 @@ import sys
 
 signal.signal(signal.SIGINT, signal.SIG_DFL)
 
-ctypes.CDLL(None).prctl(15, b"quickshell", 0, 0, 0)
+ctypes.CDLL(None).prctl(15, b"qs", 0, 0, 0)
 
 lib = ctypes.CDLL("libdux-qt-runtime.so.0")
 lib.dqr_main.argtypes = [ctypes.c_int, ctypes.POINTER(ctypes.c_char_p)]
