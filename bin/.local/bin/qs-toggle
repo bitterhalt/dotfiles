@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
 
-pkill -x 'slimshell'
+pkill -x 'quickshell'
 sleep 0.5
 slim-runner.py -n --no-detailed-logs &
