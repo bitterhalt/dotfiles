@@ -42,11 +42,12 @@
 
 Switch modes with the shortcuts below, or cycle with **Ctrl+← / Ctrl+→**.
 
-| Mode  | Shortcut | What it does                |
-| ----- | -------- | --------------------------- |
-| Apps  | `Ctrl+A` | Launch desktop applications |
-| Emoji | `Ctrl+E` | Emoji Selector              |
-| Files | `Ctrl+S` | Search local files          |
+| Mode    | Shortcut | What it does                |
+| ------- | -------- | --------------------------- |
+| Apps    | `Ctrl+A` | Launch desktop applications |
+| Actions | Type:    | Display or execute actions  |
+| Emoji   | `Ctrl+E` | Emoji Selector              |
+| Files   | `Ctrl+S` | Search local files          |
 
 Type `=1+2` in Apps mode to use the calculator. Plain math works without the prefix. Use `Ctrl+S` or cycle modes to search files.
 
