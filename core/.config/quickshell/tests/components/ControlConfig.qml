@@ -14,6 +14,7 @@ QtObject {
     property int popupGap: 16
     property bool popupAnimations: false
     property string launcherPlacement: "top"
+    property int launcherLines: 7
     property int spacingTight: 4
     property int spacingControl: 8
     property int panelPadding: 12

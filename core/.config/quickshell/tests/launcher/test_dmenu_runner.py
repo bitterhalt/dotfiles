@@ -83,10 +83,10 @@ class DmenuRunnerTests(unittest.TestCase):
         self.assertEqual(request["lines"], 10)
         self.assertEqual(request["minimal"], "false")
 
-    def test_default_lines(self):
+    def test_default_lines_defer_to_the_shell_setting(self):
         self.assertEqual(self.run_runner().returncode, 0)
         request = json.loads((self.base / "request.json").read_text())
-        self.assertEqual(request["lines"], 7)
+        self.assertEqual(request["lines"], -1)
         self.assertEqual(request["minimal"], "false")
         self.assertEqual(request["index_mode"], "false")
 

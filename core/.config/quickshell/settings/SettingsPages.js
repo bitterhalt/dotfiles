@@ -191,6 +191,11 @@ var sections = [
                         label: "Center"
                     }
                 ]
+            },
+            {
+                kind: "integer",
+                name: "launcherLines",
+                label: "Lines"
             }
         ]
     },

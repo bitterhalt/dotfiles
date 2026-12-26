@@ -17,7 +17,7 @@ class LauncherModeTests(unittest.TestCase):
         methods = []
         for name in ("reset", "close", "finalizeClose", "cancelDmenu", "openApplications",
                      "toggleApplications", "setMode", "toggleMode", "cycleMode",
-                     "activateIndex", "activateShortcut"):
+                     "activateIndex", "activateShortcut", "requestDmenu"):
             match = re.search(r"^    function " + name + r"\([^\n]*\{.*?^    }", source, re.M | re.S)
             self.assertIsNotNone(match, name)
             methods.append(match.group())
@@ -53,6 +53,12 @@ Item {
     property var results: []
     property int maxVisibleRows: 7
     property var launched: []
+    property var config: ({launcherLines: 9})
+    property int dmenuLines: config.launcherLines
+    property bool dmenuMinimalLines: false
+    property bool dmenuIndexMode: false
+    QtObject { id: dmenuFile; property string path: "" }
+    property alias dmenuFilePath: dmenuFile.path
     function recordApplication(id) { launched = launched.concat([id]); }
     TextInput { id: searchInput; onTextChanged: root.query = text }
     function writeDmenuOutput(path, value) { writes = writes.concat([{path: path, value: value}]); }
@@ -164,6 +170,19 @@ Item {
             controller.cancelDmenu();
             compare(controller.dmenuOutPath, "");
             compare(controller.dmenuPrompt, "");
+        }
+        function test_dmenu_lines_fall_back_to_configured_lines() {
+            const controller = createTemporaryObject(controllerComponent, host);
+            compare(controller.dmenuLines, 9);
+            controller.requestDmenu("/synthetic/items", "/synthetic/out", "Pick", -1, false, false);
+            compare(controller.dmenuLines, 9);
+            compare(controller.dmenuFilePath, "/synthetic/items");
+            controller.requestDmenu("/synthetic/items", "/synthetic/out", "Pick", 0, true, false);
+            compare(controller.dmenuLines, 0);
+            verify(controller.dmenuMinimalLines);
+            controller.config = {launcherLines: 4};
+            controller.requestDmenu("/synthetic/items", "/synthetic/out", "Pick", -1, false, false);
+            compare(controller.dmenuLines, 4);
         }
     }
 }

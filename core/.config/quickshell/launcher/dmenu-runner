@@ -7,7 +7,9 @@
 # launcher was closed without a choice. Shift+Enter returns the typed text.
 
 prompt=""
-lines=7
+# -1 asks the shell to use its configured Lines setting (default 7).
+lines=-1
+explicit_lines=false
 minimal_lines=false
 index_mode=false
 while [ $# -gt 0 ]; do
@@ -18,9 +20,9 @@ while [ $# -gt 0 ]; do
         -p*) prompt="${1#-p}"; shift ;;
         -l|--lines)
             [ $# -ge 2 ] || { printf '%s requires a value\n' "$1" >&2; exit 2; }
-            lines="$2"; shift 2 ;;
-        --lines=*) lines="${1#--lines=}"; shift ;;
-        -l?*) lines="${1#-l}"; shift ;;
+            lines="$2"; explicit_lines=true; shift 2 ;;
+        --lines=*) lines="${1#--lines=}"; explicit_lines=true; shift ;;
+        -l?*) lines="${1#-l}"; explicit_lines=true; shift ;;
         --minimal-lines) minimal_lines=true; shift ;;
         --index) index_mode=true; shift ;;
         # dmenu/rofi flags that take a value: accepted and ignored
@@ -31,15 +33,17 @@ while [ $# -gt 0 ]; do
     esac
 done
 
-case "$lines" in
-    ''|*[!0-9]*) printf 'lines must be an integer from 0 to 10000\n' >&2; exit 2 ;;
-esac
-# Normalize leading zeroes before passing an integer to IPC.
-lines=$(printf '%s' "$lines" | sed 's/^0*//')
-lines=${lines:-0}
-if [ "${#lines}" -gt 5 ] || [ "$lines" -gt 10000 ]; then
-    printf 'lines must be an integer from 0 to 10000\n' >&2
-    exit 2
+if [ "$explicit_lines" = true ]; then
+    case "$lines" in
+        ''|*[!0-9]*) printf 'lines must be an integer from 0 to 10000\n' >&2; exit 2 ;;
+    esac
+    # Normalize leading zeroes before passing an integer to IPC.
+    lines=$(printf '%s' "$lines" | sed 's/^0*//')
+    lines=${lines:-0}
+    if [ "${#lines}" -gt 5 ] || [ "$lines" -gt 10000 ]; then
+        printf 'lines must be an integer from 0 to 10000\n' >&2
+        exit 2
+    fi
 fi
 
 dir=$(mktemp -d "${XDG_RUNTIME_DIR:-/tmp}/slimshell-dmenu.XXXXXX") || exit 1

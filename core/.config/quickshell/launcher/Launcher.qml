@@ -28,7 +28,7 @@ Item {
     readonly property bool dmenuMode: mode === "dmenu"
     property var dmenuItems: []
     property string dmenuPrompt: ""
-    property int dmenuLines: 7
+    property int dmenuLines: config.launcherLines
     property bool dmenuMinimalLines: false
     property bool dmenuIndexMode: false
     // Result file awaited by the caller; empty when no request is pending.
@@ -68,7 +68,6 @@ Item {
     readonly property string calculatorResult: calculator.result
     property int selectedIndex: 0
 
-    readonly property int maxVisibleRows: 7
     readonly property int rowHeight: 36
     readonly property int panelInset: config.panelPadding
     readonly property int inputHeight: panelInset + rowHeight
@@ -243,7 +242,8 @@ Item {
     readonly property bool centered: config.launcherPlacement === "center"
     readonly property int verticalGap: centered ? 0 : config.popupGap
     readonly property int dmenuChromeHeight: inputHeight + contentSpacing + panelInset
-    readonly property int availableDmenuRows: targetScreen ? Math.max(0, Math.floor((targetScreen.height - verticalGap * 2 - dmenuChromeHeight) / rowHeight)) : maxVisibleRows
+    readonly property int availableDmenuRows: targetScreen ? Math.max(0, Math.floor((targetScreen.height - verticalGap * 2 - dmenuChromeHeight) / rowHeight)) : config.launcherLines
+    readonly property int maxVisibleRows: Math.min(config.launcherLines, availableDmenuRows)
     readonly property int visibleRows: dmenuMode ? Dmenu.visibleRows(dmenuLines, dmenuMinimalLines, dmenuItems.length, availableDmenuRows) : maxVisibleRows
 
     readonly property int cardHeight: inputHeight + panelInset + (visibleRows > 0 ? contentSpacing + visibleRows * rowHeight : 0)
@@ -314,7 +314,8 @@ Item {
         finalizeClose();
         dmenuOutPath = outPath;
         dmenuPrompt = prompt;
-        dmenuLines = Math.max(0, lines);
+        // Negative lines is the sentinel from dmenu-runner for "use Lines".
+        dmenuLines = lines < 0 ? config.launcherLines : Math.max(0, lines);
         dmenuMinimalLines = minimalLines;
         dmenuIndexMode = indexMode;
         dmenuFile.path = "";
@@ -731,7 +732,7 @@ Item {
                     width: ListView.view.width
                     height: root.rowHeight
                     selected: index === root.selectedIndex
-                    numberShortcut: root.mode === "apps" && modelData.type === "application" && index < root.maxVisibleRows ? index + 1 : 0
+                    numberShortcut: root.mode === "apps" && modelData.type === "application" && index < Math.min(root.maxVisibleRows, 7) ? index + 1 : 0
                 }
             }
 

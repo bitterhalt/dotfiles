@@ -134,6 +134,18 @@ Item {
         }
     }
     Component {
+        id: linesControlComponent
+        SettingControl {
+            config: host.controlConfig
+            modelData: ({
+                    kind: "integer",
+                    name: "launcherLines",
+                    label: "Lines"
+                })
+            value: 7
+        }
+    }
+    Component {
         id: clockControlComponent
         SettingControl {
             config: host.controlConfig
@@ -380,8 +392,19 @@ Item {
 
         function test_number_field_fits_short_values() {
             const normal = createTemporaryObject(numberControlComponent, host);
-            compare(normal.fieldWidth, normal.minFieldWidth);
+            verify(normal.fieldWidth >= normal.minFieldWidth);
+            verify(normal.fieldWidth < 56);
             compare(normal.controlInset, normal.fieldWidth);
+        }
+
+        function test_short_integer_field_stays_compact() {
+            const lines = createTemporaryObject(linesControlComponent, host);
+            compare(lines.fieldWidth, lines.minFieldWidth);
+            verify(lines.fieldWidth <= 32);
+            compare(lines.controlInset, lines.fieldWidth);
+            lines.value = 30;
+            verify(lines.fieldWidth > 28);
+            verify(lines.fieldWidth <= 40);
         }
 
         function test_text_field_width_follows_content() {

@@ -62,6 +62,7 @@ printf '%s\n' Search 'New Note' TODO Delete | ./launcher/dmenu-runner -p "Notes"
 ```
 
 - Supported options: `-p`/`--prompt`, `-l <number>`/`--lines <number>`, `--minimal-lines`, and `--index` (returns the original zero-based input index; typed text returns `-1`).
+- Without `-l`, the row count follows the Launcher > Lines setting (default 7).
 
 Quickshell must be running. It is a small dmenu-compatible runner, not a dmenu/rofi replacement.
 

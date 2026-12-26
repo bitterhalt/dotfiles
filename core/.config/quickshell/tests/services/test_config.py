@@ -180,6 +180,25 @@ Item {
             compare(row.options.map(option => option.value).join(","), "top,center");
             compare(row.options.map(option => option.label).join(","), "Top,Center");
         }
+        function test_launcher_lines_default_validation_and_row() {
+            const parsed = Schema.parse('{"launcher":{"lines":12}}');
+            compare(parsed.values.launcherLines, 12);
+            compare(parsed.warnings.length, 0);
+            const invalid = Schema.parse('{"launcher":{"lines":0,"placement":"top"}}');
+            compare(invalid.values.launcherLines, 7);
+            compare(invalid.warnings.length, 1);
+            const config = createTemporaryObject(configComponent, host);
+            compare(config.launcherLines, 7);
+            compare(config.setValue("launcherLines", 9), "");
+            compare(config.launcherLines, 9);
+            compare(config.setValue("launcherLines", 31), "Enter a whole number from 1 to 30");
+            compare(config.launcherLines, 9);
+            const launcher = SettingsPages.sections.find(section => section.id === "launcher");
+            const row = launcher.rows.find(row => row.name === "launcherLines");
+            verify(row !== undefined);
+            compare(row.kind, "integer");
+            compare(row.label, "Lines");
+        }
         function test_idle_defaults_are_owned_only_by_settings_service() {
             const config = createTemporaryObject(configComponent, host);
             const service = createTemporaryObject(settingsComponent, host);

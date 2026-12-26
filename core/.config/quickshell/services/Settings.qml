@@ -21,6 +21,7 @@ Item {
     readonly property bool showTray: values.showTray
     readonly property bool launcherEnabled: values.launcherEnabled
     readonly property string launcherPlacement: values.launcherPlacement
+    readonly property int launcherLines: values.launcherLines
     readonly property string clockFormat: values.clockFormat
     readonly property string clockAlternativeFormat: values.clockAlternativeFormat
     readonly property int popupGap: values.popupGap

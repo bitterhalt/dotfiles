@@ -23,7 +23,7 @@ class LauncherResultRowTests(unittest.TestCase):
             copy_control_config(base)
             launcher = (ROOT / "launcher/Launcher.qml").read_text()
             metrics = []
-            for name in ("panelInset", "inputHeight", "contentSpacing", "rowHeight", "verticalGap", "dmenuChromeHeight", "availableDmenuRows", "cardHeight"):
+            for name in ("panelInset", "inputHeight", "contentSpacing", "rowHeight", "verticalGap", "dmenuChromeHeight", "availableDmenuRows", "maxVisibleRows", "cardHeight"):
                 match = re.search(r"^    readonly property int " + name + r":[^\n]+", launcher, re.M)
                 self.assertIsNotNone(match, name)
                 metrics.append(match.group())
@@ -35,7 +35,6 @@ import "Dmenu.js" as Dmenu
 QtObject {
     required property var config
     property var targetScreen: null
-    property int maxVisibleRows: 7
     property int visibleRows: 7
 ''' + "\n".join(metrics) + "\n}\n")
             (base / "qmldir").write_text("singleton Quickshell 1.0 Quickshell.qml\n")
@@ -94,6 +93,18 @@ Item {
             verify(metrics.cardHeight + metrics.rowHeight > 400 - fixtureConfig.popupGap * 2);
             metrics.targetScreen = {height: 40};
             compare(metrics.availableDmenuRows, 0);
+        }
+        function test_lines_setting_drives_max_visible_rows_within_screen() {
+            failOnWarning(/TypeError|ReferenceError|Binding loop|Unable to assign/);
+            const metrics = createTemporaryObject(metricsComponent, host);
+            metrics.targetScreen = {height: 900};
+            compare(metrics.maxVisibleRows, 7);
+            fixtureConfig.launcherLines = 12;
+            compare(metrics.maxVisibleRows, 12);
+            metrics.targetScreen = {height: 400};
+            verify(metrics.maxVisibleRows <= metrics.availableDmenuRows);
+            verify(metrics.maxVisibleRows < 12);
+            fixtureConfig.launcherLines = 7;
         }
         function test_result_kinds_data() {
             return ["application", "emoji", "file", "calculator", "dmenu"].map(type => ({tag: type, type: type}));

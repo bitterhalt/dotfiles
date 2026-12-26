@@ -243,7 +243,7 @@ Type a name and press `Enter` to copy the selected emoji.
 
 ### Dmenu
 
-`launcher/dmenu-runner` supports `-p` or `--prompt`, `-l <number>` or `--lines <number>`, `--minimal-lines`, and `--index`.
+`launcher/dmenu-runner` supports `-p` or `--prompt`, `-l <number>` or `--lines <number>`, `--minimal-lines`, and `--index`. Without `-l`, it uses the Lines setting on the Launcher page (default 7).
 
 ```bash
 printf '%s\n' Search 'New Note' TODO Delete | ~/.config/quickshell/launcher/dmenu-runner -p "Notes" -l 4 --minimal-lines
