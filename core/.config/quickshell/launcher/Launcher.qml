@@ -240,8 +240,10 @@ Item {
 
     // Normal modes stay fixed; dmenu can choose a row count per request.
     readonly property bool fileSearching: files.busy
+    readonly property bool centered: config.launcherPlacement === "center"
+    readonly property int verticalGap: centered ? 0 : config.popupGap
     readonly property int dmenuChromeHeight: inputHeight + contentSpacing + panelInset
-    readonly property int availableDmenuRows: targetScreen ? Math.max(0, Math.floor((targetScreen.height - config.popupGap * 2 - dmenuChromeHeight) / rowHeight)) : maxVisibleRows
+    readonly property int availableDmenuRows: targetScreen ? Math.max(0, Math.floor((targetScreen.height - verticalGap * 2 - dmenuChromeHeight) / rowHeight)) : maxVisibleRows
     readonly property int visibleRows: dmenuMode ? Dmenu.visibleRows(dmenuLines, dmenuMinimalLines, dmenuItems.length, availableDmenuRows) : maxVisibleRows
 
     readonly property int cardHeight: inputHeight + panelInset + (visibleRows > 0 ? contentSpacing + visibleRows * rowHeight : 0)
@@ -555,7 +557,8 @@ Item {
             left: true
         }
 
-        margins.top: config.popupGap
+        // Center placement ignores popupGap and sits at the exact middle.
+        margins.top: root.centered && root.targetScreen ? Math.max(0, Math.round((root.targetScreen.height - root.cardHeight) / 2)) : config.popupGap
         margins.left: root.targetScreen ? Math.max(0, Math.round((root.targetScreen.width - width) / 2)) : 0
 
         PanelSurface {

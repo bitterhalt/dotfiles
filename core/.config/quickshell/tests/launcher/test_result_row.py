@@ -23,10 +23,13 @@ class LauncherResultRowTests(unittest.TestCase):
             copy_control_config(base)
             launcher = (ROOT / "launcher/Launcher.qml").read_text()
             metrics = []
-            for name in ("panelInset", "inputHeight", "contentSpacing", "rowHeight", "dmenuChromeHeight", "availableDmenuRows", "cardHeight"):
+            for name in ("panelInset", "inputHeight", "contentSpacing", "rowHeight", "verticalGap", "dmenuChromeHeight", "availableDmenuRows", "cardHeight"):
                 match = re.search(r"^    readonly property int " + name + r":[^\n]+", launcher, re.M)
                 self.assertIsNotNone(match, name)
                 metrics.append(match.group())
+            centered = re.search(r"^    readonly property bool centered:[^\n]+", launcher, re.M)
+            self.assertIsNotNone(centered, "centered")
+            metrics.append(centered.group())
             (base / "LayoutMetrics.qml").write_text('''import QtQuick
 import "Dmenu.js" as Dmenu
 QtObject {
@@ -55,6 +58,24 @@ Item {
     Component { id: metricsComponent; LayoutMetrics { config: fixtureConfig } }
     TestCase {
         name: "LauncherResultRowView"
+        function init() {
+            fixtureConfig.launcherPlacement = "top";
+        }
+        function test_center_placement_ignores_popup_gap_for_rows() {
+            failOnWarning(/TypeError|ReferenceError|Binding loop|Unable to assign/);
+            const metrics = createTemporaryObject(metricsComponent, host);
+            metrics.targetScreen = {height: 400};
+            compare(metrics.centered, false);
+            compare(metrics.verticalGap, fixtureConfig.popupGap);
+            const topRows = metrics.availableDmenuRows;
+            fixtureConfig.launcherPlacement = "center";
+            compare(metrics.centered, true);
+            compare(metrics.verticalGap, 0);
+            verify(metrics.availableDmenuRows > topRows);
+            metrics.visibleRows = metrics.availableDmenuRows;
+            verify(metrics.cardHeight <= 400);
+            verify(metrics.cardHeight + metrics.rowHeight > 400);
+        }
         function test_card_spacing_and_dmenu_screen_fit() {
             failOnWarning(/TypeError|ReferenceError|Binding loop|Unable to assign/);
             const metrics = createTemporaryObject(metricsComponent, host);
@@ -89,9 +110,9 @@ Item {
             verify(title.parent.implicitHeight <= row.height);
             verify(title.text.includes("Synthetic result"));
             row.selected = true;
-            compare(title.color, fixtureConfig.selectionForeground);
-            row.selected = false;
             compare(title.color, fixtureConfig.fg);
+            row.selected = false;
+            compare(title.color, fixtureConfig.muted);
             compare(title.textFormat, data.type === "dmenu" ? Text.RichText : Text.AutoText);
         }
         function test_pin_mark_only_for_apps() {
@@ -136,3 +157,13 @@ class LauncherPromptTests(unittest.TestCase):
         self.assertRegex(source, r"ShellTextField\s*\{\s*id:\s*searchInput")
         # Later siblings paint on top, so the prefix badge must follow the field.
         self.assertLess(source.index("id: searchInput"), source.index("id: modePrefix"))
+
+    def test_center_margins_ignore_popup_gap(self):
+        source = (ROOT / "launcher/Launcher.qml").read_text()
+        match = re.search(r"margins\.top: ([^\n]+)", source)
+        self.assertIsNotNone(match)
+        centered, _, topGap = match.group(1).partition(" : ")
+        self.assertIn("root.centered", centered)
+        self.assertIn("root.cardHeight", centered)
+        self.assertNotIn("popupGap", centered)
+        self.assertIn("config.popupGap", topGap)

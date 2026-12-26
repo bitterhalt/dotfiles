@@ -16,6 +16,7 @@ import QtQuick
 import QtTest
 import "."
 import "config/Schema.js" as Schema
+import "SettingsPages.js" as SettingsPages
 Item {
     id: host
     ControlConfig {
@@ -71,6 +72,20 @@ Item {
             const parsed = Schema.parse('{"appearance":{"fontScael":2},"typo":{}}');
             compare(parsed.values.fontScale, 1);
             compare(parsed.warnings.length, 2);
+        }
+        function test_launcher_placement_default_and_validation() {
+            const parsed = Schema.parse('{"launcher":{"placement":"center"}}');
+            compare(parsed.values.launcherPlacement, "center");
+            compare(parsed.warnings.length, 0);
+            const invalid = Schema.parse('{"launcher":{"placement":"middle"}}');
+            compare(invalid.values.launcherPlacement, "top");
+            compare(invalid.warnings.length, 1);
+            const config = createTemporaryObject(configComponent, host);
+            compare(config.launcherPlacement, "top");
+            compare(config.setValue("launcherPlacement", "center"), "");
+            compare(config.launcherPlacement, "center");
+            compare(config.setValue("launcherPlacement", "middle"), "Invalid value");
+            compare(config.launcherPlacement, "center");
         }
         function test_set_value_validates_and_persists() {
             const config = createTemporaryObject(configComponent, host);
@@ -156,6 +171,15 @@ Item {
             compare(service.offTimeout, 120);
             verify(!service.applying);
         }
+        function test_launcher_placement_row_in_settings_pages() {
+            const launcher = SettingsPages.sections.find(section => section.id === "launcher");
+            verify(launcher !== undefined);
+            const row = launcher.rows.find(row => row.name === "launcherPlacement");
+            verify(row !== undefined);
+            compare(row.kind, "choice");
+            compare(row.options.map(option => option.value).join(","), "top,center");
+            compare(row.options.map(option => option.label).join(","), "Top,Center");
+        }
         function test_idle_defaults_are_owned_only_by_settings_service() {
             const config = createTemporaryObject(configComponent, host);
             const service = createTemporaryObject(settingsComponent, host);
@@ -214,6 +238,7 @@ QtObject {
     signal loadFailed()
 }
 ''')
+            (base / "SettingsPages.js").write_text((ROOT / "settings/SettingsPages.js").read_text())
             copy_control_config(base)
             (base / "tst_config.qml").write_text(TEST)
             run_qml_tests(directory)

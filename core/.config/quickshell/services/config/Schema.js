@@ -14,6 +14,7 @@ const fields = {
     clockAlternativeFormat: ["clock", "alternativeFormat", "dddd, d MMMM", "string"],
     maxVolume: ["audio", "maxVolume", 1.1, "number", 0, 2],
     launcherEnabled: ["launcher", "enabled", true, "boolean"],
+    launcherPlacement: ["launcher", "placement", "top", ["top", "center"]],
     popupGap: ["popups", "gap", 16, "integer", 0, 256],
     popupRadius: ["popups", "radius", 4, "integer", 0, 64],
     popupAnimations: ["animations", "enabled", true, "boolean"],

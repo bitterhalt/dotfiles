@@ -176,6 +176,21 @@ var sections = [
                 kind: "toggle",
                 name: "launcherEnabled",
                 label: "Launcher enabled"
+            },
+            {
+                kind: "choice",
+                name: "launcherPlacement",
+                label: "Placement",
+                options: [
+                    {
+                        value: "top",
+                        label: "Top"
+                    },
+                    {
+                        value: "center",
+                        label: "Center"
+                    }
+                ]
             }
         ]
     },
