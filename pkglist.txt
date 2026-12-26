@@ -26,6 +26,7 @@ cliphist
 ddcutil
 discord
 dmidecode
+dosfstools
 downgrade
 dux-qt-runtime
 dysk
@@ -35,6 +36,7 @@ eza
 fd
 ffmpegthumbnailer
 file-roller
+fluxer-bin
 foot
 foot-terminfo
 fuse2
@@ -84,6 +86,7 @@ mangohud
 meld
 mesa-utils
 mpv
+mtools
 nemo
 neovim
 net-tools

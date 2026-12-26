@@ -92,6 +92,16 @@ _Generated automatically from `~/.config/niri/binds.kdl`._
 | --- | ------ |
 | `XF86AudioRaiseVolume` | Increase Volume |
 | `XF86AudioLowerVolume` | Decrease Volume |
+
+## XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05+ -l 1.0"; }
+
+| Key | Action |
+| --- | ------ |
+
+## XF86AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05-"; }
+
+| Key | Action |
+| --- | ------ |
 | `Ctrl+Shift+Up` | Increase Volume |
 | `Ctrl+Shift+Down` | Decrease Volume |
 | `Mod+WheelScrollDown` | Decrease Volume |
