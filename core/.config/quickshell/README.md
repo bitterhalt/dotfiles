@@ -57,6 +57,10 @@ Press `Ctrl+P` on an app to pin or unpin it. Pinned apps appear first with a pin
 
 For scripts that use dmenu-style pickers:
 
+## Power menu
+
+There is no specifig menu. Basic power functions can be found inside launcher just by typping `reboot`, `zzz`, `poweroff` etc.
+
 ```bash
 printf '%s\n' Search 'New Note' TODO Delete | ./launcher/dmenu-runner -p "Notes" -l 4 --minimal-lines
 ```
