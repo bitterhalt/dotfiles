@@ -48,7 +48,7 @@ QtObject {
             category: "quickshell",
             label: "Settings (GUI)",
             keyword: "settings",
-            command: "qs ipc call settings toggle",
+            command: "qs ipc call settings open",
             confirm: false,
             icon: "settings"
         },
@@ -56,7 +56,47 @@ QtObject {
             category: "quickshell",
             label: "Updates",
             keyword: "updates",
-            command: "qs ipc call updates toggle",
+            command: "qs ipc call updates open",
+            confirm: false,
+            icon: "settings"
+        },
+        {
+            category: "quickshell",
+            label: "Weather",
+            keyword: "weathr",
+            command: "qs ipc call weather open",
+            confirm: false,
+            icon: "settings"
+        },
+        {
+            category: "quickshell",
+            label: "Notifications",
+            keyword: "noti",
+            command: "qs ipc call notificationCenter open",
+            confirm: false,
+            icon: "notifications"
+        },
+        {
+            category: "quickshell",
+            label: "Audio",
+            keyword: "sound",
+            command: "qs ipc call audio open",
+            confirm: false,
+            icon: "sound"
+        },
+        {
+            category: "quickshell",
+            label: "Bluetooth",
+            keyword: "bt",
+            command: "qs ipc call bluetooth open",
+            confirm: false,
+            icon: "bluetooth"
+        },
+        {
+            category: "quickshell",
+            label: "Network",
+            keyword: "net",
+            command: "qs ipc call network open",
             confirm: false,
             icon: "settings"
         },

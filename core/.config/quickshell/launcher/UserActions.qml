@@ -12,6 +12,7 @@ QtObject {
             label: "Trash menu",
             keyword: "trash",
             command: "menu-trash",
+            icon: "edittrash",
             confirm: false
         },
         {
@@ -26,6 +27,7 @@ QtObject {
             label: "mpv (resume)",
             keyword: "mpvr",
             command: "mpv --player-operation-mode=pseudo-gui --script-opts-append=resume=yes",
+            icon: "mpv",
             confirm: false
         },
         {
@@ -47,40 +49,41 @@ QtObject {
             label: "Gif Recorder",
             keyword: "gif",
             command: "$TERMINAL --class gifrec -e gif-rec",
+            icon: "image-gif",
             confirm: false
         },
         // CONFIGS
         {
             category: "cfg",
-            label: "Niri Settings",
+            label: "Niri Configs",
             keyword: "niri",
             command: "$TERMINAL sh -c 'cd ~/.config/niri/ && nvim *'",
             confirm: false
         },
         {
             category: "cfg",
-            label: "Nvim Setting",
+            label: "Nvim Configs",
             keyword: "nvim",
             command: "$TERMINAL sh -c 'cd ~/.config/nvim && vopen .'",
             confirm: false
         },
         {
             category: "cfg",
-            label: "Hellwal Settings",
+            label: "Hellwal Configs",
             keyword: "hellwal",
             command: "$TERMINAL -e nvim ~/.config/hellwal/templates/*",
             confirm: false
         },
         {
             category: "cfg",
-            label: "Quickshell Settings",
+            label: "Quickshell Configs",
             keyword: "quickshell",
             command: "$TERMINAL sh -c 'cd ~/.config/quickshell && vopen .'",
             confirm: false
         },
         {
             category: "cfg",
-            label: "Foot setting",
+            label: "Foot Configs",
             keyword: "terminal",
             command: "$TERMINAL sh -c 'cd ~/.config/foot && nvim *'",
             confirm: false
@@ -98,6 +101,7 @@ QtObject {
             label: "Bluetooth Off",
             keyword: "bt-off",
             command: "bluetoothctl power off",
+            icon: "bluetooth-disabled",
             confirm: false
         },
         {
@@ -105,13 +109,15 @@ QtObject {
             label: "Bluetooth On",
             keyword: "bt-on",
             command: "bluetoothctl power on",
+            icon: "bluetooth-active",
             confirm: false
         },
         {
             category: "connect",
             label: "Bluetooth Settings",
-            keyword: "bt",
+            keyword: "bts",
             command: "$TERMINAL --class bluetui -e bluetui",
+            icon: "bluetooth",
             confirm: false
         },
         {
@@ -119,6 +125,7 @@ QtObject {
             label: "Wifi Settings",
             keyword: "wifi",
             command: "$TERMINAL --class impala -e impala",
+            icon: "network-wireless",
             confirm: false
         },
         {
@@ -133,6 +140,7 @@ QtObject {
             label: "Network Toggle",
             keyword: "net-toggle",
             command: "network-toggle",
+            icon: "reload",
             confirm: false
         },
         // SYSTEM
