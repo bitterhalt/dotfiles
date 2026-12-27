@@ -1,7 +1,3 @@
-# Slimshell
-
-Slimshell runs inside a Niri session you already have up and running. Your compositor config stays exactly as it is.
-
 ## 1. Install the configuration
 
 Back up any existing `~/.config/quickshell` before you start. Then clone the dotfiles and link the shell in:

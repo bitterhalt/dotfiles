@@ -24,6 +24,7 @@ core/.config/environment.d/40-private.conf
 core/.config/gtk-3.0/bookmarks
 core/.config/quickshell/AGENTS.md
 core/.config/quickshell/lock-test.qml
+core/.config/quickshell/tests/
 firefox*
 id_rsa*
 intent.cache
