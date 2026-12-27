@@ -1,4 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=Bluetui
-Exec=foot --class bluetui -e bluetui %u
