@@ -15,4 +15,5 @@ vim.opt.rtp:prepend(lazypath)
 
 require("options")
 require("mappings")
+require("reading").setup()
 require("lazy").setup("plugins")

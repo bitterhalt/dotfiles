@@ -46,3 +46,8 @@ vim.keymap.set("n", "<leader>bc", "<CMD>:tabo<CR>")
 
 -- Close buffers
 vim.keymap.set("n", "<S-q>", "<cmd>bd<CR>")
+
+-- Reading mode for prose
+vim.keymap.set("n", "<leader>mr", function()
+  require("reading").toggle()
+end, { desc = "Toggle reading mode" })

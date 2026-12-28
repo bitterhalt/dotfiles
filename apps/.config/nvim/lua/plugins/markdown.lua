@@ -22,9 +22,13 @@ return {
     },
     config = function()
       require("render-markdown").setup({
+        max_file_size = 25.0,
+        -- Keep decorations visible on the cursor line instead of flashing raw markup.
+        anti_conceal = { enabled = false },
+        -- Icons already render inline (code.language_icon); don't repeat them in the sign column.
+        sign = { enabled = false },
         heading = {
           enabled = true,
-          render_modes = false,
           atx = true,
           setext = true,
           sign = false,
@@ -36,10 +40,6 @@ return {
           right_pad = 0,
           min_width = 0,
           border = false,
-          border_virtual = false,
-          border_prefix = false,
-          above = "▄",
-          below = "▀",
           backgrounds = {
             "RenderMarkdownH1Bg",
             "RenderMarkdownH2Bg",

@@ -21,6 +21,8 @@ return {
           filetypes = {
             "*",
             "!lazy",
+            "!markdown",
+            "!text",
           },
         },
       })
@@ -46,7 +48,16 @@ return {
     ---@type ibl.config
     opts = {
       exclude = {
-        filetypes = { "help", "alpha", "dashboard", "Trouble", "lazy", "neo-tree" },
+        filetypes = {
+          "help",
+          "alpha",
+          "dashboard",
+          "Trouble",
+          "lazy",
+          "neo-tree",
+          "markdown",
+          "text",
+        },
       },
     },
     event = "VeryLazy",
