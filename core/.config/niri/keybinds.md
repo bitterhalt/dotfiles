@@ -12,7 +12,7 @@ _Generated automatically from `~/.config/niri/binds.kdl`._
 | `Mod+Ctrl+Delete` | HTOP |
 | `Mod+Shift+F11` | Toggle Idle-deamon |
 | `Mod+V` | Open Editor |
-| `Mod+F11` | Lock Screen |
+| `Mod+Ctrl+L` | Lock Screen |
 | `Mod+Shift+A` | Launch program |
 | `Mod+T` | Display Time |
 | `Mod+F2` | Open Calculator |
@@ -22,7 +22,6 @@ _Generated automatically from `~/.config/niri/binds.kdl`._
 | Key | Action |
 | --- | ------ |
 | `Mod+W` | Web browser |
-| `Mod+M` | Open Email |
 | `Mod+A` | Launch Daily Applications |
 
 ## File managers
@@ -90,8 +89,8 @@ _Generated automatically from `~/.config/niri/binds.kdl`._
 
 | Key | Action |
 | --- | ------ |
-| `XF86AudioRaiseVolume` | Increase Volume |
-| `XF86AudioLowerVolume` | Decrease Volume |
+| `Mod+F12` | Increase Volume |
+| `Mod+F11` | Decrease Volume |
 
 ## XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05+ -l 1.0"; }
 
@@ -106,8 +105,8 @@ _Generated automatically from `~/.config/niri/binds.kdl`._
 | `Ctrl+Shift+Down` | Decrease Volume |
 | `Mod+WheelScrollDown` | Decrease Volume |
 | `Mod+WheelScrollUp` | Increase Volume |
-| `XF86AudioMute` | Mute Audio |
-| `XF86AudioMicMute` | Mute Microphone |
+| `Mod+M` | Mute Audio |
+| `Mod+Shift+M` | Mute Microphone |
 | `Mod+F10` | Mute Microphone |
 
 ## Media - Playback

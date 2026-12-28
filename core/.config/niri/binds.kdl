@@ -5,14 +5,13 @@ binds {
     Mod+Ctrl+Delete hotkey-overlay-title="HTOP" { spawn-sh "$TERMINAL --class poptop -e htop"; }
     Mod+Shift+F11 hotkey-overlay-title="Toggle Idle-deamon" { spawn-sh "qs ipc call idle toggle"; }
     Mod+V hotkey-overlay-title="Open Editor" { spawn-sh "$TERMINAL nvim"; }
-    Mod+F11 hotkey-overlay-title="Lock Screen" { spawn-sh "qs ipc call lock lock"; }
+    Mod+Ctrl+L hotkey-overlay-title="Lock Screen" { spawn-sh "qs ipc call lock lock"; }
     Mod+Shift+A { spawn-sh "~/.config/niri/scripts/apps.sh"; }
     Mod+T hotkey-overlay-title="Display Time" { spawn "noti-time"; }
     Mod+F2 hotkey-overlay-title="Open Calculator" { spawn "galculator"; }
 
     // WWW/Mail/Downloads
     Mod+W hotkey-overlay-title="Web browser" { spawn-sh "$WWW"; }
-    Mod+M hotkey-overlay-title="Open Email" { spawn-sh "$EMAIL"; }
     Mod+A hotkey-overlay-title="Launch Daily Applications" { spawn-sh "~/.config/niri/scripts/apps.sh"; }
 
     // File managers
@@ -55,16 +54,16 @@ binds {
     Mod+Shift+Print hotkey-overlay-title="Screenshot (Region)" { spawn-sh "wl-shot -re"; }
 
     // Media - Volume
-    XF86AudioRaiseVolume hotkey-overlay-title="Increase Volume" allow-when-locked=true { spawn-sh "qs ipc call volume up"; }
-    XF86AudioLowerVolume hotkey-overlay-title="Decrease Volume" allow-when-locked=true { spawn-sh "qs ipc call volume down"; }
+    Mod+F12 hotkey-overlay-title="Increase Volume" allow-when-locked=true { spawn-sh "qs ipc call volume up"; }
+    Mod+F11 hotkey-overlay-title="Decrease Volume" allow-when-locked=true { spawn-sh "qs ipc call volume down"; }
     // XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05+ -l 1.0"; }
     // XF86AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05-"; }
     Ctrl+Shift+Up hotkey-overlay-title="Increase Volume" allow-when-locked=true { spawn-sh "qs ipc call volume up"; }
     Ctrl+Shift+Down hotkey-overlay-title="Decrease Volume" allow-when-locked=true { spawn-sh "qs ipc call volume down"; }
     Mod+WheelScrollDown cooldown-ms=100 hotkey-overlay-title="Decrease Volume" allow-when-locked=true { spawn-sh "qs ipc call volume down"; }
     Mod+WheelScrollUp cooldown-ms=100 hotkey-overlay-title="Increase Volume" allow-when-locked=true { spawn-sh "qs ipc call volume up"; }
-    XF86AudioMute hotkey-overlay-title="Mute Audio" allow-when-locked=true { spawn-sh "qs ipc call volume mute"; }
-    XF86AudioMicMute hotkey-overlay-title="Mute Microphone" allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
+    Mod+M hotkey-overlay-title="Mute Audio" allow-when-locked=true { spawn-sh "qs ipc call volume mute"; }
+    Mod+Shift+M hotkey-overlay-title="Mute Microphone" allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
     Mod+F10 hotkey-overlay-title="Mute Microphone" allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
 
     // Media - Playback
