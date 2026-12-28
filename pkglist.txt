@@ -183,6 +183,5 @@ yay
 yt-dlp
 zathura
 zathura-pdf-poppler
-zii-bin
 zip
 zoxide
