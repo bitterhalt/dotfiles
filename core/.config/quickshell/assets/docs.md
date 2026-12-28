@@ -16,11 +16,10 @@ Appearance and behavior live in the Settings menu (`qs ipc call settings open`).
 
 Stop Mako, Dunst, or whatever notification daemon you're running, and don't start a second polkit agent. If you're replacing an old bar, turn off its autostart too.
 
-```sh
-slim-runner.py -n --no-detailed-logs
-or
-qs -n --no-detailed-logs
-```
+- With **[dux-qt-runtime](https://github.com/duxlabs-dev/dux-qt-runtime)** RECOMMENDED
+  `slim-runner.py -n --no-detailed-logs`
+- With **default** qs runtime
+  `qs -n --no-detailed-logs`
 
 Leave the terminal open so you can see errors. Ctrl+C stops the foreground instance.
 
@@ -28,11 +27,10 @@ Leave the terminal open so you can see errors. Ctrl+C stops the foreground insta
 
 Open a second terminal while Slimshell is still running:
 
-```sh
-slim-locker.py
-or
-qs ipc call lock lock
-```
+- With **[dux-qt-runtime](https://github.com/duxlabs-dev/dux-qt-runtime)** RECOMMENDED
+  `slim-locker.py`
+- With **default** qs runtime
+  `qs ipc call lock lock`
 
 Make sure you can unlock again before you trust automatic locking or suspension. The bundled `lock/pam/quickshell-lock` policy uses `pam_unix` and `pam_faillock`. Adapt it if your distro does authentication differently, and keep another way into your session while you test.
 
