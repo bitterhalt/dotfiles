@@ -54,6 +54,14 @@ QtObject {
         },
         {
             category: "quickshell",
+            label: "Translator",
+            keyword: "transl",
+            command: "qs ipc call translator open",
+            confirm: false,
+            icon: "gnome-translate"
+        },
+        {
+            category: "quickshell",
             label: "Updates",
             keyword: "updates",
             command: "qs ipc call updates open",

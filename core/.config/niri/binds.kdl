@@ -30,7 +30,6 @@ binds {
     Mod+Ctrl+H hotkey-overlay-title="Show Notfication History" { spawn-sh "qs ipc call notificationCenter toggle"; }
     Mod+Ctrl+N hotkey-overlay-title="Network Menu" { spawn-sh "qs ipc call network toggle"; }
     Mod+Ctrl+P hotkey-overlay-title="Color Picker" { spawn "wl-colorpicker"; }
-    Mod+Ctrl+T hotkey-overlay-title="Open Translator" { spawn-sh "qs ipc call translator open"; }
     Mod+Shift+T hotkey-overlay-title="Open Tmux Helper" { spawn-sh "menu-tmuxer"; }
     Mod+Ctrl+W hotkey-overlay-title="Display Weather" { spawn-sh "qs ipc call weather toggle"; }
     Mod+D hotkey-overlay-title="Run Application Launcher" { spawn-sh "qs ipc call launcher toggle"; }
@@ -40,8 +39,6 @@ binds {
     Mod+F4  hotkey-overlay-title="Process Killer" { spawn "menu-killer"; }
     Mod+F5 hotkey-overlay-title="Passwords and AUTH" { spawn-sh "menu-passmenu"; }
     Mod+N hotkey-overlay-title="Browse Notes" { spawn-sh "menu-notes"; }
-    // Mod+S hotkey-overlay-title="File Search" { spawn-sh "qs ipc call launcher files"; }
-
     Mod+Shift+D hotkey-overlay-title="Run Launcher" { spawn-sh "menu-run"; }
 
     // Submaps
@@ -71,7 +68,6 @@ binds {
     XF86AudioStop hotkey-overlay-title="Stop Playback" allow-when-locked=true { spawn-sh "~/.config/niri/scripts/mediactrl.sh --stop"; }
     XF86AudioPrev hotkey-overlay-title="Previous Track" allow-when-locked=true { spawn-sh "~/.config/niri/scripts/mediactrl.sh --prv"; }
     XF86AudioNext hotkey-overlay-title="Next Track" allow-when-locked=true { spawn-sh "~/.config/niri/scripts/mediactrl.sh --nxt"; }
-    Mod+Ctrl+S hotkey-overlay-title="Open Audio Mixer" { spawn-sh "qs ipc call audio toggle"; }
 
     // Hardware - Brightness
     XF86MonBrightnessUp hotkey-overlay-title="Increase Brightness" allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "+10%"; }
