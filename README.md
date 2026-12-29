@@ -73,7 +73,7 @@ qs ipc call volume up
 qs ipc call lock lock
 ```
 
-The full target list is in the [Slimshell README](core/.config/quickshell/README.md).
+The full target list is in the [quickshell README](core/.config/quickshell/README.md).
 
 ## Install
 
