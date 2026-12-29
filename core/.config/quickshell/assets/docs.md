@@ -186,7 +186,7 @@ Open with `Mod+D` or `qs ipc call launcher toggle`. Typing filters the current m
 
 `Up` and `Down` move the selection. `Tab` and `Shift+Tab` do the same. `PageUp` and `PageDown` jump a page, `Ctrl+J` and `Ctrl+K` move down and up, and `Enter` activates.
 
-The first seven application rows show a number. `Ctrl+1` through `Ctrl+7` launch the matching app.
+Up to nine application rows show a number, based on the Lines setting. `Ctrl+1` through `Ctrl+9` launch the matching app.
 
 ### Apps
 

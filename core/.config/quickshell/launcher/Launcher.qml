@@ -403,7 +403,7 @@ Item {
         activateIndex(selectedIndex);
     }
 
-    // Ctrl+1..7: launch the numbered application result without moving the
+    // Ctrl+1..9: launch the numbered application result without moving the
     // selection, so quick picks stay close to typing.
     function activateShortcut(number): void {
         if (mode !== "apps" || number < 1 || number > maxVisibleRows)
@@ -681,7 +681,7 @@ Item {
                         event.accepted = true;
                         break;
                     default:
-                        if (control && event.key >= Qt.Key_1 && event.key <= Qt.Key_7) {
+                        if (control && event.key >= Qt.Key_1 && event.key <= Qt.Key_9) {
                             root.activateShortcut(event.key - Qt.Key_0);
                             event.accepted = true;
                         }
@@ -732,7 +732,7 @@ Item {
                     width: ListView.view.width
                     height: root.rowHeight
                     selected: index === root.selectedIndex
-                    numberShortcut: root.mode === "apps" && modelData.type === "application" && index < Math.min(root.maxVisibleRows, 7) ? index + 1 : 0
+                    numberShortcut: root.mode === "apps" && modelData.type === "application" && index < Math.min(root.maxVisibleRows, 9) ? index + 1 : 0
                 }
             }
 
