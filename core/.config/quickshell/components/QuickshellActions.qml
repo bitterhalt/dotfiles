@@ -70,6 +70,14 @@ QtObject {
         },
         {
             category: "quickshell",
+            label: "Clipboard",
+            keyword: "clip",
+            command: "qs ipc call clipboard open",
+            confirm: false,
+            icon: "edit-paste"
+        },
+        {
+            category: "quickshell",
             label: "Notifications",
             keyword: "noti",
             command: "qs ipc call notificationCenter open",
@@ -147,6 +155,6 @@ QtObject {
             command: "qs ipc call recorder stop",
             confirm: false,
             icon: "stop"
-        }
+        },
     ]
 }

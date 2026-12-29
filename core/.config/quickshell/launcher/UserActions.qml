@@ -165,5 +165,86 @@ QtObject {
             command: "$TERMINAL -e system-mainenance",
             confirm: false
         },
+        // MEDIA
+        {
+            category: "media",
+            label: "Play / Pause",
+            keyword: "play",
+            command: "playerctl play-pause",
+            confirm: false,
+            icon: "media-playback-playing"
+        },
+        {
+            category: "media",
+            label: "Next Track",
+            keyword: "next",
+            command: "playerctl next",
+            confirm: false,
+            icon: "media-skip-forward"
+        },
+        {
+            category: "media",
+            label: "Previous Track",
+            keyword: "prev",
+            command: "playerctl previous",
+            confirm: false,
+            icon: "media-skip-backward"
+        },
+        {
+            category: "media",
+            label: "Turn Volume Up",
+            keyword: "volup",
+            command: "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05+ -l 1.0",
+            confirm: false,
+            icon: "audio-volume-high"
+        },
+        {
+            category: "media",
+            label: "Turn Volume Down",
+            keyword: "voldown",
+            command: "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05-",
+            confirm: false,
+            icon: "audio-volume-low"
+        },
+        {
+            category: "media",
+            label: "Set Volume to 100%",
+            keyword: "vol100",
+            command: "wpctl set-volume @DEFAULT_AUDIO_SINK@ 1.0 -l 1.0",
+            confirm: false,
+            icon: "audio-volume-high"
+        },
+        {
+            category: "media",
+            label: "Set Volume to 75%",
+            keyword: "vol75",
+            command: "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.75",
+            confirm: false,
+            icon: "audio-volume-medium"
+        },
+        {
+            category: "media",
+            label: "Set Volume to 50%",
+            keyword: "vol50",
+            command: "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.5",
+            confirm: false,
+            icon: "audio-volume-medium"
+        },
+        {
+            category: "media",
+            label: "Set Volume to 25%",
+            keyword: "vol25",
+            command: "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.25",
+            confirm: false,
+            icon: "audio-volume-low"
+        },
+        {
+            category: "media",
+            label: "Set Volume to 0%",
+            keyword: "vol0",
+            command: "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0",
+            confirm: false,
+            icon: "audio-volume-muted"
+        }
     ]
 }
