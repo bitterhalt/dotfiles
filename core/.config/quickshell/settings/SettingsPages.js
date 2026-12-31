@@ -91,11 +91,23 @@ var sections = [
                 ]
             },
             {
-                kind: "stepper",
+                kind: "choice",
                 name: "barHeight",
                 label: "Height",
-                step: 2,
-                suffix: " px"
+                options: [
+                    {
+                        value: 28,
+                        label: "Small"
+                    },
+                    {
+                        value: 32,
+                        label: "Medium"
+                    },
+                    {
+                        value: 36,
+                        label: "Large"
+                    }
+                ]
             },
             {
                 kind: "toggle",

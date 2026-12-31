@@ -15,6 +15,9 @@ Item {
     readonly property var outputWorkspaces: niri.workspaces.filter(workspace => workspace.output === barWindow.screen.name).sort((a, b) => a.idx - b.idx)
     readonly property var activeWorkspace: outputWorkspaces.find(workspace => workspace.is_active) ?? null
     readonly property var otherWorkspaces: outputWorkspaces.filter(workspace => !workspace.is_active)
+    // Keep the 3px active / 4px revealed vertical insets of the default 32px bar.
+    readonly property int chipHeight: Math.max(1, barWindow.height - 6)
+    readonly property int revealChipHeight: Math.max(1, barWindow.height - 8)
     property bool layoutAnimationRequested: false
 
     implicitWidth: minimalLayout ? workspaceRevealer.implicitWidth : dotsRow.implicitWidth
@@ -114,8 +117,9 @@ Item {
 
         Rectangle {
             objectName: "activeWorkspaceChip"
+            anchors.verticalCenter: parent.verticalCenter
             width: activeName.implicitWidth + 16
-            height: 26
+            height: root.chipHeight
             radius: 4
             color: config.selectionBackground
 
@@ -147,8 +151,9 @@ Item {
                     id: workspaceItem
                     required property var modelData
 
+                    anchors.verticalCenter: parent.verticalCenter
                     width: workspaceName.implicitWidth + 16
-                    height: 24
+                    height: root.revealChipHeight
                     radius: 4
                     color: workspaceMouse.containsMouse ? config.selectionBackground : Qt.alpha(workspaceItem.modelData.is_urgent ? config.urgent : config.selectionBackground, 0.6)
 

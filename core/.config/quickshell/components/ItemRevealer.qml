@@ -74,7 +74,7 @@ Item {
         x: root.revealToLeft ? primaryRow.x - root.revealSpacing - root.revealExtent : primaryRow.implicitWidth + root.revealSpacing
         anchors.verticalCenter: parent.verticalCenter
         width: root.revealExtent
-        height: revealRow.implicitHeight
+        height: root.height
         clip: true
 
         Row {

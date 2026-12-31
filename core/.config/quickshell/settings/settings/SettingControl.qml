@@ -37,8 +37,10 @@ SettingRow {
             return 136;
         if (kind === "toggle")
             return 32;
-        if (kind === "choice")
-            return 176;
+        if (kind === "choice") {
+            const count = (modelData.options || []).length;
+            return count * 84 + Math.max(0, count - 1) * config.spacingControl;
+        }
         return isText && !stacked ? fieldWidth : 0;
     }
 

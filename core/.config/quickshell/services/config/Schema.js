@@ -8,7 +8,7 @@ const fields = {
     iconScale: ["appearance", "iconScale", 1, "number", 0.5, 3],
     barOpacity: ["appearance", "barOpacity", 1, "number", 0, 1],
     osdOpacity: ["appearance", "osdOpacity", 1, "number", 0, 1],
-    barHeight: ["bar", "height", 32, "integer", 16, 128],
+    barHeight: ["bar", "height", 32, "integer", 28, 36],
     showTray: ["bar", "showTray", true, "boolean"],
     clockFormat: ["clock", "format", "HH:mm", "string"],
     clockAlternativeFormat: ["clock", "alternativeFormat", "dddd, d MMMM", "string"],
